@@ -40,6 +40,7 @@ export default {
     async load() {
       const generation = this.generation = (this.generation || 0) + 1;
       this.status = 'loading'; this.analysis = null;
+      this.outlineMotion = null; this.pulseMotion = null;
       try {
         let source;
         for (let i = 0; i < 100; i++) {
@@ -69,32 +70,39 @@ export default {
         const seconds = Number(this.player.seek(null, false)) || 0;
         const sounding = this.player.playing && analysis;
         const levels = sounding ? spectrumAt(analysis.samples, analysis.sampleRate, seconds) : Array(48).fill(0);
-        const energy = levels.slice(0, 15).reduce((a, b) => a + b, 0) / 15;
-        this.drawHeadphones(levels, energy);
+        this.drawHeadphones(levels);
         this.drawPulse(sounding ? analysis : null, seconds);
       }
       this.frame = requestAnimationFrame(t => this.animate(t));
     },
-    drawHeadphones(levels, energy) {
+    drawHeadphones(levels) {
       const canvas = this.$refs.headphones; if (!canvas || !this.outlines) return;
       const height = canvas.clientHeight, { ctx, width } = this.context(canvas, height);
       const scale = Math.min(width / 800, height / 520);
-      ctx.translate(width / 2, height / 2); ctx.scale(scale * (1 + energy * .018), scale * (1 + energy * .018)); ctx.translate(-400, -260);
+      ctx.translate(width / 2, height / 2); ctx.scale(scale, scale); ctx.translate(-400, -260);
       ctx.lineCap = 'round'; ctx.lineJoin = 'round';
       const sampleStart = this.analysis ? Math.floor((Number(this.player.seek(null, false)) || 0) * this.analysis.sampleRate) : 0;
+      const sounding = this.analysis && this.player.playing;
+      if (!this.outlineMotion) this.outlineMotion = this.outlines.map(points => new Float32Array(points.length));
       this.outlines.forEach((points, shape) => {
+        const motion = this.outlineMotion[shape];
+        points.forEach((point, i) => {
+          const band = levels[Math.floor(i / points.length * levels.length)] || 0;
+          const signal = sounding ? this.analysis.samples[sampleStart + i * 3] || 0 : 0;
+          // Small, damped deviations keep the outline steady between beats.
+          const target = Math.max(-3.5, Math.min(3.5, signal * 4 + band * 1.4));
+          motion[i] = sounding ? motion[i] + (target - motion[i]) * .18 : 0;
+        });
         for (let layer = 0; layer < 2; layer++) {
           ctx.beginPath();
           points.forEach((point, i) => {
-            const band = levels[Math.floor(i / points.length * levels.length)] || 0;
-            const signal = this.analysis && this.player.playing ? this.analysis.samples[sampleStart + i * 3] || 0 : 0;
-            const displacement = (signal * 15 + band * 6) * (layer ? -.65 : 1);
+            const displacement = motion[i] * (layer ? -.45 : 1);
             const x = point.x + point.nx * displacement, y = point.y + point.ny * displacement;
             if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
           });
           ctx.strokeStyle = layer ? 'rgba(255,238,218,.32)' : 'rgba(255,244,231,.94)';
           ctx.lineWidth = shape === 1 ? 1.3 : 2.4;
-          ctx.shadowColor = 'rgba(255,213,177,.45)'; ctx.shadowBlur = 9 + energy * 14;
+          ctx.shadowColor = 'rgba(255,213,177,.3)'; ctx.shadowBlur = 5;
           ctx.stroke();
         }
       });
@@ -104,15 +112,18 @@ export default {
       const { ctx, width } = this.context(canvas, 72), middle = 36;
       ctx.beginPath();
       const start = analysis ? Math.floor(seconds * analysis.sampleRate) : 0;
+      if (this.pulseMotion?.length !== Math.floor(width) + 1) this.pulseMotion = new Float32Array(Math.floor(width) + 1);
       for (let x = 0; x <= width; x += 1) {
         const sample = analysis?.samples[start + Math.floor(x / Math.max(1, width) * 2048)] || 0;
         const envelope = Math.sin(Math.PI * x / Math.max(1, width)) ** .5;
-        const y = middle + Math.tanh(sample * 3) * 29 * envelope;
+        const target = Math.tanh(sample * 1.8) * 10 * envelope;
+        this.pulseMotion[x] = analysis ? this.pulseMotion[x] + (target - this.pulseMotion[x]) * .25 : 0;
+        const y = middle + this.pulseMotion[x];
         if (!x) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
       const gradient = ctx.createLinearGradient(0, 0, width, 0);
       gradient.addColorStop(0, 'rgba(255,236,220,0)'); gradient.addColorStop(.2, 'rgba(255,236,220,.7)'); gradient.addColorStop(.5, '#fff2e6'); gradient.addColorStop(.8, 'rgba(255,236,220,.7)'); gradient.addColorStop(1, 'rgba(255,236,220,0)');
-      ctx.strokeStyle = gradient; ctx.lineWidth = 1.4; ctx.shadowColor = '#ffe3cb'; ctx.shadowBlur = 7; ctx.stroke();
+      ctx.strokeStyle = gradient; ctx.lineWidth = 1.4; ctx.shadowColor = '#ffe3cb'; ctx.shadowBlur = 3; ctx.stroke();
     },
   },
 };
