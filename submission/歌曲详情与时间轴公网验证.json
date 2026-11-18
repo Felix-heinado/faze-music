@@ -1,0 +1,101 @@
+{
+  "checks": [
+    {
+      "name": "actual song info and seven ordered reference fields",
+      "ok": true
+    },
+    {
+      "name": "same real artwork used for cover and translucent background",
+      "ok": true
+    },
+    {
+      "name": "detail header is unobstructed",
+      "ok": true
+    },
+    {
+      "name": "current lyric changes with actual audio seeking",
+      "ok": true
+    },
+    {
+      "name": "song-specific review is pending without generic invented review",
+      "ok": true
+    },
+    {
+      "name": "Japanese track has actual wiki BPM and no invented instruments",
+      "ok": true
+    },
+    {
+      "name": "review switches by song ID and excludes previous title",
+      "ok": true
+    },
+    {
+      "name": "full Japanese text has verified audio-aligned timeline",
+      "ok": true
+    },
+    {
+      "name": "aligned Japanese lyric follows audio position in detail",
+      "ok": true
+    },
+    {
+      "name": "same timeline works in immersive page",
+      "ok": true
+    },
+    {
+      "name": "seeking later updates highlight without playing",
+      "ok": true
+    },
+    {
+      "name": "immersive detail entry closes overlay and preserves playback position",
+      "ok": true
+    },
+    {
+      "name": "layout has no horizontal overflow at 390x844",
+      "ok": true
+    },
+    {
+      "name": "player controls and title remain inside viewport at 390",
+      "ok": true
+    },
+    {
+      "name": "layout has no horizontal overflow at 360x667",
+      "ok": true
+    },
+    {
+      "name": "player controls and title remain inside viewport at 360",
+      "ok": true
+    },
+    {
+      "name": "layout has no horizontal overflow at 844x390",
+      "ok": true
+    },
+    {
+      "name": "player controls and title remain inside viewport at 844",
+      "ok": true
+    },
+    {
+      "name": "review section reachable on phone",
+      "ok": true
+    },
+    {
+      "name": "failed metadata load has visible retry",
+      "ok": true
+    },
+    {
+      "name": "retry restores the requested song",
+      "ok": true
+    },
+    {
+      "name": "player cover opens currently playing song detail",
+      "ok": true
+    },
+    {
+      "name": "rapid detail navigation never leaks previous song data",
+      "ok": true
+    },
+    {
+      "name": "workbench row has accessible song detail entry",
+      "ok": true
+    }
+  ],
+  "errors": []
+}
