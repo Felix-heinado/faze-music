@@ -1,0 +1,21 @@
+{
+  "envId": "felix-heinado-d8ghzqtdi21ba5dc5",
+  "region": "ap-shanghai",
+  "functions": [
+    {
+      "runtime": "Nodejs24.11",
+      "handler": "index.main",
+      "gatewayPath": "/",
+      "timeout": 60,
+      "installDependency": false,
+      "memorySize": 256,
+      "public": true,
+      "dir": ".cloudbase-function",
+      "type": "HTTP",
+      "name": "faze-music-web",
+      "ignore": [
+        ".git"
+      ]
+    }
+  ]
+}
