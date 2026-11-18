@@ -165,8 +165,8 @@ export function getTrackDetailFromCache(ids) {
 }
 
 export function cacheLyric(id, lyrics) {
-  db.lyric.put({
-    id,
+  return db.lyric.put({
+    id: Number(id),
     lyrics,
     updateTime: new Date().getTime(),
   });

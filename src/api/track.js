@@ -72,7 +72,7 @@ export function getTrackDetail(ids) {
  * 说明 : 调用此接口 , 传入音乐 id 可获得对应音乐的歌词 ( 不需要登录 )
  * @param {number} id - 音乐 id
  */
-export function getLyric(id) {
+export function getLyric(id, { refresh = false } = {}) {
   const fetchLatest = () => {
     return request({
       url: '/lyric',
@@ -81,14 +81,15 @@ export function getLyric(id) {
         id,
       },
     }).then(result => {
-      cacheLyric(id, result);
+      cacheLyric(id, result).catch(() => {});
       return result;
     });
   };
 
 
-  return getLyricFromCache(id).then(result => {
-    return result ?? fetchLatest();
+  if (refresh) return fetchLatest();
+  return getLyricFromCache(id).catch(() => undefined).then(result => {
+    return result?.lrc?.lyric ? result : fetchLatest();
   });
 }
 
@@ -113,7 +114,7 @@ export function getCloudLyric(songId, userId) {
         crypto: 'eapi',
       },
     }).then(result => {
-      cacheLyric(songId, result);
+      cacheLyric(songId, result).catch(() => {});
       return result;
     });
   };

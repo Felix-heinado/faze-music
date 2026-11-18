@@ -32,6 +32,31 @@ export function spectrumAt(samples, sampleRate, seconds, size = 2048, bands = 48
   });
 }
 
+// Keep only broad audio contours for motion, independently of playback audio.
+// Cache the low-pass signal so each animation frame only reads a short window.
+const motionSignals = new WeakMap();
+export function motionWaveAt(samples, sampleRate, seconds) {
+  let filtered = motionSignals.get(samples);
+  if (!filtered) {
+    filtered = new Float32Array(samples.length);
+    const alpha = 1 - Math.exp(-2 * Math.PI * 280 / sampleRate);
+    let first = 0, second = 0;
+    for (let i = 0; i < samples.length; i++) {
+      first += alpha * (samples[i] - first);
+      second += alpha * (first - second);
+      filtered[i] = second;
+    }
+    motionSignals.set(samples, filtered);
+  }
+  let start = Math.max(0, Math.floor(seconds * sampleRate));
+  // Align nearby rising crossings to avoid phase flicker from frame to frame.
+  for (let i = start; i < Math.min(filtered.length - 1, start + sampleRate * .012); i++) {
+    if (filtered[i] <= 0 && filtered[i + 1] > 0) { start = i; break; }
+  }
+  const span = sampleRate * .016;
+  return Float32Array.from({ length: 21 }, (_, i) => Math.tanh((filtered[start + Math.floor(i / 20 * span)] || 0) * 6));
+}
+
 let cachedSource, cachedPromise;
 export function analyzeAudio(source) {
   if (source === cachedSource && cachedPromise) return cachedPromise;

@@ -8,7 +8,12 @@
 </template>
 <script>
 import { mapState } from 'vuex';
-import { analyzeAudio, spectrumAt } from '@/utils/audioAnalysis';
+import { analyzeAudio, motionWaveAt } from '@/utils/audioAnalysis';
+function waveAt(wave, position) {
+  const index = position * (wave.length - 1), left = Math.floor(index);
+  const fraction = index - left, eased = fraction * fraction * (3 - 2 * fraction);
+  return wave[left] * (1 - eased) + wave[Math.min(left + 1, wave.length - 1)] * eased;
+}
 const shapes = [
   'M 207 310 C 201 165 270 65 400 65 C 530 65 599 165 593 310',
   'M 222 293 C 222 163 286 83 400 83 C 514 83 578 163 578 293',
@@ -69,29 +74,26 @@ export default {
         const analysis = this.analysis;
         const seconds = Number(this.player.seek(null, false)) || 0;
         const sounding = this.player.playing && analysis;
-        const levels = sounding ? spectrumAt(analysis.samples, analysis.sampleRate, seconds) : Array(48).fill(0);
-        this.drawHeadphones(levels);
-        this.drawPulse(sounding ? analysis : null, seconds);
+        const wave = sounding ? motionWaveAt(analysis.samples, analysis.sampleRate, seconds) : new Float32Array(21);
+        this.drawHeadphones(wave, !!sounding);
+        this.drawPulse(wave, !!sounding);
       }
       this.frame = requestAnimationFrame(t => this.animate(t));
     },
-    drawHeadphones(levels) {
+    drawHeadphones(wave, sounding) {
       const canvas = this.$refs.headphones; if (!canvas || !this.outlines) return;
       const height = canvas.clientHeight, { ctx, width } = this.context(canvas, height);
       const scale = Math.min(width / 800, height / 520);
       ctx.translate(width / 2, height / 2); ctx.scale(scale, scale); ctx.translate(-400, -260);
       ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      const sampleStart = this.analysis ? Math.floor((Number(this.player.seek(null, false)) || 0) * this.analysis.sampleRate) : 0;
-      const sounding = this.analysis && this.player.playing;
       if (!this.outlineMotion) this.outlineMotion = this.outlines.map(points => new Float32Array(points.length));
       this.outlines.forEach((points, shape) => {
         const motion = this.outlineMotion[shape];
         points.forEach((point, i) => {
-          const band = levels[Math.floor(i / points.length * levels.length)] || 0;
-          const signal = sounding ? this.analysis.samples[sampleStart + i * 3] || 0 : 0;
-          // Small, damped deviations keep the outline steady between beats.
-          const target = Math.max(-3.5, Math.min(3.5, signal * 4 + band * 1.4));
-          motion[i] = sounding ? motion[i] + (target - motion[i]) * .18 : 0;
+          const position = i / (points.length - 1);
+          // Fewer broad ripples, with enough height to remain visible.
+          const target = waveAt(wave, position) * 12 * Math.sin(Math.PI * position);
+          motion[i] = sounding ? motion[i] + (target - motion[i]) * .35 : 0;
         });
         for (let layer = 0; layer < 2; layer++) {
           ctx.beginPath();
@@ -107,17 +109,16 @@ export default {
         }
       });
     },
-    drawPulse(analysis, seconds) {
+    drawPulse(wave, sounding) {
       const canvas = this.$refs.pulse; if (!canvas) return;
       const { ctx, width } = this.context(canvas, 72), middle = 36;
       ctx.beginPath();
-      const start = analysis ? Math.floor(seconds * analysis.sampleRate) : 0;
       if (this.pulseMotion?.length !== Math.floor(width) + 1) this.pulseMotion = new Float32Array(Math.floor(width) + 1);
       for (let x = 0; x <= width; x += 1) {
-        const sample = analysis?.samples[start + Math.floor(x / Math.max(1, width) * 2048)] || 0;
+        const sample = waveAt(wave, x / Math.max(1, width));
         const envelope = Math.sin(Math.PI * x / Math.max(1, width)) ** .5;
-        const target = Math.tanh(sample * 1.8) * 10 * envelope;
-        this.pulseMotion[x] = analysis ? this.pulseMotion[x] + (target - this.pulseMotion[x]) * .25 : 0;
+        const target = sample * 24 * envelope;
+        this.pulseMotion[x] = sounding ? this.pulseMotion[x] + (target - this.pulseMotion[x]) * .4 : 0;
         const y = middle + this.pulseMotion[x];
         if (!x) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }

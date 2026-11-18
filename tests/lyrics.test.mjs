@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseYrc, wordProgress } from '../src/utils/yrc.js';
-import { parseLyric } from '../src/utils/lyrics.js';
+import { parseLyric, parseLyricResponse } from '../src/utils/lyrics.js';
 
 test('YRC parses actual word timestamps, punctuation, and spaces, ignoring credit metadata', () => {
   const lines = parseYrc('{"t":0,"c":[{"tx":"作词"}]}\n[22180,4550](22180,290,0)拦(22470,320,0)路(22790,270,0)雨 \n');
@@ -22,4 +22,24 @@ test('LRC fallback sorts repeated timestamps and keeps translations on a shared 
   const lines = parseLyric('[00:12.20][00:02.10]同一句\n[00:03.00]下一句');
   assert.deepEqual(lines.map(line => line.time), [2.1, 3, 12.2]);
   assert.equal(lines[0].content, lines[2].content);
+});
+
+test('YRC-only responses supply display lines and credit-only responses stay empty', () => {
+  const parsed = parseLyricResponse({ yrc: { lyric: '[18000,2000](18000,1000,0)夜空(19000,1000,0)的星' } });
+  assert.equal(parsed.lyric[0].content, '夜空的星');
+  assert.equal(parsed.lyric[0].time, 18);
+  assert.equal(parsed.wordLines[0].words.length, 2);
+  assert.deepEqual(parseLyricResponse({ lrc: { lyric: '[00:00.00]作词 : 作者\n[00:01.00]作曲 : 作者' } }).lyric, []);
+  assert.equal(parseLyricResponse({ lrc: { lyric: '[00:00.00]纯音乐，请欣赏' } }).instrumental, true);
+});
+
+test('untimed Japanese lyric body is retained without inventing timestamps', () => {
+  const raw = '作词 : 白桜ユキ/桜花\n作曲 : 白桜ユキ\n眠たい体起こして\n光差し込む窓開けて\n';
+  const parsed = parseLyricResponse({ lrc: { lyric: raw } });
+  assert.equal(parsed.timed, false);
+  assert.deepEqual(parsed.lyric.map(line => line.content), ['眠たい体起こして', '光差し込む窓開けて']);
+  assert.ok(parsed.lyric.every(line => line.time === null));
+  const newer = parseLyricResponse({ lrc: { lyric: '{"c":[{"tx":"作词: 作者"}]}\n眠たい体起こして' } });
+  assert.equal(newer.lyric[0].content, '眠たい体起こして');
+  assert.equal(parseLyricResponse({ lrc: { lyric: '[00:01.00]带时间轴歌词' } }).timed, true);
 });

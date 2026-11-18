@@ -1,3 +1,5 @@
+import { parseYrc } from './yrc.js';
+
 export function lyricParser(lrc) {
   return {
     lyric: parseLyric(lrc?.lrc?.lyric || ''),
@@ -6,6 +8,26 @@ export function lyricParser(lrc) {
     lyricuser: lrc.lyricUser,
     transuser: lrc.transUser,
   };
+}
+
+/** Both lyric endpoints may provide LRC, YRC, or only contributor credits. */
+export function parseLyricResponse(data = {}) {
+  const parsed = lyricParser(data);
+  const wordLines = parseYrc(data.yrc?.lyric || '');
+  let lyric = parsed.lyric.filter(line => line.content.trim());
+  if (!lyric.length && wordLines.length) {
+    lyric = wordLines.map(line => ({ time: line.start, rawTime: String(line.start), content: line.text }));
+  }
+  const isCredit = text => /^(?:作词|作曲|词|曲|编曲|制作人|演唱|录音|混音|母带|出品|发行)\s*[:：]/.test(text.trim());
+  const timed = lyric.some(line => !isCredit(line.content));
+  if (!timed) {
+    // Untimed lyrics are real lyrics too; retain their text without fake timing.
+    lyric = (data.lrc?.lyric || '').split(/\r?\n/).map(line => line.trim())
+      .filter(line => line && !/^[\[{]/.test(line) && !isCredit(line))
+      .map((content, index) => ({ time: null, rawTime: `text-${index}`, content }));
+  }
+  const instrumental = data.nolyric === true || lyric.some(line => /^纯音乐[，,]?\s*请欣赏[。.!！]?$/.test(line.content.trim()));
+  return { ...parsed, lyric: instrumental ? [] : lyric, wordLines, instrumental, timed };
 }
 
 // regexr.com/6e52n

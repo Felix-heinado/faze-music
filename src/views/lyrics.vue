@@ -31,12 +31,20 @@
       </div>
     </div>
     <section ref="lyricSection" class="room-lyric-section" aria-label="动态歌词">
-      <div v-if="noLyric" class="room-no-lyrics">让音乐，填满这一刻。<small>当前歌曲暂无歌词</small></div>
-      <div v-else ref="lyricsContainer" class="lyrics-container">
-        <div v-for="(line, index) in lyricToShow" :id="`line${index}`" :key="index" class="line" :class="{ highlight: highlightLyricIndex === index, 'near-line': Math.abs(highlightLyricIndex - index) <= 1 }" @click="clickLyricLine(line.time)" @dblclick="clickLyricLine(line.time, true)" @contextmenu.prevent="openLyricMenu($event, line, 0)">
+      <div v-if="noLyric" class="room-no-lyrics" role="status">
+        <span>{{ lyricStatus === 'loading' ? '正在加载歌词…' : lyricStatus === 'error' ? '歌词暂时没能加载' : instrumental ? '纯音乐，静静听。' : '当前音源暂无正文歌词' }}</span>
+        <small v-if="lyricStatus === 'error'">网络请求失败，可以重新加载</small>
+        <small v-else-if="lyricStatus === 'empty' && !instrumental">歌词接口尚未提供正文，稍后可以重试</small>
+        <button v-if="lyricStatus === 'empty' || lyricStatus === 'error'" class="lyric-retry" @click="getLyric">重新加载歌词 ↻</button>
+      </div>
+      <template v-else>
+      <small v-if="!lyricsTimed" class="untimed-label">文本歌词 · 暂无时间轴，可上下滚动</small>
+      <div ref="lyricsContainer" class="lyrics-container" :class="{ 'untimed-lyrics': !lyricsTimed }" :tabindex="lyricsTimed ? -1 : 0" :aria-label="lyricsTimed ? '自动跟随的歌词' : '文本歌词，上下滚动查看'">
+        <div v-for="(line, index) in lyricToShow" :id="`line${index}`" :key="index" class="line" :class="{ highlight: highlightLyricIndex === index, 'near-line': Math.abs(highlightLyricIndex - index) <= 1 }" @click="lyricsTimed && clickLyricLine(line.time)" @dblclick="lyricsTimed && clickLyricLine(line.time, true)" @contextmenu.prevent="openLyricMenu($event, line, 0)">
           <div class="content"><WordLyric :text="line.contents[0]" :words="wordsFor(line)" :seconds="lyricSeconds" /><span v-if="line.contents[1] && settings.showLyricsTranslation" class="translation">{{ line.contents[1] }}</span></div>
         </div>
       </div>
+      </template>
       <ContextMenu ref="lyricMenu"><div class="item" @click="copyLyric(false)">复制歌词</div><div class="item" @click="showShare = true">生成歌词卡片 ↗</div></ContextMenu>
     </section>
     <LyricShare v-if="showShare" :track="currentTrack" :lines="lyricToShow" :initial-index="highlightLyricIndex" @close="showShare = false" />
@@ -50,12 +58,11 @@ import VueSlider from 'vue-slider-component';
 import ContextMenu from '@/components/ContextMenu.vue';
 import { formatTrackTime } from '@/utils/common';
 import { getLyric, getCloudLyric } from '@/api/track';
-import { lyricParser, copyLyric, parseLyric } from '@/utils/lyrics';
+import { parseLyricResponse, copyLyric } from '@/utils/lyrics';
 import AudioWaveform from '@/components/AudioWaveform.vue';
 import HeadphoneVisualizer from '@/components/HeadphoneVisualizer.vue';
 import LyricShare from '@/components/LyricShare.vue';
 import WordLyric from '@/components/WordLyric.vue';
-import { parseYrc } from '@/utils/yrc';
 import request from '@/utils/request';
 import * as Vibrant from 'node-vibrant/dist/vibrant.worker.min.js';
 import Color from 'color';
@@ -80,6 +87,9 @@ export default {
   data() {
     return {
       lyricsInterval: null,
+      lyricStatus: 'loading',
+      instrumental: false,
+      lyricsTimed: true,
       showShare: false,
       showWaveform: false,
       coverColor: '#241e29',
@@ -218,6 +228,8 @@ export default {
       if (show) {
         this.$nextTick(this.animateEntrance);
         this.setLyricsInterval();
+        if (this.lyricStatus === 'error') this.getLyric();
+        this.$nextTick(() => this.syncLyrics(true));
         this.$store.commit('enableScrolling', false);
       } else {
         // 在 Electron 环境下，即使不显示歌词页面，也保持定时器运行以更新 Touch Bar
@@ -232,6 +244,13 @@ export default {
         this.exitFullscreen();
       }
     },
+  },
+  mounted() {
+    this.lyricResizeObserver = new ResizeObserver(() => {
+      if (this.showLyrics) this.syncLyrics(true);
+    });
+    this.lyricResizeObserver.observe(this.$refs.lyricSection);
+    if (this.showLyrics) { this.setLyricsInterval(); this.$nextTick(this.animateEntrance); }
   },
   created() {
     this.getLyric();
@@ -254,6 +273,8 @@ export default {
     document.addEventListener('fullscreenchange', this.handleFullscreenChange);
   },
   beforeDestroy: function () {
+    this.lyricRequestGeneration++;
+    this.lyricResizeObserver?.disconnect();
     document.removeEventListener('keydown', this.handleFullscreenKey);
     document.removeEventListener('fullscreenchange', this.handleFullscreenChange);
     this.entranceAnimations?.forEach(animation => animation.cancel());
@@ -350,81 +371,45 @@ export default {
         this.player.playNextTrack();
       }
     },
-    getLyric() {
+    async getLyric() {
       if (!this.currentTrack.id) return;
+      const generation = this.lyricRequestGeneration = (this.lyricRequestGeneration || 0) + 1;
+      const requestedId = this.currentTrack.id;
       this.lyric = [];
       this.tlyric = [];
       this.romalyric = [];
       this.highlightLyricIndex = -1;
       this.wordLines = [];
-      const requestedId = this.currentTrack.id;
-      request({ url: '/lyric/new', params: { id: requestedId } }).then(data => {
-        if (this.currentTrack.id === requestedId) this.wordLines = parseYrc(data.yrc?.lyric || '');
-      }).catch(() => {});
-      if (
-        this.currentTrack.pc !== null &&
-        this.currentTrack.cd === null &&
-        this.$store.state.data.user?.userId
-      ) {
-        //云盘未设置关联的歌曲获取其内置歌词
-        return getCloudLyric(
-          this.currentTrack.id,
-          this.$store.state.data.user?.userId
-        ).then(data => {
-          if (this.currentTrack.id !== requestedId) return false;
-          this.tlyric = [];
-          this.romalyric = [];
-          this.lyric = data?.lrc?.length > 0 ? parseLyric(data.lrc) : [];
-          this.lyricType = 'translation';
-          return true;
+      this.lyricStatus = 'loading';
+      this.instrumental = false;
+      this.lyricsTimed = true;
+      const current = () => generation === this.lyricRequestGeneration && requestedId === this.currentTrack.id;
+      const apply = (data, prefer = false) => {
+        if (!current()) return;
+        const parsed = parseLyricResponse(data);
+        this.instrumental = this.instrumental || parsed.instrumental;
+        if (parsed.wordLines.length) this.wordLines = parsed.wordLines;
+        if (!parsed.lyric.length || (this.lyric.length && ((this.lyricsTimed && !parsed.timed) || (this.lyricsTimed === parsed.timed && !prefer)))) return;
+        this.lyric = parsed.lyric;
+        this.lyricsTimed = parsed.timed;
+        this.tlyric = parsed.tlyric;
+        this.romalyric = parsed.romalyric;
+        this.lyricType = 'translation';
+        this.lyricStatus = 'ready';
+        this.$nextTick(() => {
+          if (this.lyricsTimed) this.syncLyrics(true);
+          else this.$refs.lyricsContainer?.scrollTo({ top: 0, behavior: 'instant' });
         });
+      };
+      const jobs = [
+        getLyric(requestedId, { refresh: true }).then(data => apply(data)),
+        request({ url: '/lyric/new', params: { id: requestedId } }).then(data => apply(data, true)),
+      ];
+      if (this.currentTrack.pc && this.currentTrack.cd === null && this.$store.state.data.user?.userId) {
+        jobs.push(getCloudLyric(requestedId, this.$store.state.data.user.userId).then(data => apply({ lrc: typeof data.lrc === 'string' ? { lyric: data.lrc } : data.lrc }, true)));
       }
-      return getLyric(this.currentTrack.id).then(data => {
-        if (this.currentTrack.id !== requestedId) return false;
-        if (!data?.lrc?.lyric) {
-          this.lyric = [];
-          this.tlyric = [];
-          this.romalyric = [];
-          return false;
-        } else {
-          let { lyric, tlyric, romalyric } = lyricParser(data);
-          lyric = lyric.filter(
-            l => !/^作(词|曲)\s*(:|：)\s*无$/.exec(l.content)
-          );
-          let includeAM =
-            lyric.length <= 10 &&
-            lyric.map(l => l.content).includes('纯音乐，请欣赏');
-          if (includeAM) {
-            let reg = /^作(词|曲)\s*(:|：)\s*/;
-            let author = this.currentTrack?.ar[0]?.name;
-            lyric = lyric.filter(l => {
-              let regExpArr = l.content.match(reg);
-              return (
-                !regExpArr || l.content.replace(regExpArr[0], '') !== author
-              );
-            });
-          }
-          if (lyric.length === 1 && includeAM) {
-            this.lyric = [];
-            this.tlyric = [];
-            this.romalyric = [];
-            return false;
-          } else {
-            this.lyric = lyric;
-            this.tlyric = tlyric;
-            this.romalyric = romalyric;
-            if (tlyric.length * romalyric.length > 0) {
-              this.lyricType = 'translation';
-            } else {
-              this.lyricType =
-                lyric.length > 0 ? 'translation' : 'romaPronunciation';
-            }
-            return true;
-          }
-        }
-      }).catch(() => {
-        if (this.currentTrack.id === requestedId) { this.lyric = []; this.tlyric = []; this.romalyric = []; }
-      });
+      const results = await Promise.allSettled(jobs);
+      if (current() && !this.lyric.length) this.lyricStatus = results.some(result => result.status === 'fulfilled') ? 'empty' : 'error';
     },
     wordsFor(line) {
       const normalize = value => value.replace(/\s+/g, '');
@@ -470,26 +455,29 @@ export default {
     },
     setLyricsInterval() {
       clearInterval(this.lyricsInterval);
-      this.lyricsInterval = setInterval(() => {
+      this.syncLyrics(true);
+      this.lyricsInterval = setInterval(() => this.syncLyrics(), 50);
+    },
+    syncLyrics(force = false) {
+        if (!this.lyricsTimed) { this.highlightLyricIndex = -1; return; }
         const progress = this.player.seek(null, false) ?? 0;
         this.lyricSeconds = progress;
         let oldHighlightLyricIndex = this.highlightLyricIndex;
-        this.highlightLyricIndex = this.lyricToShow.findIndex((l, index) => {
+        const activeIndex = this.lyricToShow.findIndex((l, index) => {
           const nextLyric = this.lyricToShow[index + 1];
           return (
             progress >= l.time && (nextLyric ? progress < nextLyric.time : true)
           );
         });
-        if (oldHighlightLyricIndex !== this.highlightLyricIndex) {
+        this.highlightLyricIndex = activeIndex < 0 && this.lyricToShow.length ? 0 : activeIndex;
+        if (force || oldHighlightLyricIndex !== this.highlightLyricIndex) {
           // 只在显示歌词页面时才滚动
           if (this.showLyrics) {
-            const el = document.getElementById(
-              `line${this.highlightLyricIndex}`
-            );
+            const el = this.$el.querySelector(`#line${this.highlightLyricIndex}`);
             const container = this.$refs.lyricsContainer;
             if (el && container) {
               const top = container.scrollTop + el.getBoundingClientRect().top - container.getBoundingClientRect().top - container.clientHeight / 2 + el.clientHeight / 2;
-              container.scrollTo({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+              container.scrollTo({ top, behavior: force || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
             }
           }
 
@@ -503,7 +491,6 @@ export default {
             }
           }
         }
-      }, 50);
     },
     moveToFMTrash() {
       this.player.moveToFMTrash();
@@ -567,8 +554,12 @@ button, a { color: inherit; } button { cursor: pointer; } button:disabled { opac
 .lyrics-container::-webkit-scrollbar { display: none; }
 .lyrics-container .line { color: #fff3e9; font-size: clamp(22px,2.5vw,38px); font-weight: 650; line-height: 1.6; padding: 9px 0; transition: opacity .55s,transform .7s cubic-bezier(.22,1,.36,1),filter .55s; opacity: .18; cursor: pointer; transform: scale(.91); filter: blur(.6px); }
 .lyrics-container .line.near-line { opacity: .38; filter: blur(0); } .lyrics-container .line.highlight { opacity: 1; transform: scale(1); filter: none; transform-origin: center; }
+.untimed-label { display: block; font-size: 10px; opacity: .55; letter-spacing: 1px; margin-bottom: 8px; }
+.lyrics-container.untimed-lyrics { height: calc(100% - 24px); padding: 8px 20px 25px; mask-image: linear-gradient(transparent, #000 10%, #000 85%, transparent); }
+.lyrics-container.untimed-lyrics .line { opacity: .9; transform: none; filter: none; cursor: text; font-size: clamp(19px,2vw,29px); font-weight: 500; padding: 4px 0; }
 .translation { display: block; font-size: .5em; font-weight: 400; opacity: .5; }
-.room-no-lyrics { display: grid; place-content: center; height: 100%; font-size: 25px; opacity: .6; gap: 12px; } .room-no-lyrics small { font-size: 11px; opacity: .5; }
+.room-no-lyrics { display: grid; place-content: center; height: 100%; font-size: clamp(17px,2vw,25px); gap: 8px; } .room-no-lyrics small { font-size: 11px; opacity: .55; }
+.lyric-retry { justify-self: center; padding: 5px 12px; font-size: 12px; opacity: .75; border-radius: 16px; background: #ffffff0c; }
 .room-progress ::v-deep .vue-slider-rail { background: #ffffff24; } .room-progress ::v-deep .vue-slider-process { background: #fff0df; } .room-progress ::v-deep .vue-slider-dot-handle { background: #fff0df; box-shadow: none; }
 @media(max-width: 767px) {
  .room-header { padding: 16px 18px; height: 68px; } .room-brand { font-size: 17px; } .room-brand small { display: none; } .room-header-actions { gap: 5px; } .room-header button { padding: 0 10px; height: 32px; font-size: 10px; }
