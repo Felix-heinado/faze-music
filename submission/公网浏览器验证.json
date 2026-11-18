@@ -1,0 +1,63 @@
+{
+  "checks": [
+    {
+      "name": "real recommendation covers",
+      "ok": true
+    },
+    {
+      "name": "search returns songs",
+      "ok": true
+    },
+    {
+      "name": "real browser audio advances",
+      "ok": true
+    },
+    {
+      "name": "correct track selected",
+      "ok": true
+    },
+    {
+      "name": "actual PCM waveform decoded",
+      "ok": true
+    },
+    {
+      "name": "waveform click seeks audio",
+      "ok": true
+    },
+    {
+      "name": "visible progress updates on seek",
+      "ok": true
+    },
+    {
+      "name": "lyrics loaded",
+      "ok": true
+    },
+    {
+      "name": "pause stops audio",
+      "ok": true
+    },
+    {
+      "name": "QR code rendered",
+      "ok": true
+    },
+    {
+      "name": "explore playlists",
+      "ok": true
+    },
+    {
+      "name": "playlist details loaded",
+      "ok": true
+    },
+    {
+      "name": "mobile no document overflow",
+      "ok": true
+    },
+    {
+      "name": "mobile navigation visible",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "api_errors": [],
+  "gateway_notice": "CloudBase test-domain confirmation shown and accepted"
+}

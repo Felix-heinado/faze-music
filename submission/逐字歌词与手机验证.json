@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "name": "YRC timed words rendered from API",
+      "ok": true
+    },
+    {
+      "name": "word highlighting has active partial progress",
+      "ok": true
+    },
+    {
+      "name": "mobile lyric controls visible",
+      "ok": true
+    },
+    {
+      "name": "mobile waveform visible",
+      "ok": true
+    },
+    {
+      "name": "mobile no document overflow with player",
+      "ok": true
+    },
+    {
+      "name": "mobile bottom player fits",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

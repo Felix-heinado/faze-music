@@ -4,6 +4,12 @@ Faze up 团队开发的网易云音乐 Web 客户端，基于 MIT 许可的 [Yes
 
 在线地址：https://felix-heinado-d8ghzqtdi21ba5dc5-1394246534.ap-shanghai.app.tcloudbase.com
 
+首次用浏览器访问腾讯云测试域名时，会出现平台提示页；倒计时结束后点击“确定访问”进入。此提示来自 CloudBase，后续可绑定自己的域名。
+
+主分支为 `main`，开发分支为 `codex/faze-music`。展示图和比赛邮件草稿见 `submission/`。
+
+![作品展示](submission/showcase.png)
+
 ## 功能
 
 - 完整接入 `@neteasecloudmusicapienhanced/api` 4.41.1，前后端同源部署。
