@@ -28,12 +28,14 @@
           <img
             :src="currentTrack.al && currentTrack.al.picUrl | resizeImage(224)"
             loading="lazy"
-            @click="goToAlbum"
+            title="歌曲详情"
+            @click="goToSongDetail"
           />
           <div class="track-info" :title="audioSource">
             <div
-              :class="['name', { 'has-list': hasList() }]"
-              @click="hasList() && goToList()"
+              class="name has-list"
+              title="歌曲详情"
+              @click="goToSongDetail"
             >
               {{ currentTrack.name }}
             </div>
@@ -268,6 +270,10 @@ export default {
     goToList() {
       goToListSource();
     },
+    goToSongDetail() {
+      const id = this.player.currentTrack.id;
+      if (id && this.$route.path !== '/song/' + id) this.$router.push('/song/' + id);
+    },
     goToAlbum() {
       if (this.player.currentTrack.al.id === 0) return;
       this.$router.push({ path: '/album/' + this.player.currentTrack.al.id });
@@ -496,5 +502,27 @@ export default {
   &:active {
     transform: unset;
   }
+}
+</style>
+
+<style lang="scss" scoped>
+@media(max-width:767px) {
+  .player { height:76px; }
+  .player .controls { display:flex;gap:8px;align-items:center;padding:0 12px; }
+  .player .controls .blank { display:none; }
+  .player .playing { flex:1;min-width:0;overflow:hidden; }
+  .player .playing .container { min-width:0;overflow:hidden; }
+  .player .playing .container img { width:42px;height:42px;flex-shrink:0; }
+  .player .playing .track-info { min-width:0;max-width:none;margin-left:9px; }
+  .player .playing .track-info .name { font-size:13px; }
+  .player .playing .track-info .artist { font-size:10px; }
+  .player .playing .like-button { display:none; }
+  .player .middle-control-buttons { flex:none; }
+  .player .middle-control-buttons .container { padding:0; }
+  .player .middle-control-buttons .button-icon { width:28px;margin:0 1px; }
+  .player .middle-control-buttons .button-icon:first-child { display:none; }
+  .player .right-control-buttons { flex:none; }
+  .player .right-control-buttons .container>.button-icon:not(.lyrics-button),.player .right-control-buttons .volume-control { display:none; }
+  .player .right-control-buttons .lyrics-button { margin-left:0!important;width:28px; }
 }
 </style>

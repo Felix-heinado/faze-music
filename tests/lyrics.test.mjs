@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseYrc, wordProgress } from '../src/utils/yrc.js';
 import { parseLyric, parseLyricResponse } from '../src/utils/lyrics.js';
+import { alignedLyrics } from '../src/data/alignedLyrics.js';
 
 test('YRC parses actual word timestamps, punctuation, and spaces, ignoring credit metadata', () => {
   const lines = parseYrc('{"t":0,"c":[{"tx":"作词"}]}\n[22180,4550](22180,290,0)拦(22470,320,0)路(22790,270,0)雨 \n');
@@ -42,4 +43,22 @@ test('untimed Japanese lyric body is retained without inventing timestamps', () 
   const newer = parseLyricResponse({ lrc: { lyric: '{"c":[{"tx":"作词: 作者"}]}\n眠たい体起こして' } });
   assert.equal(newer.lyric[0].content, '眠たい体起こして');
   assert.equal(parseLyricResponse({ lrc: { lyric: '[00:01.00]带时间轴歌词' } }).timed, true);
+});
+
+test('verified local timeline only applies to the exact song and complete matching text', () => {
+  const entry = alignedLyrics['3337781969'];
+  const raw = entry.lines.map(line => line.text).join('\n');
+  const parsed = parseLyricResponse({ lrc: { lyric: raw } }, 3337781969);
+  assert.equal(parsed.timed, true);
+  assert.equal(parsed.timingSource, 'audio-aligned');
+  assert.equal(parsed.lyric.length, 64);
+  assert.ok(parsed.lyric.every((line,i,all) => Number.isFinite(line.time) && line.end > line.time && (!i || line.time > all[i-1].time)));
+  assert.equal(parseLyricResponse({ lrc: { lyric: raw } }, 1).timed, false);
+  assert.equal(parseLyricResponse({ lrc: { lyric: raw.replace('眠たい','違う') } }, 3337781969).timed, false);
+  assert.equal(parseLyricResponse({ lrc: { lyric: '[00:01.00]正式歌词' } }, 3337781969).timingSource, 'official');
+  assert.equal(parseLyricResponse({ lrc: { lyric: '{"c":[{"tx":"作词: 作者"}]}' } }, 3337781969).lyric.length, 0);
+  const at = seconds => parsed.lyric.find((line,i,all) => line.time <= seconds && (!all[i+1] || all[i+1].time > seconds));
+  assert.equal(at(32).content, '今日も僕は君と並んで');
+  assert.equal(at(63).content, 'あの日の情景が浮かぶんだ');
+  assert.equal(at(145).content, '限りなく近づいて行くんだ');
 });

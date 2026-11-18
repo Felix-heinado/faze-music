@@ -1,6 +1,6 @@
 <template>
   <div id="app" :class="{ 'user-select-none': userSelectNone }">
-    <Scrollbar v-show="!showLyrics" ref="scrollbar" />
+    <Scrollbar v-show="!showLyrics && $route.name !== 'songDetail'" ref="scrollbar" />
     <Navbar v-show="showNavbar" ref="navbar" />
     <main
       ref="main"
@@ -71,7 +71,7 @@ export default {
       return this.player.enabled && this.$route.name !== 'lastfmCallback';
     },
     showNavbar() {
-      return this.$route.name !== 'lastfmCallback';
+      return !['lastfmCallback', 'songDetail'].includes(this.$route.name);
     },
   },
   created() {

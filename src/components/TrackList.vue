@@ -13,6 +13,7 @@
       </div>
       <hr v-show="type !== 'cloudDisk'" />
       <div class="item" @click="play">{{ $t('contextMenu.play') }}</div>
+      <div class="item" @click="$router.push('/song/' + (rightClickedTrack.id || rightClickedTrack.songId))">歌曲详情 ↗</div>
       <div class="item" @click="addToQueue">{{
         $t('contextMenu.addToQueue')
       }}</div>

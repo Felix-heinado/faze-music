@@ -26,7 +26,7 @@
           <button aria-label="下一首" @click="playNextTrack"><svg-icon icon-class="next" /></button>
           <button aria-label="随机播放" :class="{ active: player.shuffle }" @click="switchShuffle"><svg-icon icon-class="shuffle" /></button>
         </div>
-        <div class="room-tools"><button :aria-pressed="showWaveform" @click="showWaveform = !showWaveform">{{ showWaveform ? '收起音频波形' : '展开音频波形' }}</button><router-link to="/workbench" @click.native="toggleLyrics">播放工作台 ↗</router-link><button aria-label="切换静音" @click="mute"><svg-icon :icon-class="volume === 0 ? 'volume-mute' : 'volume'" /></button></div>
+        <div class="room-tools"><button :aria-pressed="showWaveform" @click="showWaveform = !showWaveform">{{ showWaveform ? '收起音频波形' : '展开音频波形' }}</button><router-link :to="'/song/' + currentTrack.id" @click.native="toggleLyrics">歌曲详情 ↗</router-link><router-link to="/workbench" @click.native="toggleLyrics">播放工作台 ↗</router-link><button aria-label="切换静音" @click="mute"><svg-icon :icon-class="volume === 0 ? 'volume-mute' : 'volume'" /></button></div>
         <AudioWaveform v-if="showWaveform" />
       </div>
     </div>
@@ -39,6 +39,7 @@
       </div>
       <template v-else>
       <small v-if="!lyricsTimed" class="untimed-label">文本歌词 · 暂无时间轴，可上下滚动</small>
+      <small v-else-if="timingSource === 'audio-aligned'" class="aligned-label">音频对齐时间轴</small>
       <div ref="lyricsContainer" class="lyrics-container" :class="{ 'untimed-lyrics': !lyricsTimed }" :tabindex="lyricsTimed ? -1 : 0" :aria-label="lyricsTimed ? '自动跟随的歌词' : '文本歌词，上下滚动查看'">
         <div v-for="(line, index) in lyricToShow" :id="`line${index}`" :key="index" class="line" :class="{ highlight: highlightLyricIndex === index, 'near-line': Math.abs(highlightLyricIndex - index) <= 1 }" @click="lyricsTimed && clickLyricLine(line.time)" @dblclick="lyricsTimed && clickLyricLine(line.time, true)" @contextmenu.prevent="openLyricMenu($event, line, 0)">
           <div class="content"><WordLyric :text="line.contents[0]" :words="wordsFor(line)" :seconds="lyricSeconds" /><span v-if="line.contents[1] && settings.showLyricsTranslation" class="translation">{{ line.contents[1] }}</span></div>
@@ -90,6 +91,7 @@ export default {
       lyricStatus: 'loading',
       instrumental: false,
       lyricsTimed: true,
+      timingSource: null,
       showShare: false,
       showWaveform: false,
       coverColor: '#241e29',
@@ -383,15 +385,18 @@ export default {
       this.lyricStatus = 'loading';
       this.instrumental = false;
       this.lyricsTimed = true;
+      this.timingSource = null;
       const current = () => generation === this.lyricRequestGeneration && requestedId === this.currentTrack.id;
       const apply = (data, prefer = false) => {
         if (!current()) return;
-        const parsed = parseLyricResponse(data);
+        const parsed = parseLyricResponse(data, requestedId);
         this.instrumental = this.instrumental || parsed.instrumental;
         if (parsed.wordLines.length) this.wordLines = parsed.wordLines;
-        if (!parsed.lyric.length || (this.lyric.length && ((this.lyricsTimed && !parsed.timed) || (this.lyricsTimed === parsed.timed && !prefer)))) return;
+        const priority = source => source === 'official' ? 2 : source === 'audio-aligned' ? 1 : 0;
+        if (!parsed.lyric.length || (this.lyric.length && (priority(this.timingSource) > priority(parsed.timingSource) || (priority(this.timingSource) === priority(parsed.timingSource) && !prefer)))) return;
         this.lyric = parsed.lyric;
         this.lyricsTimed = parsed.timed;
+        this.timingSource = parsed.timingSource;
         this.tlyric = parsed.tlyric;
         this.romalyric = parsed.romalyric;
         this.lyricType = 'translation';
@@ -555,6 +560,7 @@ button, a { color: inherit; } button { cursor: pointer; } button:disabled { opac
 .lyrics-container .line { color: #fff3e9; font-size: clamp(22px,2.5vw,38px); font-weight: 650; line-height: 1.6; padding: 9px 0; transition: opacity .55s,transform .7s cubic-bezier(.22,1,.36,1),filter .55s; opacity: .18; cursor: pointer; transform: scale(.91); filter: blur(.6px); }
 .lyrics-container .line.near-line { opacity: .38; filter: blur(0); } .lyrics-container .line.highlight { opacity: 1; transform: scale(1); filter: none; transform-origin: center; }
 .untimed-label { display: block; font-size: 10px; opacity: .55; letter-spacing: 1px; margin-bottom: 8px; }
+.aligned-label { position:absolute;top:0;left:0;width:100%;font-size:9px;opacity:.42;letter-spacing:1px;pointer-events:none; }
 .lyrics-container.untimed-lyrics { height: calc(100% - 24px); padding: 8px 20px 25px; mask-image: linear-gradient(transparent, #000 10%, #000 85%, transparent); }
 .lyrics-container.untimed-lyrics .line { opacity: .9; transform: none; filter: none; cursor: text; font-size: clamp(19px,2vw,29px); font-weight: 500; padding: 4px 0; }
 .translation { display: block; font-size: .5em; font-weight: 400; opacity: .5; }

@@ -81,6 +81,7 @@
     <div v-if="showTrackTime" class="time">
       {{ track.dt | formatTime }}
     </div>
+    <router-link class="track-detail-link" :to="'/song/' + (track.id || track.songId)" :aria-label="'查看 ' + track.name + ' 的歌曲详情'" title="歌曲详情" @click.native.stop @dblclick.native.stop>↗</router-link>
 
     <div v-if="track.playCount" class="count"> {{ track.playCount }}</div>
   </div>

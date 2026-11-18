@@ -107,3 +107,5 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 .playlist-work-tools { display: flex; align-items: center; gap: 18px; margin: 28px 0 20px; color: var(--color-text); label { display: flex; gap: 10px; align-items: center; flex: 1; padding: 12px 15px; border-radius: 9px; background: var(--color-secondary-bg); } .svg-icon { width: 13px; height: 13px; opacity: .5; } input { border: 0; outline: 0; background: transparent; color: inherit; width: 100%; min-width: 0; font-size: 12px; } > span { font-size: 11px; color: var(--color-secondary); } button { color: var(--color-primary); background: var(--color-primary-bg); font-size: 11px; border-radius: 8px; padding: 12px; } button:disabled { opacity: .4; } }
 @media(max-width:767px) { .playlist-work-tools { flex-wrap: wrap; gap: 10px; label { flex-basis: 100%; } } }
+.track-detail-link { flex-shrink:0;padding:10px;color:var(--color-secondary);font-size:15px;opacity:.6; }
+.track-detail-link:hover,.track-detail-link:focus-visible { opacity:1;color:var(--color-primary); }

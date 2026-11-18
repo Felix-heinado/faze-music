@@ -1,4 +1,5 @@
 import { parseYrc } from './yrc.js';
+import { alignedLyrics } from '../data/alignedLyrics.js';
 
 export function lyricParser(lrc) {
   return {
@@ -11,7 +12,7 @@ export function lyricParser(lrc) {
 }
 
 /** Both lyric endpoints may provide LRC, YRC, or only contributor credits. */
-export function parseLyricResponse(data = {}) {
+export function parseLyricResponse(data = {}, songId = null) {
   const parsed = lyricParser(data);
   const wordLines = parseYrc(data.yrc?.lyric || '');
   let lyric = parsed.lyric.filter(line => line.content.trim());
@@ -19,15 +20,23 @@ export function parseLyricResponse(data = {}) {
     lyric = wordLines.map(line => ({ time: line.start, rawTime: String(line.start), content: line.text }));
   }
   const isCredit = text => /^(?:作词|作曲|词|曲|编曲|制作人|演唱|录音|混音|母带|出品|发行)\s*[:：]/.test(text.trim());
-  const timed = lyric.some(line => !isCredit(line.content));
+  let timed = lyric.some(line => !isCredit(line.content));
+  let timingSource = timed ? 'official' : null;
   if (!timed) {
     // Untimed lyrics are real lyrics too; retain their text without fake timing.
     lyric = (data.lrc?.lyric || '').split(/\r?\n/).map(line => line.trim())
       .filter(line => line && !/^[\[{]/.test(line) && !isCredit(line))
       .map((content, index) => ({ time: null, rawTime: `text-${index}`, content }));
+    const aligned = alignedLyrics[String(songId)];
+    const normalized = text => text.replace(/\s+/g, '').normalize('NFKC');
+    if (aligned && lyric.length === aligned.lines.length && lyric.every((line,index) => normalized(line.content) === normalized(aligned.lines[index].text))) {
+      lyric = aligned.lines.map(line => ({ time: line.start, end: line.end, rawTime: `aligned-${line.start}`, content: line.text }));
+      timed = true;
+      timingSource = 'audio-aligned';
+    }
   }
   const instrumental = data.nolyric === true || lyric.some(line => /^纯音乐[，,]?\s*请欣赏[。.!！]?$/.test(line.content.trim()));
-  return { ...parsed, lyric: instrumental ? [] : lyric, wordLines, instrumental, timed };
+  return { ...parsed, lyric: instrumental ? [] : lyric, wordLines, instrumental, timed, timingSource };
 }
 
 // regexr.com/6e52n
