@@ -1,0 +1,92 @@
+{
+  "checks": [
+    {
+      "name": "actual LRC body visible at bottom",
+      "ok": true
+    },
+    {
+      "name": "wave has fewer broad peaks than original raw audio window",
+      "ok": true
+    },
+    {
+      "name": "visible amplitude restored with bounded motion",
+      "ok": true
+    },
+    {
+      "name": "sparse waveform still follows actual audio",
+      "ok": true
+    },
+    {
+      "name": "pause flattens pulse and steadies contour",
+      "ok": true
+    },
+    {
+      "name": "active lyric stays centered after resize 1366x600",
+      "ok": true
+    },
+    {
+      "name": "active lyric stays centered after resize 390x667",
+      "ok": true
+    },
+    {
+      "name": "active lyric stays centered after resize 844x390",
+      "ok": true
+    },
+    {
+      "name": "active lyric stays centered after resize 1366x768",
+      "ok": true
+    },
+    {
+      "name": "reopening at paused position recenters lyric",
+      "ok": true
+    },
+    {
+      "name": "second real song loads correct lyric on track switch",
+      "ok": true
+    },
+    {
+      "name": "real YRC is visible and word highlight advances",
+      "ok": true
+    },
+    {
+      "name": "new lyric endpoint supplies body when legacy endpoint fails",
+      "ok": true
+    },
+    {
+      "name": "request failure shows retry instead of no-lyrics message",
+      "ok": true
+    },
+    {
+      "name": "retry recovers actual lyric body",
+      "ok": true
+    },
+    {
+      "name": "credit-only response explicitly says body unavailable",
+      "ok": true
+    },
+    {
+      "name": "user song retains complete untimed Japanese lyrics",
+      "ok": true
+    },
+    {
+      "name": "untimed body is visible with explicit text-lyrics label",
+      "ok": true
+    },
+    {
+      "name": "untimed lyrics can scroll through full body",
+      "ok": true
+    },
+    {
+      "name": "untimed lyric text is also available for sharing",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "motion": {
+    "maxPulse": 14.263260841369629,
+    "maxOutline": 6.757107734680176,
+    "maxPeaks": 9,
+    "rawPeaks": 126,
+    "changing": true
+  }
+}
