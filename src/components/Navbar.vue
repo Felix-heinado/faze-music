@@ -16,6 +16,7 @@
         /></button-icon>
       </div>
       <div class="navigation-links">
+        <router-link to="/workbench" :class="{ active: $route.name === 'workbench' }">工作台</router-link>
         <router-link to="/" :class="{ active: $route.name === 'home' }">{{
           $t('nav.home')
         }}</router-link>

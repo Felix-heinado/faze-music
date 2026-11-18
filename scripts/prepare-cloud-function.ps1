@@ -8,7 +8,7 @@ Copy-Item -LiteralPath (Join-Path $projectDirectory 'dist') -Destination $functi
 Copy-Item -LiteralPath (Join-Path $projectDirectory 'LICENSE') -Destination $functionDirectory -Force
 Copy-Item -LiteralPath (Join-Path $projectDirectory 'THIRD_PARTY_NOTICES.md') -Destination $functionDirectory -Force
 $package = @{
-  name = 'faze-music-cloud-function'; version = '1.0.0'; private = $true
+  name = 'faze-music-cloud-function'; version = (Get-Content -LiteralPath (Join-Path $projectDirectory 'package.json') -Raw | ConvertFrom-Json).version; private = $true
   dependencies = @{ '@neteasecloudmusicapienhanced/api' = '4.41.1'; express = '5.3.0'; 'express-fileupload' = '1.5.2' }
 }
 $package | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $functionDirectory 'package.json') -Encoding utf8

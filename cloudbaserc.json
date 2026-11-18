@@ -3,19 +3,19 @@
   "region": "ap-shanghai",
   "functions": [
     {
-      "runtime": "Nodejs24.11",
-      "handler": "index.main",
-      "gatewayPath": "/",
-      "timeout": 60,
-      "installDependency": false,
-      "memorySize": 256,
-      "public": true,
-      "dir": ".cloudbase-function",
       "type": "HTTP",
-      "name": "faze-music-web",
+      "dir": ".cloudbase-function",
       "ignore": [
         ".git"
-      ]
+      ],
+      "installDependency": false,
+      "public": true,
+      "runtime": "Nodejs24.11",
+      "gatewayPath": "/",
+      "handler": "index.main",
+      "timeout": 60,
+      "name": "faze-music-web",
+      "memorySize": 256
     }
   ]
 }

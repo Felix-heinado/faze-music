@@ -18,9 +18,7 @@
     <Toast />
     <ModalAddTrackToPlaylist v-if="isAccountLoggedIn" />
     <ModalNewPlaylist v-if="isAccountLoggedIn" />
-    <transition v-if="enablePlayer" name="slide-up">
-      <Lyrics v-show="showLyrics" />
-    </transition>
+    <Lyrics v-if="enablePlayer" v-show="showLyrics" />
   </div>
 </template>
 
@@ -83,6 +81,7 @@ export default {
   },
   methods: {
     handleKeydown(e) {
+      if (e.target.closest('[role="dialog"]') || ['TEXTAREA', 'SELECT', 'BUTTON'].includes(e.target.tagName) || e.target.isContentEditable) return;
       if (e.code === 'Space') {
         if (e.target.tagName === 'INPUT') return false;
         if (this.$route.name === 'mv') return false;

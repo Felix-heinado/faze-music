@@ -1,6 +1,6 @@
 {
   "name": "faze-music",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Faze up 网易云音乐客户端，基于 YesPlayMusic 二次开发",
   "author": "Faze up; upstream: qier222 and YesPlayMusic contributors",
@@ -13,7 +13,9 @@
     "start": "node server/index.cjs",
     "test": "node --test tests/*.test.mjs"
   },
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "dependencies": {
     "@neteasecloudmusicapienhanced/api": "4.41.1",
     "axios": "^1.20.0",

@@ -1,310 +1,49 @@
 <template>
-  <transition name="slide-up">
-    <div
-      class="lyrics-page"
-      :class="{ 'no-lyric': noLyric }"
-      :data-theme="theme"
-    >
-      <div
-        v-if="
-          (settings.lyricsBackground === 'blur') |
-            (settings.lyricsBackground === 'dynamic')
-        "
-        class="lyrics-background"
-        :class="{
-          'dynamic-background': settings.lyricsBackground === 'dynamic',
-        }"
-      >
-        <div
-          class="top-right"
-          :style="{ backgroundImage: `url(${bgImageUrl})` }"
-        />
-        <div
-          class="bottom-left"
-          :style="{ backgroundImage: `url(${bgImageUrl})` }"
-        />
+  <div class="lyrics-page listening-room" data-theme="dark" :style="{ '--cover-color': coverColor, '--cover-accent': coverAccent }">
+    <div class="room-artwork-bg" :style="{ backgroundImage: `url(${bgImageUrl})` }" aria-hidden="true" />
+    <header class="room-header">
+      <button class="room-exit" aria-label="收起沉浸播放页" @click="toggleLyrics"><svg-icon icon-class="arrow-down" /></button>
+      <span class="room-brand">FAZE<span>.</span> <small>THE LISTENING ROOM</small></span>
+      <div class="room-header-actions"><button :disabled="!lyric.length" @click="showShare = true">分享歌词 ↗</button><button :aria-label="isFullscreen ? '退出全屏' : '进入全屏'" @click="fullscreen"><svg-icon :icon-class="isFullscreen ? 'fullscreen-exit' : 'fullscreen'" /></button></div>
+    </header>
+    <div ref="stage" class="room-stage">
+      <div ref="coverSide" class="room-cover-side">
+        <div class="room-cover" :class="{ playing: player.playing }"><img :src="imageUrl" :alt="currentTrack.name + ' 专辑封面'" /></div>
+        <span class="room-cover-caption">{{ album.name }}<span>FAZE UP / {{ player.playing ? 'NOW PLAYING' : 'PAUSED' }}</span></span>
       </div>
-      <div
-        v-if="settings.lyricsBackground === true"
-        class="gradient-background"
-        :style="{ background }"
-      ></div>
-
-      <div class="left-side">
-        <div>
-          <div v-if="settings.showLyricsTime" class="date">
-            {{ date }}
+      <div ref="visualSide" class="room-visual-side">
+        <HeadphoneVisualizer :active="showLyrics">
+          <div class="room-track-caption"><span :title="currentTrack.name">{{ currentTrack.name }}</span><span :title="artist.name">{{ artist.name }}</span></div>
+          <div class="progress-bar room-progress">
+            <vue-slider v-model="player.progress" :min="0" :max="player.currentTrackDuration" :interval="1" :drag-on-click="true" :duration="0" :dot-size="9" :height="3" :tooltip-formatter="formatTrackTime" :lazy="true" :silent="true" />
+            <div class="room-time"><span>{{ formatTrackTime(player.progress) || '0:00' }}</span><span>{{ formatTrackTime(player.currentTrackDuration) }}</span></div>
           </div>
-          <div class="cover">
-            <div class="cover-container">
-              <img :src="imageUrl" loading="lazy" />
-              <div
-                class="shadow"
-                :style="{ backgroundImage: `url(${imageUrl})` }"
-              ></div>
-            </div>
-          </div>
-          <div class="controls">
-            <AudioWaveform />
-            <div class="top-part">
-              <div class="track-info">
-                <div class="title" :title="currentTrack.name">
-                  <router-link
-                    v-if="hasList()"
-                    :to="`${getListPath()}`"
-                    @click.native="toggleLyrics"
-                    >{{ currentTrack.name }}
-                  </router-link>
-                  <span v-else>
-                    {{ currentTrack.name }}
-                  </span>
-                </div>
-                <div class="subtitle">
-                  <router-link
-                    v-if="artist.id !== 0"
-                    :to="`/artist/${artist.id}`"
-                    @click.native="toggleLyrics"
-                    >{{ artist.name }}
-                  </router-link>
-                  <span v-else>
-                    {{ artist.name }}
-                  </span>
-                  <span v-if="album.id !== 0">
-                    -
-                    <router-link
-                      :to="`/album/${album.id}`"
-                      :title="album.name"
-                      @click.native="toggleLyrics"
-                      >{{ album.name }}
-                    </router-link>
-                  </span>
-                </div>
-              </div>
-              <div class="top-right">
-                <div class="volume-control">
-                  <button-icon :title="$t('player.mute')" @click.native="mute">
-                    <svg-icon v-show="volume > 0.5" icon-class="volume" />
-                    <svg-icon v-show="volume === 0" icon-class="volume-mute" />
-                    <svg-icon
-                      v-show="volume <= 0.5 && volume !== 0"
-                      icon-class="volume-half"
-                    />
-                  </button-icon>
-                  <div class="volume-bar">
-                    <vue-slider
-                      v-model="volume"
-                      :min="0"
-                      :max="1"
-                      :interval="0.01"
-                      :drag-on-click="true"
-                      :duration="0"
-                      tooltip="none"
-                      :dot-size="12"
-                    ></vue-slider>
-                  </div>
-                </div>
-                <div class="buttons">
-                  <button-icon
-                    :title="$t('player.like')"
-                    @click.native="likeATrack(player.currentTrack.id)"
-                  >
-                    <svg-icon
-                      :icon-class="
-                        player.isCurrentTrackLiked ? 'heart-solid' : 'heart'
-                      "
-                    />
-                  </button-icon>
-                  <button-icon
-                    :title="$t('contextMenu.addToPlaylist')"
-                    @click.native="addToPlaylist"
-                  >
-                    <svg-icon icon-class="plus" />
-                  </button-icon>
-                  <!-- <button-icon @click.native="openMenu" title="Menu"
-                    ><svg-icon icon-class="more"
-                  /></button-icon> -->
-                </div>
-              </div>
-            </div>
-            <div class="progress-bar">
-              <span>{{ formatTrackTime(player.progress) || '0:00' }}</span>
-              <div class="slider">
-                <vue-slider
-                  v-model="player.progress"
-                  :min="0"
-                  :max="player.currentTrackDuration"
-                  :interval="1"
-                  :drag-on-click="true"
-                  :duration="0"
-                  :dot-size="12"
-                  :height="2"
-                  :tooltip-formatter="formatTrackTime"
-                  :lazy="true"
-                  :silent="true"
-                ></vue-slider>
-              </div>
-              <span>{{ formatTrackTime(player.currentTrackDuration) }}</span>
-            </div>
-            <div class="media-controls">
-              <button-icon
-                v-show="!player.isPersonalFM"
-                :title="
-                  player.repeatMode === 'one'
-                    ? $t('player.repeatTrack')
-                    : $t('player.repeat')
-                "
-                :class="{ active: player.repeatMode !== 'off' }"
-                @click.native="switchRepeatMode"
-              >
-                <svg-icon
-                  v-show="player.repeatMode !== 'one'"
-                  icon-class="repeat"
-                />
-                <svg-icon
-                  v-show="player.repeatMode === 'one'"
-                  icon-class="repeat-1"
-                />
-              </button-icon>
-              <div class="middle">
-                <button-icon
-                  v-show="!player.isPersonalFM"
-                  :title="$t('player.previous')"
-                  @click.native="playPrevTrack"
-                >
-                  <svg-icon icon-class="previous" />
-                </button-icon>
-                <button-icon
-                  v-show="player.isPersonalFM"
-                  title="不喜欢"
-                  @click.native="moveToFMTrash"
-                >
-                  <svg-icon icon-class="thumbs-down" />
-                </button-icon>
-                <button-icon
-                  id="play"
-                  :title="$t(player.playing ? 'player.pause' : 'player.play')"
-                  @click.native="playOrPause"
-                >
-                  <svg-icon :icon-class="player.playing ? 'pause' : 'play'" />
-                </button-icon>
-                <button-icon
-                  :title="$t('player.next')"
-                  @click.native="playNextTrack"
-                >
-                  <svg-icon icon-class="next" />
-                </button-icon>
-              </div>
-              <button-icon
-                v-show="!player.isPersonalFM"
-                :title="$t('player.shuffle')"
-                :class="{ active: player.shuffle }"
-                @click.native="switchShuffle"
-              >
-                <svg-icon icon-class="shuffle" />
-              </button-icon>
-              <button-icon
-                v-show="
-                  isShowLyricTypeSwitch &&
-                  $store.state.settings.showLyricsTranslation &&
-                  lyricType === 'translation'
-                "
-                :title="$t('player.translationLyric')"
-                @click.native="switchLyricType"
-              >
-                <span class="lyric-switch-icon">译</span>
-              </button-icon>
-              <button-icon
-                v-show="
-                  isShowLyricTypeSwitch &&
-                  $store.state.settings.showLyricsTranslation &&
-                  lyricType === 'romaPronunciation'
-                "
-                :title="$t('player.PronunciationLyric')"
-                @click.native="switchLyricType"
-              >
-                <span class="lyric-switch-icon">音</span>
-              </button-icon>
-            </div>
-          </div>
+        </HeadphoneVisualizer>
+        <div class="media-controls room-controls">
+          <button :aria-label="player.repeatMode === 'one' ? '单曲循环' : '切换循环'" :class="{ active: player.repeatMode !== 'off' }" @click="switchRepeatMode"><svg-icon :icon-class="player.repeatMode === 'one' ? 'repeat-1' : 'repeat'" /></button>
+          <button aria-label="上一首" @click="playPrevTrack"><svg-icon icon-class="previous" /></button>
+          <button id="play" :aria-label="player.playing ? '暂停' : '播放'" @click="playOrPause"><svg-icon :icon-class="player.playing ? 'pause' : 'play'" /></button>
+          <button aria-label="下一首" @click="playNextTrack"><svg-icon icon-class="next" /></button>
+          <button aria-label="随机播放" :class="{ active: player.shuffle }" @click="switchShuffle"><svg-icon icon-class="shuffle" /></button>
         </div>
-      </div>
-      <div class="right-side">
-        <transition name="slide-fade">
-          <div
-            v-show="!noLyric"
-            ref="lyricsContainer"
-            class="lyrics-container"
-            :style="lyricFontSize"
-          >
-            <div id="line-1" class="line"></div>
-            <div
-              v-for="(line, index) in lyricToShow"
-              :id="`line${index}`"
-              :key="index"
-              class="line"
-              :class="{
-                highlight: highlightLyricIndex === index,
-              }"
-              @click="clickLyricLine(line.time)"
-              @dblclick="clickLyricLine(line.time, true)"
-            >
-              <div class="content">
-                <WordLyric
-                  v-if="line.contents[0]"
-                  :text="line.contents[0]"
-                  :words="wordsFor(line)"
-                  :seconds="lyricSeconds"
-                  @click.right="openLyricMenu($event, line, 0)"
-                />
-                <br />
-                <span
-                  v-if="
-                    line.contents[1] &&
-                    $store.state.settings.showLyricsTranslation
-                  "
-                  class="translation"
-                  @click.right="openLyricMenu($event, line, 1)"
-                  >{{ line.contents[1] }}</span
-                >
-              </div>
-            </div>
-            <div id="line-end" class="line"></div>
-            <ContextMenu v-if="!noLyric" ref="lyricMenu">
-              <div class="item" @click="copyLyric(false)">{{
-                $t('contextMenu.copyLyric')
-              }}</div>
-              <div
-                v-if="
-                  rightClickLyric &&
-                  rightClickLyric.contents[1] &&
-                  $store.state.settings.showLyricsTranslation
-                "
-                class="item"
-                @click="copyLyric(true)"
-                >{{ $t('contextMenu.copyLyricWithTranslation') }}</div
-              >
-            </ContextMenu>
-          </div>
-        </transition>
-      </div>
-      <div class="close-button" @click="toggleLyrics">
-        <button>
-          <svg-icon icon-class="arrow-down" />
-        </button>
-      </div>
-      <div class="close-button" style="left: 24px" @click="fullscreen">
-        <button>
-          <svg-icon v-if="isFullscreen" icon-class="fullscreen-exit" />
-          <svg-icon v-else icon-class="fullscreen" />
-        </button>
+        <div class="room-tools"><button :aria-pressed="showWaveform" @click="showWaveform = !showWaveform">{{ showWaveform ? '收起音频波形' : '展开音频波形' }}</button><router-link to="/workbench" @click.native="toggleLyrics">播放工作台 ↗</router-link><button aria-label="切换静音" @click="mute"><svg-icon :icon-class="volume === 0 ? 'volume-mute' : 'volume'" /></button></div>
+        <AudioWaveform v-if="showWaveform" />
       </div>
     </div>
-  </transition>
+    <section ref="lyricSection" class="room-lyric-section" aria-label="动态歌词">
+      <div v-if="noLyric" class="room-no-lyrics">让音乐，填满这一刻。<small>当前歌曲暂无歌词</small></div>
+      <div v-else ref="lyricsContainer" class="lyrics-container">
+        <div v-for="(line, index) in lyricToShow" :id="`line${index}`" :key="index" class="line" :class="{ highlight: highlightLyricIndex === index, 'near-line': Math.abs(highlightLyricIndex - index) <= 1 }" @click="clickLyricLine(line.time)" @dblclick="clickLyricLine(line.time, true)" @contextmenu.prevent="openLyricMenu($event, line, 0)">
+          <div class="content"><WordLyric :text="line.contents[0]" :words="wordsFor(line)" :seconds="lyricSeconds" /><span v-if="line.contents[1] && settings.showLyricsTranslation" class="translation">{{ line.contents[1] }}</span></div>
+        </div>
+      </div>
+      <ContextMenu ref="lyricMenu"><div class="item" @click="copyLyric(false)">复制歌词</div><div class="item" @click="showShare = true">生成歌词卡片 ↗</div></ContextMenu>
+    </section>
+    <LyricShare v-if="showShare" :track="currentTrack" :lines="lyricToShow" :initial-index="highlightLyricIndex" @close="showShare = false" />
+  </div>
 </template>
-
 <script>
-// The lyrics page of Apple Music is so gorgeous, so I copy the design.
-// Some of the codes are from https://github.com/sl1673495/vue-netease-music
+// Lyrics fetching builds on YesPlayMusic; Faze adds the listening-room layout.
 
 import { mapState, mapMutations, mapActions } from 'vuex';
 import VueSlider from 'vue-slider-component';
@@ -312,8 +51,9 @@ import ContextMenu from '@/components/ContextMenu.vue';
 import { formatTrackTime } from '@/utils/common';
 import { getLyric, getCloudLyric } from '@/api/track';
 import { lyricParser, copyLyric, parseLyric } from '@/utils/lyrics';
-import ButtonIcon from '@/components/ButtonIcon.vue';
 import AudioWaveform from '@/components/AudioWaveform.vue';
+import HeadphoneVisualizer from '@/components/HeadphoneVisualizer.vue';
+import LyricShare from '@/components/LyricShare.vue';
 import WordLyric from '@/components/WordLyric.vue';
 import { parseYrc } from '@/utils/yrc';
 import request from '@/utils/request';
@@ -331,14 +71,19 @@ export default {
   name: 'Lyrics',
   components: {
     VueSlider,
-    ButtonIcon,
     ContextMenu,
     AudioWaveform,
+    HeadphoneVisualizer,
+    LyricShare,
     WordLyric,
   },
   data() {
     return {
       lyricsInterval: null,
+      showShare: false,
+      showWaveform: false,
+      coverColor: '#241e29',
+      coverAccent: '#564359',
       wordLines: [],
       lyricSeconds: 0,
       lyric: [],
@@ -464,11 +209,14 @@ export default {
   },
   watch: {
     currentTrack() {
+      this.showShare = false;
       this.getLyric();
       this.getCoverColor();
+      if (this.showLyrics) this.$nextTick(this.animateEntrance);
     },
     showLyrics(show) {
       if (show) {
+        this.$nextTick(this.animateEntrance);
         this.setLyricsInterval();
         this.$store.commit('enableScrolling', false);
       } else {
@@ -493,17 +241,22 @@ export default {
     if (process.env.IS_ELECTRON === true) {
       this.setLyricsInterval();
     }
-    document.addEventListener('keydown', e => {
+    this.handleFullscreenKey = e => {
       if (e.key === 'F11') {
         e.preventDefault();
         this.fullscreen();
       }
-    });
-    document.addEventListener('fullscreenchange', () => {
+    };
+    this.handleFullscreenChange = () => {
       this.isFullscreen = !!document.fullscreenElement;
-    });
+    };
+    document.addEventListener('keydown', this.handleFullscreenKey);
+    document.addEventListener('fullscreenchange', this.handleFullscreenChange);
   },
   beforeDestroy: function () {
+    document.removeEventListener('keydown', this.handleFullscreenKey);
+    document.removeEventListener('fullscreenchange', this.handleFullscreenChange);
+    this.entranceAnimations?.forEach(animation => animation.cancel());
     if (this.timer) {
       clearInterval(this.timer);
     }
@@ -513,6 +266,27 @@ export default {
     clearInterval(this.lyricsInterval);
   },
   methods: {
+    animateEntrance() {
+      this.entranceAnimations?.forEach(animation => animation.cancel());
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const cover = this.$refs.coverSide, visual = this.$refs.visualSide, lyrics = this.$refs.lyricSection;
+      if (!cover || !visual || !lyrics) return;
+      const bounds = cover.getBoundingClientRect();
+      const mobile = innerWidth < 768;
+      const x = mobile ? 0 : innerWidth / 2 - bounds.left - bounds.width / 2;
+      const y = mobile ? 30 : (innerHeight - 80) / 2 - bounds.top - bounds.height / 2;
+      const timing = { duration: mobile ? 1500 : 2800, easing: 'linear' };
+      this.entranceAnimations = [
+        cover.animate([
+          { transform: `translate(${x}px,${y}px) scale(.92)`, opacity: 0, offset: 0 },
+          { transform: `translate(${x}px,${y}px) scale(1)`, opacity: 1, offset: .36 },
+          { transform: `translate(${x}px,${y}px) scale(1)`, opacity: 1, offset: .48, easing: 'cubic-bezier(.22,1,.36,1)' },
+          { transform: 'translate(0,0) scale(1)', opacity: 1, offset: 1 },
+        ], timing),
+        visual.animate([{ opacity: 0, transform: 'translateX(25px)', offset: 0 }, { opacity: 0, transform: 'translateX(25px)', offset: .5 }, { opacity: 1, transform: 'translateX(0)', offset: 1 }], timing),
+        lyrics.animate([{ opacity: 0, offset: 0 }, { opacity: 0, offset: .7 }, { opacity: 1, offset: 1 }], timing),
+      ];
+    },
     ...mapMutations(['toggleLyrics', 'updateModal']),
     ...mapActions(['likeATrack']),
     initDate() {
@@ -578,6 +352,10 @@ export default {
     },
     getLyric() {
       if (!this.currentTrack.id) return;
+      this.lyric = [];
+      this.tlyric = [];
+      this.romalyric = [];
+      this.highlightLyricIndex = -1;
       this.wordLines = [];
       const requestedId = this.currentTrack.id;
       request({ url: '/lyric/new', params: { id: requestedId } }).then(data => {
@@ -593,6 +371,7 @@ export default {
           this.currentTrack.id,
           this.$store.state.data.user?.userId
         ).then(data => {
+          if (this.currentTrack.id !== requestedId) return false;
           this.tlyric = [];
           this.romalyric = [];
           this.lyric = data?.lrc?.length > 0 ? parseLyric(data.lrc) : [];
@@ -643,7 +422,9 @@ export default {
             return true;
           }
         }
-      }).catch(() => { this.lyric = []; this.tlyric = []; this.romalyric = []; });
+      }).catch(() => {
+        if (this.currentTrack.id === requestedId) { this.lyric = []; this.tlyric = []; this.romalyric = []; }
+      });
     },
     wordsFor(line) {
       const normalize = value => value.replace(/\s+/g, '');
@@ -693,8 +474,8 @@ export default {
         const progress = this.player.seek(null, false) ?? 0;
         this.lyricSeconds = progress;
         let oldHighlightLyricIndex = this.highlightLyricIndex;
-        this.highlightLyricIndex = this.lyric.findIndex((l, index) => {
-          const nextLyric = this.lyric[index + 1];
+        this.highlightLyricIndex = this.lyricToShow.findIndex((l, index) => {
+          const nextLyric = this.lyricToShow[index + 1];
           return (
             progress >= l.time && (nextLyric ? progress < nextLyric.time : true)
           );
@@ -734,16 +515,20 @@ export default {
       this.player.switchShuffle();
     },
     getCoverColor() {
-      if (this.settings.lyricsBackground !== true) return;
+      const trackID = this.currentTrack.id;
       const cover = this.currentTrack.al?.picUrl + '?param=256y256';
+      if (!this.currentTrack.al?.picUrl) return;
       Vibrant.from(cover, { colorCount: 1 })
         .getPalette()
         .then(palette => {
-          const originColor = Color.rgb(palette.DarkMuted._rgb);
+          if (this.currentTrack.id !== trackID) return;
+          const originColor = Color.rgb((palette.DarkMuted || palette.Muted || palette.Vibrant)._rgb);
           const color = originColor.darken(0.1).rgb().string();
           const color2 = originColor.lighten(0.28).rotate(-30).rgb().string();
+          this.coverColor = color;
+          this.coverAccent = color2;
           this.background = `linear-gradient(to top left, ${color}, ${color2})`;
-        });
+        }).catch(() => {});
     },
     hasList() {
       return hasListSource();
@@ -759,426 +544,43 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.lyrics-page {
-  position: fixed;
-  top: 0;
-  right: 0;
-  left: 0;
-  bottom: 0;
-  z-index: 200;
-  background: var(--color-body-bg);
-  display: flex;
-  clip: rect(auto, auto, auto, auto);
+.listening-room { position: fixed; inset: 0; z-index: 210; display: flex; flex-direction: column; overflow: hidden; padding: 0 !important; color: #fff3e9; background: linear-gradient(125deg, var(--cover-color,#2d1724), #130d15 135%); isolation: isolate; }
+.room-artwork-bg { position: absolute; inset: -10%; z-index: -2; background-size: cover; background-position: center; filter: blur(100px) saturate(1.1); opacity: .14; transform: scale(1.15); }
+.listening-room::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: -1; background: radial-gradient(ellipse at 30% 25%, transparent, #0e081650); }
+.room-header { display: flex; align-items: center; justify-content: space-between; padding: 24px 3vw; height: 82px; flex-shrink: 0; }
+button, a { color: inherit; } button { cursor: pointer; } button:disabled { opacity: .35; cursor: default; }
+.room-header button { border-radius: 30px; height: 38px; padding: 0 14px; background: #ffffff0b; display: inline-flex; align-items: center; justify-content: center; transition: background .2s; } button:hover { background: #ffffff15; }
+.room-header .svg-icon { width: 16px; height: 16px; }
+.room-brand { font-size: 22px; letter-spacing: -.8px; font-weight: 900; display: flex; align-items: center; gap: 4px; } .room-brand > span { color: #efb3b2; } .room-brand small { font-size: 9px; margin-left: 18px; letter-spacing: 3px; font-weight: 400; opacity: .45; }
+.room-header-actions { display: flex; align-items: center; gap: 12px; font-size: 12px; }
+.room-stage { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(50px,8vw,160px); align-items: center; width: min(1420px,86vw); margin: auto; flex: 1; min-height: 0; }
+.room-cover-side { min-width: 0; max-width: 61vh; justify-self: center; width: 100%; }
+.room-cover { aspect-ratio: 1; overflow: hidden; border-radius: 9px; border: 5px solid #fff8; box-shadow: 0 24px 80px #0005,0 0 45px #ffffff06; transition: transform 1.2s ease,box-shadow 1.2s; transform: scale(.975); } .room-cover.playing { transform: scale(1); box-shadow: 0 24px 80px #0005,0 0 70px #ffffff10; } .room-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.room-cover-caption { display: flex; justify-content: space-between; gap: 16px; margin-top: 18px; font-size: 11px; opacity: .4; } .room-cover-caption > span { letter-spacing: 1.8px; font-size: 8px; white-space: nowrap; }
+.room-visual-side { width: 100%; min-width: 0; max-width: 650px; }
+.room-track-caption { display: flex; justify-content: space-between; gap: 24px; align-items: baseline; margin-top: 18px; margin-bottom: 15px; font-size: 17px; } .room-track-caption > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .room-track-caption > span:last-child { opacity: .65; font-size: 14px; flex-shrink: 0; max-width: 45%; }
+.room-time { display: flex; justify-content: space-between; font-size: 10px; opacity: .45; letter-spacing: 1px; margin-top: 10px; }
+.room-controls { display: flex; justify-content: center; align-items: center; gap: 25px; margin-top: 0; } .room-controls button { padding: 10px; border-radius: 50%; display: grid; place-items: center; opacity: .7; } .room-controls .svg-icon { width: 18px; height: 18px; } .room-controls #play { width: 48px; height: 48px; border: 1px solid #ffffff28; opacity: 1; background: #ffffff08; } .room-controls #play .svg-icon { width: 22px; height: 22px; } .room-controls button:first-child,.room-controls button:last-child { opacity: .35; } .room-controls button.active { opacity: 1; }
+.room-tools { display: flex; gap: 25px; justify-content: center; align-items: center; font-size: 10px; opacity: .45; margin-top: 15px; } .room-tools button { font-size: 10px; } .room-tools .svg-icon { width: 13px; height: 13px; }
+.room-lyric-section { position: relative; width: 100%; height: 20vh; min-height: 125px; margin: 20px auto 15px; flex-shrink: 0; text-align: center; }
+.lyrics-container { height: 100%; width: 100%; overflow-y: auto; scrollbar-width: none; padding: 10vh 20px; mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent); }
+.lyrics-container::-webkit-scrollbar { display: none; }
+.lyrics-container .line { color: #fff3e9; font-size: clamp(22px,2.5vw,38px); font-weight: 650; line-height: 1.6; padding: 9px 0; transition: opacity .55s,transform .7s cubic-bezier(.22,1,.36,1),filter .55s; opacity: .18; cursor: pointer; transform: scale(.91); filter: blur(.6px); }
+.lyrics-container .line.near-line { opacity: .38; filter: blur(0); } .lyrics-container .line.highlight { opacity: 1; transform: scale(1); filter: none; transform-origin: center; }
+.translation { display: block; font-size: .5em; font-weight: 400; opacity: .5; }
+.room-no-lyrics { display: grid; place-content: center; height: 100%; font-size: 25px; opacity: .6; gap: 12px; } .room-no-lyrics small { font-size: 11px; opacity: .5; }
+.room-progress ::v-deep .vue-slider-rail { background: #ffffff24; } .room-progress ::v-deep .vue-slider-process { background: #fff0df; } .room-progress ::v-deep .vue-slider-dot-handle { background: #fff0df; box-shadow: none; }
+@media(max-width: 767px) {
+ .room-header { padding: 16px 18px; height: 68px; } .room-brand { font-size: 17px; } .room-brand small { display: none; } .room-header-actions { gap: 5px; } .room-header button { padding: 0 10px; height: 32px; font-size: 10px; }
+ .room-stage { width: calc(100% - 40px); grid-template-columns: 1fr; gap: 10px; flex: initial; margin: auto; }
+ .room-cover-side { max-width: min(37vw,22vh); } .room-cover { border-width: 3px; } .room-cover-caption { display: none; }
+ .room-visual-side { max-width: 520px; margin: auto; } .room-track-caption { margin-top: 2px; font-size: 15px; margin-bottom: 10px; } .room-track-caption > span:last-child { font-size: 12px; }
+ .room-visual-side ::v-deep .headphone-stage { height: min(23vh,190px); }
+ .room-visual-side ::v-deep .pulse-line { height: 43px; margin-top: 0; }
+ .room-controls { gap: 20px; } .room-controls button { padding: 6px; } .room-controls #play { width: 40px; height: 40px; } .room-tools { margin-top: 9px; }
+ .room-lyric-section { height: 16vh; min-height: 100px; margin: 8px auto 16px; } .lyrics-container { padding-block: 8vh; } .lyrics-container .line { font-size: 23px; padding: 7px 0; }
+ .room-visual-side ::v-deep .audio-waveform { margin-top: 5px; } .room-visual-side ::v-deep .audio-waveform canvas { height: 30px; }
 }
-
-.lyrics-background {
-  --contrast-lyrics-background: 75%;
-  --brightness-lyrics-background: 150%;
-}
-
-[data-theme='dark'] .lyrics-background {
-  --contrast-lyrics-background: 125%;
-  --brightness-lyrics-background: 50%;
-}
-
-.lyrics-background {
-  filter: blur(50px) contrast(var(--contrast-lyrics-background))
-    brightness(var(--brightness-lyrics-background));
-  position: absolute;
-  height: 100vh;
-  width: 100vw;
-
-  .top-right,
-  .bottom-left {
-    z-index: 0;
-    width: 140vw;
-    height: 140vw;
-    opacity: 0.6;
-    position: absolute;
-    background-size: cover;
-  }
-
-  .top-right {
-    right: 0;
-    top: 0;
-    mix-blend-mode: luminosity;
-  }
-
-  .bottom-left {
-    left: 0;
-    bottom: 0;
-    animation-direction: reverse;
-    animation-delay: 10s;
-  }
-}
-
-.dynamic-background > div {
-  animation: rotate 150s linear infinite;
-}
-
-@keyframes rotate {
-  0% {
-    transform: rotate(0deg);
-  }
-
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-.gradient-background {
-  position: absolute;
-  height: 100vh;
-  width: 100vw;
-}
-
-.left-side {
-  flex: 1;
-  display: flex;
-  justify-content: flex-end;
-  margin-right: 32px;
-  margin-top: 24px;
-  align-items: center;
-  transition: all 0.5s;
-
-  z-index: 1;
-
-  .date {
-    max-width: 54vh;
-    margin: 24px 0;
-    color: var(--color-text);
-    text-align: center;
-    font-size: 4rem;
-    font-weight: 600;
-    opacity: 0.88;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 1;
-    overflow: hidden;
-  }
-
-  .controls {
-    max-width: 54vh;
-    margin-top: 24px;
-    color: var(--color-text);
-
-    .title {
-      margin-top: 8px;
-      font-size: 1.4rem;
-      font-weight: 600;
-      opacity: 0.88;
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 1;
-      overflow: hidden;
-    }
-
-    .subtitle {
-      margin-top: 4px;
-      font-size: 1rem;
-      opacity: 0.58;
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 1;
-      overflow: hidden;
-    }
-
-    .top-part {
-      display: flex;
-      justify-content: space-between;
-
-      .top-right {
-        display: flex;
-        justify-content: space-between;
-
-        .volume-control {
-          margin: 0 10px;
-          display: flex;
-          align-items: center;
-
-          .volume-bar {
-            width: 84px;
-          }
-        }
-
-        .buttons {
-          display: flex;
-          align-items: center;
-
-          button {
-            margin: 0 0 0 4px;
-          }
-
-          .svg-icon {
-            height: 18px;
-            width: 18px;
-          }
-        }
-      }
-    }
-
-    .progress-bar {
-      margin-top: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-
-      .slider {
-        width: 100%;
-        flex-grow: grow;
-        padding: 0 10px;
-      }
-
-      span {
-        font-size: 15px;
-        opacity: 0.58;
-        min-width: 28px;
-      }
-    }
-
-    .media-controls {
-      display: flex;
-      justify-content: center;
-      margin-top: 18px;
-      align-items: center;
-
-      button {
-        margin: 0;
-      }
-
-      .svg-icon {
-        opacity: 0.38;
-        height: 14px;
-        width: 14px;
-      }
-
-      .active .svg-icon {
-        opacity: 0.88;
-      }
-
-      .middle {
-        padding: 0 16px;
-        display: flex;
-        align-items: center;
-
-        button {
-          margin: 0 8px;
-        }
-
-        button#play .svg-icon {
-          height: 28px;
-          width: 28px;
-          padding: 2px;
-        }
-
-        .svg-icon {
-          opacity: 0.88;
-          height: 22px;
-          width: 22px;
-        }
-      }
-
-      .lyric-switch-icon {
-        color: var(--color-text);
-        font-size: 14px;
-        line-height: 14px;
-        opacity: 0.88;
-      }
-    }
-  }
-}
-
-.cover {
-  position: relative;
-
-  .cover-container {
-    position: relative;
-  }
-
-  img {
-    border-radius: 0.75em;
-    width: 54vh;
-    height: 54vh;
-    user-select: none;
-    object-fit: cover;
-  }
-
-  .shadow {
-    position: absolute;
-    top: 12px;
-    height: 54vh;
-    width: 54vh;
-    filter: blur(16px) opacity(0.6);
-    transform: scale(0.92, 0.96);
-    z-index: -1;
-    background-size: cover;
-    border-radius: 0.75em;
-  }
-}
-
-.right-side {
-  flex: 1;
-  font-weight: 600;
-  color: var(--color-text);
-  margin-right: 24px;
-  z-index: 0;
-
-  .lyrics-container {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    padding-left: 78px;
-    max-width: 460px;
-    overflow-y: auto;
-    transition: 0.5s;
-    scrollbar-width: none; // firefox
-
-    .line {
-      margin: 2px 0;
-      padding: 12px 18px;
-      transition: 0.5s;
-      border-radius: 12px;
-
-      &:hover {
-        background: var(--color-secondary-bg-for-transparent);
-      }
-
-      .content {
-        transform-origin: center left;
-        transform: scale(0.95);
-        transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        user-select: none;
-
-        span {
-          opacity: 0.48;
-          cursor: default;
-          font-size: 1em;
-          transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-
-        span.translation {
-          opacity: 0.2;
-          font-size: 0.925em;
-        }
-      }
-    }
-
-    .line#line-1:hover,
-    .line#line-end:hover {
-      background: unset;
-    }
-
-    // 底部留白，让最后几句歌词也能滚动到屏幕中间。
-    // 不能用 .line:last-child，因为最后一个子元素是右键菜单 (ContextMenu)
-    .line#line-end {
-      flex-shrink: 0;
-      height: 50vh;
-      margin: 0;
-      padding: 0;
-    }
-
-    .translation {
-      margin-top: 0.1em;
-    }
-
-    .highlight div.content {
-      transform: scale(1);
-
-      span {
-        opacity: 0.98;
-        display: inline-block;
-      }
-
-      span.translation {
-        opacity: 0.65;
-      }
-    }
-  }
-
-  ::-webkit-scrollbar {
-    display: none;
-  }
-
-  .lyrics-container .line:first-child {
-    margin-top: 50vh;
-  }
-}
-
-.close-button {
-  position: fixed;
-  top: 24px;
-  right: 24px;
-  z-index: 300;
-  border-radius: 0.75rem;
-  height: 44px;
-  width: 44px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  opacity: 0.28;
-  transition: 0.2s;
-  -webkit-app-region: no-drag;
-
-  .svg-icon {
-    color: var(--color-text);
-    padding-top: 5px;
-    height: 22px;
-    width: 22px;
-  }
-
-  &:hover {
-    background: var(--color-secondary-bg-for-transparent);
-    opacity: 0.88;
-  }
-}
-
-.lyrics-page.no-lyric {
-  .left-side {
-    transition: all 0.5s;
-    transform: translateX(27vh);
-    margin-right: 0;
-  }
-}
-
-@media (max-aspect-ratio: 10/9) {
-  .left-side {
-    display: none;
-  }
-
-  .right-side .lyrics-container {
-    max-width: 100%;
-  }
-}
-
-@media screen and (min-width: 1200px) {
-  .right-side .lyrics-container {
-    max-width: 600px;
-  }
-}
-
-.slide-up-enter-active,
-.slide-up-leave-active {
-  transition: all 0.4s;
-}
-
-.slide-up-enter,
-.slide-up-leave-to
-
-/* .fade-leave-active below version 2.1.8 */ {
-  transform: translateY(100%);
-}
-
-.slide-fade-enter-active {
-  transition: all 0.5s ease;
-}
-
-.slide-fade-leave-active {
-  transition: all 0.5s cubic-bezier(0.2, 0.2, 0, 1);
-}
-
-.slide-fade-enter,
-.slide-fade-leave-to {
-  transform: translateX(27vh);
-  opacity: 0;
-}
+@media(max-height: 680px) and (min-width: 768px) { .room-header { height: 60px; padding-block: 10px; } .room-cover-side { max-width: 54vh; } .room-lyric-section { height: 18vh; min-height: 80px; margin-block: 10px; } .room-visual-side ::v-deep .headphone-stage { height: 28vh; } }
+@media(prefers-reduced-motion: reduce) { .room-cover,.line { transition: none !important; } }
 </style>

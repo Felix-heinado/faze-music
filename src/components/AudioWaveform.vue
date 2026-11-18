@@ -8,6 +8,7 @@
 </template>
 <script>
 import { mapState } from 'vuex';
+import { analyzeAudio } from '@/utils/audioAnalysis';
 // Decode actual PCM audio; never animate a fabricated waveform.
 export default {
   data: () => ({ peaks: [], state: 'idle', duration: 0, progress: 0 }),
@@ -23,7 +24,7 @@ export default {
     this.timer = setInterval(() => { this.progress = Number(this.player.seek(null, false)) || 0; this.draw(); }, 120);
     this.load();
   },
-  beforeDestroy() { clearInterval(this.timer); this.resizeObserver.disconnect(); this.abort?.abort(); if (this.context?.state !== 'closed') this.context?.close(); },
+  beforeDestroy() { clearInterval(this.timer); this.resizeObserver.disconnect(); this.abort?.abort(); },
   methods: {
     async load() {
       this.abort?.abort();
@@ -31,7 +32,6 @@ export default {
       const controller = this.abort;
       const track = this.trackId;
       this.peaks = []; this.duration = this.player.currentTrackDuration; this.state = 'loading'; this.draw();
-      let context;
       try {
         // The player resolves its source asynchronously after track metadata.
         let source;
@@ -42,26 +42,11 @@ export default {
           await new Promise(resolve => setTimeout(resolve, 100));
         }
         if (!source || !/^(https:|blob:)/.test(source)) throw new Error('no audio source');
-        const response = await fetch(source, { signal: controller.signal, credentials: 'omit' });
-        if (!response.ok) throw new Error('audio unavailable');
-        if (Number(response.headers.get('content-length')) > 24 * 1024 * 1024) throw new Error('audio too large');
-        const buffer = await response.arrayBuffer();
-        if (buffer.byteLength > 24 * 1024 * 1024) throw new Error('audio too large');
-        context = new AudioContext(); this.context = context;
-        const decoded = await context.decodeAudioData(buffer);
+        const decoded = await analyzeAudio(source);
         if (controller.signal.aborted || this.trackId !== track) return;
-        const samples = decoded.getChannelData(0);
-        const count = 180, step = Math.ceil(samples.length / count);
-        this.peaks = Array.from({ length: count }, (_, index) => {
-          let sum = 0, n = 0;
-          for (let i = index * step; i < Math.min(samples.length, (index + 1) * step); i += 32) { sum += samples[i] * samples[i]; n++; }
-          return Math.sqrt(sum / Math.max(1, n));
-        });
-        const max = Math.max(.001, ...this.peaks);
-        this.peaks = this.peaks.map(value => value / max);
+        this.peaks = decoded.peaks;
         this.duration = decoded.duration; this.state = 'ready'; this.draw();
       } catch (error) { if (!controller.signal.aborted) this.state = 'unavailable'; }
-      finally { if (context && context.state !== 'closed') await context.close().catch(() => {}); }
     },
     draw() {
       const canvas = this.$refs.canvas;

@@ -1,0 +1,33 @@
+{
+  "checks": [
+    {
+      "name": "track switch repeats centered cover entrance",
+      "ok": true
+    },
+    {
+      "name": "real YRC words render in active bottom lyric",
+      "ok": true
+    },
+    {
+      "name": "real YRC word highlight advances with playback",
+      "ok": true
+    },
+    {
+      "name": "rapid track changes settle cover on left",
+      "ok": true
+    },
+    {
+      "name": "rapid track changes remove completed entrance effects",
+      "ok": true
+    },
+    {
+      "name": "reduced motion skips cover entrance",
+      "ok": true
+    },
+    {
+      "name": "invalid backup preserves existing local library",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

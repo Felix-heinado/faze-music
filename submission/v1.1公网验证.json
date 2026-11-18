@@ -1,0 +1,106 @@
+{
+  "checks": [
+    {
+      "name": "cover appears at viewport center first",
+      "ok": true
+    },
+    {
+      "name": "cover settles on left after entrance",
+      "ok": true
+    },
+    {
+      "name": "actual audio analysis ready",
+      "ok": true
+    },
+    {
+      "name": "headphones respond to actual audio",
+      "ok": true
+    },
+    {
+      "name": "heartbeat line responds to actual audio",
+      "ok": true
+    },
+    {
+      "name": "song left and artist right above seek bar",
+      "ok": true
+    },
+    {
+      "name": "lyrics are below cover and visualizer",
+      "ok": true
+    },
+    {
+      "name": "pulse becomes still when paused",
+      "ok": true
+    },
+    {
+      "name": "expanded waveform seeks playback",
+      "ok": true
+    },
+    {
+      "name": "progress bar seeks playback",
+      "ok": true
+    },
+    {
+      "name": "PNG export is 1080 by 1440",
+      "ok": true
+    },
+    {
+      "name": "queue arrow changes actual upcoming order",
+      "ok": true
+    },
+    {
+      "name": "drag changes actual upcoming order",
+      "ok": true
+    },
+    {
+      "name": "save queue creates local playlist",
+      "ok": true
+    },
+    {
+      "name": "local playlist searches artists",
+      "ok": true
+    },
+    {
+      "name": "backup contains playlist and actual play history",
+      "ok": true
+    },
+    {
+      "name": "backup excludes account credentials",
+      "ok": true
+    },
+    {
+      "name": "backup import merges without overwriting existing playlists",
+      "ok": true
+    },
+    {
+      "name": "next track uses reordered queue",
+      "ok": true
+    },
+    {
+      "name": "history records actual new playback",
+      "ok": true
+    },
+    {
+      "name": "NetEase playlist has visible functional search",
+      "ok": true
+    },
+    {
+      "name": "mobile workbench fits viewport",
+      "ok": true
+    },
+    {
+      "name": "mobile headphones and bottom lyrics visible",
+      "ok": true
+    },
+    {
+      "name": "mobile immersive fits viewport",
+      "ok": true
+    },
+    {
+      "name": "mobile share download accessible",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "api_errors": []
+}

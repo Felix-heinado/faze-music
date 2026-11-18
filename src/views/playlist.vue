@@ -164,6 +164,11 @@
       </div>
     </div>
 
+    <div class="playlist-work-tools">
+      <label><svg-icon icon-class="search" /><input v-model.trim="searchKeyWords" aria-label="搜索歌单内歌曲" placeholder="搜索歌单内的歌曲、歌手、专辑" /></label>
+      <span>{{ filteredTracks.length }} / {{ playlist.trackCount || tracks.length }} 首<span v-if="hasMore"> · 搜索已加载的曲目</span></span>
+      <button :disabled="!tracks.length || savingLocal" @click="saveLocally">{{ savingLocal ? '正在读取全部曲目…' : '保存到本地工作台 ↗' }}</button>
+    </div>
     <TrackList
       :id="playlist.id"
       :tracks="filteredTracks"
@@ -230,6 +235,7 @@ import { getTrackDetail } from '@/api/track';
 import { isAccountLoggedIn } from '@/utils/auth';
 import nativeAlert from '@/utils/nativeAlert';
 import locale from '@/locale';
+import { readLibrary, writeLibrary, cleanTrack } from '@/utils/localLibrary';
 
 import ButtonTwoTone from '@/components/ButtonTwoTone.vue';
 import ContextMenu from '@/components/ContextMenu.vue';
@@ -347,6 +353,7 @@ export default {
   data() {
     return {
       show: false,
+      savingLocal: false,
       playlist: {
         id: 0,
         coverImgUrl: '',
@@ -414,6 +421,24 @@ export default {
     }, 1000);
   },
   methods: {
+    async saveLocally() {
+      this.savingLocal = true;
+      try {
+        const ids = this.playlist.trackIds.map(t => t.id);
+        if (ids.length > 2000) throw new Error('本地歌单最多保存 2000 首');
+        const tracks = [];
+        for (let i = 0; i < ids.length; i += 300) {
+          const data = await getTrackDetail(ids.slice(i, i + 300).join(','));
+          tracks.push(...data.songs.map(cleanTrack).filter(Boolean));
+        }
+        const library = readLibrary();
+        if (library.playlists.length >= 100) throw new Error('本地歌单最多支持 100 个');
+        library.playlists.push({ id: `netease-${this.playlist.id}-${Date.now()}`, name: this.playlist.name, tracks });
+        writeLibrary(library);
+        this.showToast('已保存到本地工作台');
+      } catch (error) { this.showToast(error.message || '保存失败，请稍后重试'); }
+      finally { this.savingLocal = false; }
+    },
     ...mapMutations(['appendTrackToPlayerList']),
     ...mapActions(['playFirstTrackOnList', 'playTrackOnListByID', 'showToast']),
     playPlaylistByID(trackID = 'first') {

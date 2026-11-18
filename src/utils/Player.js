@@ -9,6 +9,7 @@ import { isAccountLoggedIn } from '@/utils/auth';
 import { cacheTrackSource, getTrackSource } from '@/utils/db';
 import { isCreateMpris, isCreateTray } from '@/utils/platform';
 import { Howl, Howler } from 'howler';
+import { recordTrack, moveItem } from '@/utils/localLibrary';
 import shuffle from 'lodash/shuffle';
 import { decode as base642Buffer } from '@/utils/base64';
 
@@ -833,6 +834,7 @@ export default class {
       // 避免因"忘记设置"导致在播放时播放器不显示的Bug
       this._enabled = true;
       this._setPlaying(true);
+      recordTrack(this.currentTrack);
       if (this._currentTrack.name) {
         setTitle(this._currentTrack);
       }
@@ -1002,5 +1004,22 @@ export default class {
   }
   removeTrackFromQueue(index) {
     this._playNextList.splice(index, 1);
+  }
+  reorderQueue(from, to, priority = false) {
+    if (priority) { this._playNextList = moveItem(this._playNextList, from, to); return; }
+    if (this.reversed) {
+      const previous = this.list.slice(0, this.current).reverse();
+      const ordered = moveItem(previous, from, to).reverse();
+      const full = [...ordered, ...this.list.slice(this.current)];
+      if (this.shuffle) this._shuffledList = full;
+      else this._list = full;
+      return;
+    }
+    const start = this.current + 1;
+    const remaining = this.list.slice(start);
+    const ordered = moveItem(remaining, from, to);
+    const full = [...this.list.slice(0, start), ...ordered];
+    if (this.shuffle) this._shuffledList = full;
+    else this._list = full;
   }
 }
