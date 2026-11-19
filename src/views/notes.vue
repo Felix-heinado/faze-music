@@ -50,7 +50,7 @@ const publicEntries = journal.map(entry => ({
   ...entry,
   key: entry.id,
   to: entry.songId || entry.relatedSongId ? '/song/' + (entry.songId || entry.relatedSongId) : '/notes/' + entry.id,
-  label: entry.relatedSongId ? entry.scopeLabel : '截图收录',
+  label: entry.relatedSongId ? entry.scopeLabel : 'heinado 收录',
 }));
 
 export default {

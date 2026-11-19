@@ -1,19 +1,21 @@
-收件人：jxycgadc@163.com
-主题：Faze up＋Faze Music
+收件人　jxycgadc@163.com
+主题　Faze up＋Heina Radio
 
-老师好：
+老师您好！
 
-现提交 Faze up 团队作品 Faze Music。
+现提交 Faze up 团队的参赛作品《Heina Radio》。
 
-作品链接：https://felix-heinado-d8ghzqtdi21ba5dc5-1394246534.ap-shanghai.app.tcloudbase.com
-首次访问请在腾讯云提示页倒计时结束后点击“确定访问”。无需登录即可搜索、浏览歌单和播放账号权限允许的歌曲。推荐体验：搜索“胡广生”并播放任素汐版本，点击底部歌词按钮进入沉浸播放页，观看封面中央淡入后移至左侧、耳机与声波随节奏律动；点击底部封面／歌名打开歌曲详情，查看半透明封面背景、当前歌词与曲风／BPM 等资料。也可生成歌词卡片，或在工作台调整队列、保存歌单和导出备份。歌曲详情下方预留听后记，当前尚未写入评价。
+作品名称　Heina Radio
+在线体验　https://felix-heinado-d8ghzqtdi21ba5dc5-1394246534.ap-shanghai.app.tcloudbase.com
 
-作品介绍：
-Faze Music 是采用 AI 辅助开发的网页音乐客户端，以封面入场、耳机律动和逐字歌词营造沉浸体验，支持歌词卡片、队列排序与歌单备份，适配电脑和手机。作品基于开源项目二次开发。
+首次打开时，请在腾讯云提示页点击「确定访问」。进入后可搜索任素汐的《胡广生》，播放后点击「进入沉浸播放」体验唱片机和动态歌词。也可在导航栏打开「乐评」。
 
-代码仓库：https://github.com/Felix-heinado/faze-music（当前私有；作品网页公开可访问）
-开源基础：YesPlayMusic（MIT）与 NeteaseCloudMusicApiEnhanced（MIT），保留原作者版权。团队新增内容详见仓库 THIRD_PARTY_NOTICES.md。
+作品介绍
+Heina Radio 是一款借助 AI 开发的网页音乐播放器。它把唱片机、随播放滚动的歌词和乐评放在一起。听众可以记录听感、保存手写或 AI 乐评，日后重听时在歌曲页找回。
 
-附件：showcase.png（作品展示图）
+作品基于开源项目 YesPlayMusic 和 NeteaseCloudMusicApiEnhanced 二次开发。团队新增沉浸播放界面、歌词卡片及个人乐评功能。
 
-Faze up
+附件　showcase.png（作品展示图）
+
+谢谢！
+Faze up 团队
