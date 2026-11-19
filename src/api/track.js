@@ -102,22 +102,30 @@ export async function fetchLyricVersion(id) {
   ]);
   const versions = results.filter(result => result.status === 'fulfilled').map(result => parseLyricResponse(result.value, id));
   const version = bestLyricVersion(versions);
-  if (version?.lyric.length) return version;
-  const published = await getPublishedLyrics(id).catch(() => null);
-  if (published) return published;
+  const fallback = await getFallbackLyrics(id, version);
+  if (fallback) return fallback;
   if (!versions.length) throw new Error('歌词请求失败');
   return version;
 }
 
-export async function getPublishedLyrics(id) {
-  const response = await fetch('/api/faze/lyrics/' + encodeURIComponent(id), {
-    credentials: 'omit', signal: AbortSignal.timeout(5000),
+async function fetchSupplementalLyrics(id, suffix = '') {
+  const response = await fetch('/api/faze/lyrics/' + encodeURIComponent(id) + suffix, {
+    credentials: 'omit', signal: AbortSignal.timeout(suffix ? 12000 : 5000),
   });
   if (!response.ok) return null;
   const { lyric } = await response.json();
   if (!lyric?.lyrics) return null;
   const parsed = parseLyricResponse({ lrc: { lyric: lyric.lyrics } }, id);
-  return parsed.lyric.length ? { ...parsed, publishedSource: lyric.source } : null;
+  if (!parsed.lyric.length || (suffix && !parsed.timed)) return null;
+  return { ...parsed, publishedSource: lyric.source, ...(suffix ? { timingSource: 'lrclib' } : {}) };
+}
+
+export async function getFallbackLyrics(id, original) {
+  if (original?.timed || original?.instrumental) return original;
+  const authorLyrics = original?.lyric.length ? null : await fetchSupplementalLyrics(id).catch(() => null);
+  if (authorLyrics?.timed) return authorLyrics;
+  const lrclib = await fetchSupplementalLyrics(id, '/lrclib').catch(() => null);
+  return lrclib || authorLyrics || original || null;
 }
 
 /**

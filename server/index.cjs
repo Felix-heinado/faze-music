@@ -18,8 +18,11 @@ app.use(fileUpload({ limits: { fileSize: 64 * 1024 * 1024 }, useTempFiles: true,
 
 let ready = false;
 app.get('/api/health', (_req, res) => res.json({ code: 200, app: 'Faze Music', ready, apiVersion: require(path.join(apiRoot, 'package.json')).version }));
-require('./reviews.cjs').registerReviewRoutes(app, { api });
+const { createLrclibLookup, registerLrclibRoute } = require('./lrclib.cjs');
+const getLrclibLyrics = createLrclibLookup(api);
+require('./reviews.cjs').registerReviewRoutes(app, { api, getLrclibLyrics });
 require('./review-lyric-sources.cjs').registerPublishedLyricRoutes(app);
+registerLrclibRoute(app, getLrclibLyrics);
 app.use('/api', async (req, res) => {
   const endpoint = req.path.replace(/^\//, '').replace(/\/$/, '').replaceAll('/', '_');
   if (!/^[a-z][a-z0-9_]*$/.test(endpoint) || !fs.existsSync(path.join(apiRoot, 'module', `${endpoint}.js`)) || typeof api[endpoint] !== 'function') {

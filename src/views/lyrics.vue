@@ -91,11 +91,14 @@
           </div>
           <div class="lyric-source-actions">
             <button @click="openLyricSearch">换一版歌词</button>
+            <button @click="$refs.lyricFile.click()">导入 LRC</button>
             <button :disabled="noLyric" @click="shareLyrics">分享歌词 ↗</button>
           </div>
-          <button v-if="lyricSource" class="restore-lyric" @click="resetLyricSource">恢复默认歌词</button>
+          <p v-if="lyricImportError" class="lyric-notice" role="alert">{{ lyricImportError }}</p>
+          <button v-if="lyricSource || importedLyrics[trackId]" class="restore-lyric" @click="resetLyricSource">恢复默认歌词</button>
         </div>
       </div>
+      <input ref="lyricFile" type="file" accept=".lrc,text/plain" hidden @change="importLrc" />
       <div v-if="noLyric" class="room-no-lyrics" role="status">
         <span>{{ lyricStatus === 'loading' ? '正在加载歌词…' : lyricStatus === 'error' ? '歌词暂时没能加载' : instrumental ? '纯音乐，静静听。' : '当前音源暂无正文歌词' }}</span>
         <button v-if="lyricStatus === 'empty' || lyricStatus === 'error'" class="lyric-retry" @click="getLyric">重新加载歌词 ↻</button>
@@ -111,7 +114,7 @@
           </div>
         </div>
       </div>
-      <button v-if="manualScrolling && lyricsTimed" class="resume-lyrics glass-control" @click="syncLyrics(true)">回到当前歌词</button>
+      <button v-if="manualScrolling && lyricsTimed" class="resume-lyrics glass-control" @click="syncLyrics(true)">恢复跟随</button>
       <ContextMenu ref="lyricMenu"><div class="item" @click="copyLyric(false)">复制歌词</div><div class="item" @click="copyLyric(true)">复制本句和对照</div><div class="item" @click="shareLyrics">生成歌词卡片 ↗</div></ContextMenu>
     </section>
     <lyric-source-picker v-if="showLyricSearch" :track="currentTrack" @close="closeLyricSearch" @apply="selectLyricSource" />
@@ -123,7 +126,7 @@ import { mapState, mapMutations } from 'vuex';
 import VueSlider from 'vue-slider-component';
 import ContextMenu from '@/components/ContextMenu.vue';
 import { formatTrackTime } from '@/utils/common';
-import { getLyric, getCloudLyric, fetchLyricVersion, getPublishedLyrics } from '@/api/track';
+import { getLyric, getCloudLyric, fetchLyricVersion, getFallbackLyrics } from '@/api/track';
 import { parseLyricResponse, copyLyric, isLyricCredit } from '@/utils/lyrics';
 import { activeLyricIndex, bestLyricVersion, clampLyricOffset, prepareLyricLines } from '@/utils/listeningLyrics';
 import { translateLyrics } from '@/utils/reviews';
@@ -141,12 +144,19 @@ import Color from 'color';
 const electron = process.env.IS_ELECTRON === true ? window.require('electron') : null;
 const ipcRenderer = electron?.ipcRenderer || null;
 const subtitleKey = 'faze.lyric-subtitles.v1';
+const importedLyricsKey = 'faze.imported-lyrics.v1';
 const colorScheme = '(prefers-color-scheme: dark)';
 const readSubtitles = () => {
   try {
     const entries = JSON.parse(localStorage.getItem(subtitleKey) || '[]');
     return Array.isArray(entries) ? entries : [];
   } catch { return []; }
+};
+const readImports = () => {
+  try {
+    const value = JSON.parse(localStorage.getItem(importedLyricsKey) || '{}');
+    return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+  } catch { return {}; }
 };
 
 export default {
@@ -161,6 +171,7 @@ export default {
       panel: '', showLyricSearch: false, lyricSourceLabel: '', publishedLyricSource: null, activeLyricSourceId: null, manualScrolling: false,
       systemDark: window.matchMedia(colorScheme).matches,
       subtitles: readSubtitles(), subtitlesBusy: false, subtitlesError: '',
+      importedLyrics: readImports(), lyricImportError: '',
     };
   },
   computed: {
@@ -312,6 +323,37 @@ export default {
       if (value) preferences[this.trackId] = value;
       this.setPreference(key, preferences);
     },
+    saveImportedLyrics(id, lyrics) {
+      const entries = Object.entries(this.importedLyrics).filter(([key]) => key !== String(id));
+      if (lyrics) entries.push([String(id), lyrics]);
+      const next = Object.fromEntries(entries.slice(-20));
+      localStorage.setItem(importedLyricsKey, JSON.stringify(next));
+      this.importedLyrics = next;
+    },
+    async importLrc(event) {
+      const input = event.target;
+      const file = input.files?.[0];
+      input.value = '';
+      if (!file) return;
+      const id = this.trackId;
+      this.lyricImportError = '';
+      try {
+        if (!id || file.size > 65536) throw new Error('请选择小于 64 KB 的 LRC 文件。');
+        const text = await file.text();
+        if (id !== this.trackId) return;
+        const parsed = parseLyricResponse({ lrc: { lyric: text } }, id);
+        if (text.includes('\uFFFD') || parsed.timingSource !== 'official') throw new Error('请选择带时间轴的 UTF-8 编码 LRC 文件。');
+        this.saveImportedLyrics(id, text);
+        this.lyricRequestGeneration++;
+        this.cancelSubtitles();
+        this.setTrackPreference('listeningRoomLyricSources', null);
+        this.setOffset(0);
+        this.applyLyricVersion({ ...parsed, timingSource: 'imported-lrc' }, '已导入 LRC');
+        this.panel = '';
+      } catch (error) {
+        this.lyricImportError = error.name === 'QuotaExceededError' ? '浏览器存储空间不足，无法保存歌词。' : error.message;
+      }
+    },
     onOffsetInput({ target }) { target.value = this.setOffset(target.valueAsNumber); },
     setOffset(value) {
       const offset = clampLyricOffset(value);
@@ -386,12 +428,22 @@ export default {
       this.lyric = this.tlyric = this.romalyric = this.wordLines = [];
       this.highlightLyricIndex = -1;
       this.manualScrolling = false;
+      clearTimeout(this.lyricScrollTimer);
       this.lyricStatus = 'loading';
       this.instrumental = false;
       this.lyricsTimed = true;
       this.timingSource = null;
       this.lyricSourceLabel = '';
       this.publishedLyricSource = null;
+      this.lyricImportError = '';
+      const savedLrc = this.importedLyrics[requestedId];
+      if (typeof savedLrc === 'string') {
+        const parsed = parseLyricResponse({ lrc: { lyric: savedLrc } }, requestedId);
+        if (parsed.timingSource === 'official') {
+          this.applyLyricVersion({ ...parsed, timingSource: 'imported-lrc' }, '已导入 LRC');
+          return;
+        }
+      }
       if (this.lyricSource?.id) {
         const source = this.lyricSource;
         const version = await fetchLyricVersion(source.id).catch(() => null);
@@ -409,15 +461,10 @@ export default {
       const results = await Promise.allSettled(jobs);
       if (!current()) return;
       const versions = results.filter(result => result.status === 'fulfilled').map(result => parseLyricResponse(result.value, requestedId));
-      const version = bestLyricVersion(versions);
+      const version = await getFallbackLyrics(requestedId, bestLyricVersion(versions));
+      if (!current()) return;
       if (version?.lyric.some(line => !isLyricCredit(line.content))) {
         this.applyLyricVersion(version);
-        return;
-      }
-      const published = await getPublishedLyrics(requestedId).catch(() => null);
-      if (!current()) return;
-      if (published) {
-        this.applyLyricVersion(published);
         return;
       }
       this.instrumental = !!version?.instrumental;
@@ -427,12 +474,14 @@ export default {
       this.lyricRequestGeneration++;
       this.cancelSubtitles();
       const { id, label, parsed } = selection;
+      if (this.importedLyrics[this.trackId]) this.saveImportedLyrics(this.trackId, null);
       this.setTrackPreference('listeningRoomLyricSources', { id, label });
       this.setOffset(0);
       this.applyLyricVersion(parsed, label, id);
       this.closeLyricSearch();
     },
     resetLyricSource() {
+      if (this.importedLyrics[this.trackId]) this.saveImportedLyrics(this.trackId, null);
       this.setTrackPreference('listeningRoomLyricSources', null);
       this.setOffset(0);
       this.getLyric();
@@ -474,7 +523,10 @@ export default {
       if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'].includes(event.key)) this.holdLyricScroll();
     },
     holdLyricScroll() {
-      if (this.lyricsTimed) this.manualScrolling = true;
+      if (!this.lyricsTimed) return;
+      this.manualScrolling = true;
+      clearTimeout(this.lyricScrollTimer);
+      this.lyricScrollTimer = setTimeout(() => this.syncLyrics(true), 6000);
     },
     setLyricsInterval() {
       this.stopLyricsInterval();
@@ -486,7 +538,11 @@ export default {
         this.lyricsInterval = setInterval(() => this.syncLyrics(), 100);
       }
     },
-    stopLyricsInterval() { cancelAnimationFrame(this.lyricsFrame); clearInterval(this.lyricsInterval); },
+    stopLyricsInterval() {
+      cancelAnimationFrame(this.lyricsFrame);
+      clearInterval(this.lyricsInterval);
+      clearTimeout(this.lyricScrollTimer);
+    },
     syncLyrics(force = false) {
       if (!this.lyricsTimed) { this.highlightLyricIndex = -1; return; }
       const progress = Number(this.player.seek(null, false)) || 0;
@@ -495,7 +551,10 @@ export default {
       const changed = active !== this.highlightLyricIndex;
       this.highlightLyricIndex = active;
       if (this.preparedLines[active]?.words.length) this.lyricSeconds = seconds;
-      if (force) this.manualScrolling = false;
+      if (force) {
+        clearTimeout(this.lyricScrollTimer);
+        this.manualScrolling = false;
+      }
       if (!force && !changed) return;
       const container = this.$refs.lyricsContainer;
       const line = container?.querySelector(`#line${Math.max(0, active)}`);

@@ -75,7 +75,7 @@ export function bestLyricVersion(versions) {
   const rank = version => version.timingSource === 'official' ? 2 : version.timingSource === 'audio-aligned' ? 1 : 0;
   const valid = versions.filter(version => version.lyric.length);
   if (!valid.length) return versions.find(version => version.instrumental) || versions[0];
-  const [preferred, ...other] = [...valid].reverse().sort((a, b) => rank(b) - rank(a));
+  const [preferred, ...other] = [...valid].reverse().sort((a, b) => rank(b) - rank(a) || b.lyric.length - a.lyric.length);
   return {
     ...preferred,
     wordLines: [preferred, ...versions].find(version => version.wordLines.length)?.wordLines || [],

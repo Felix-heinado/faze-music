@@ -124,7 +124,7 @@ async function upstream(provider, key, endpoint, body, signal, fetcher = modelFe
   try { return JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch { throw problem(502, '模型服务返回了无法识别的内容，请检查接口。'); }
 }
 
-function registerReviewRoutes(app, { api, fetcher = modelFetch, getSharedConfig = sharedReviewConfig } = {}) {
+function registerReviewRoutes(app, { api, fetcher = modelFetch, getSharedConfig = sharedReviewConfig, getLrclibLyrics } = {}) {
   const active = new Map();
   const sharedClients = new Map();
   const sharedTranslationClients = new Map();
@@ -189,6 +189,10 @@ function registerReviewRoutes(app, { api, fetcher = modelFetch, getSharedConfig 
           const catalogTexts = results.filter(Boolean).flatMap(data => [data.lrc?.lyric, data.yrc?.lyric]);
           const authorLyrics = publishedLyric(input.songId)?.lyrics;
           const known = new Set([...catalogTexts, authorLyrics].flatMap(raw => lyricText(raw).split('\n').map(normalize)));
+          if (getLrclibLyrics && !translationLines.every(line => known.has(normalize(line.text)))) {
+            const externalLyrics = await getLrclibLyrics(input.songId);
+            for (const line of lyricText(externalLyrics?.lyrics).split('\n')) known.add(normalize(line));
+          }
           if (!translationLines.every(line => known.has(normalize(line.text)))) {
             throw problem(422, '默认额度暂时无法核验这版歌词。可以重新加载或使用个人令牌。');
           }

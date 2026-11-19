@@ -1,9 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { parseYrc, wordProgress } from '../src/utils/yrc.js';
 import { parseLyric, parseLyricResponse } from '../src/utils/lyrics.js';
 import { alignedLyrics } from '../src/data/alignedLyrics.js';
 import { activeLyricIndex, bestLyricVersion, prepareLyricLines } from '../src/utils/listeningLyrics.js';
+const { createLrclibLookup } = createRequire(import.meta.url)('../server/lrclib.cjs');
 
 test('YRC parses actual word timestamps, punctuation, and spaces, ignoring credit metadata', () => {
   const lines = parseYrc('{"t":0,"c":[{"tx":"作词"}]}\n[22180,4550](22180,290,0)拦(22470,320,0)路(22790,270,0)雨 \n');
@@ -95,4 +98,46 @@ test('verified local timeline only applies to the exact song and complete matchi
   assert.equal(at(32).content, '今日も僕は君と並んで');
   assert.equal(at(63).content, 'あの日の情景が浮かぶんだ');
   assert.equal(at(145).content, '限りなく近づいて行くんだ');
+});
+
+test('published Spiritual Pain lyrics follow the exact recording across both instrumental breaks', () => {
+  const id = '3371656926';
+  const sources = JSON.parse(readFileSync(new URL('../server/review-lyric-sources.json', import.meta.url), 'utf8'));
+  const data = { lrc: { lyric: sources[id].lyrics } };
+  const aligned = parseLyricResponse(data, id);
+  const lines = prepareLyricLines(aligned.lyric, aligned.wordLines, aligned.tlyric, aligned.romalyric);
+  assert.equal(aligned.timingSource, 'audio-aligned');
+  assert.equal(lines.length, 39);
+  assert.ok(lines.every((line, index) => line.time < line.end && line.end <= alignedLyrics[id].duration &&
+    (!index || line.time >= lines[index - 1].end)));
+  assert.equal(activeLyricIndex(lines, .5), -1);
+  assert.equal(activeLyricIndex(lines, 24), 4);
+  assert.equal(activeLyricIndex(lines, 33.2), 5);
+  assert.equal(activeLyricIndex(lines, 105), 21);
+  assert.equal(activeLyricIndex(lines, 112.5), 22);
+  assert.equal(activeLyricIndex(lines, 174), 38);
+  assert.equal(parseLyricResponse(data, '3337781969').timed, false);
+});
+
+test('LRCLIB fallback requires matching recording metadata and a synced lyric', async () => {
+  const track = { id: 42, name: 'Song', al: { name: 'Album' }, ar: [{ name: 'Artist' }], dt: 194200 };
+  const candidate = {
+    id: 102, trackName: 'Song', albumName: 'Album', artistName: 'Artist', duration: 194, syncedLyrics: '[00:09.55] First line',
+  };
+  const api = { song_detail: async () => ({ body: { songs: [track] } }) };
+  const create = (response) => createLrclibLookup(api, async url => {
+    const request = new URL(url);
+    assert.equal(request.origin, 'https://lrclib.net');
+    assert.equal(request.searchParams.get('duration'), '194');
+    assert.equal(request.searchParams.get('album_name'), 'Album');
+    return Response.json(response);
+  });
+  assert.deepEqual(await create(candidate)('42'), {
+    lyrics: candidate.syncedLyrics, source: { label: 'LRCLIB', url: 'https://lrclib.net/api/get/102' },
+  });
+  assert.equal(await create({ ...candidate, trackName: 'Song (Live)' })('42'), null);
+  assert.equal(await create({ ...candidate, albumName: 'Other Album' })('42'), null);
+  assert.equal(await create({ ...candidate, artistName: 'Other Artist' })('42'), null);
+  assert.equal(await create({ ...candidate, duration: 199 })('42'), null);
+  assert.equal(await create({ ...candidate, syncedLyrics: '', plainLyrics: 'First line' })('42'), null);
 });

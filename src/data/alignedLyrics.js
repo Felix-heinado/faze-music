@@ -329,5 +329,209 @@ export const alignedLyrics = {
       }
     ],
     "validation": "64 exact text lines, strictly increasing start/end bounds; failed global choruses replaced by independent section alignment. Chorus clip-edge starts cross-checked against independent transcription/whole-song alignment; timestamps are estimated, not official."
+  },
+  "3371656926": {
+    "songId": 3371656926,
+    "duration": 196.627,
+    "source": "audio-aligned",
+    "method": "stable-ts with Japanese Whisper small and medium, checked against independent transcription and bounded sections",
+    "audioSha256": "884b07cb1194a41a848df4bb288252272fc17cc7723eadbccdef4c68def16f01",
+    "lines": [
+      {
+        "start": 1.12,
+        "end": 4.05,
+        "text": "目を伏せている"
+      },
+      {
+        "start": 4.98,
+        "end": 8.71,
+        "text": "誰も見向きもしない"
+      },
+      {
+        "start": 10.95,
+        "end": 12.69,
+        "text": "僕だけがさ"
+      },
+      {
+        "start": 12.86,
+        "end": 14.24,
+        "text": "取り残されて"
+      },
+      {
+        "start": 14.39,
+        "end": 16.6,
+        "text": "しまったようだ"
+      },
+      {
+        "start": 31.88,
+        "end": 34.4,
+        "text": "眺める窓際"
+      },
+      {
+        "start": 35.72,
+        "end": 39.23,
+        "text": "揺れるカーテン"
+      },
+      {
+        "start": 41.61,
+        "end": 43.18,
+        "text": "差し込む光"
+      },
+      {
+        "start": 43.6,
+        "end": 46.9,
+        "text": "頬を撫でる風すらも"
+      },
+      {
+        "start": 47.14,
+        "end": 49.12,
+        "text": "どれをとっても"
+      },
+      {
+        "start": 49.98,
+        "end": 53.6,
+        "text": "僕には有り余るようで"
+      },
+      {
+        "start": 55.94,
+        "end": 59.63,
+        "text": "まとわりつく重い空気"
+      },
+      {
+        "start": 59.79,
+        "end": 61.24,
+        "text": "それだけが"
+      },
+      {
+        "start": 61.47,
+        "end": 63.37,
+        "text": "残ってしまった"
+      },
+      {
+        "start": 64.68,
+        "end": 68.22,
+        "text": "綺麗事ばかりの世界に"
+      },
+      {
+        "start": 68.47,
+        "end": 71.65,
+        "text": "僕の拠り所はなかった"
+      },
+      {
+        "start": 72.04,
+        "end": 76.62,
+        "text": "のしかかる存在しない重み"
+      },
+      {
+        "start": 79.4,
+        "end": 82.64,
+        "text": "愁いを帯びた感情も"
+      },
+      {
+        "start": 82.84,
+        "end": 86.16,
+        "text": "不平等に分け与えられた"
+      },
+      {
+        "start": 86.39,
+        "end": 89.95,
+        "text": "僕は心を閉ざしたまま"
+      },
+      {
+        "start": 90.04,
+        "end": 93.41,
+        "text": "救済も望めないまま"
+      },
+      {
+        "start": 93.65,
+        "end": 95.58,
+        "text": "ああ此処にいるよ"
+      },
+      {
+        "start": 110.38,
+        "end": 114.12,
+        "text": "まるで溺れているよう"
+      },
+      {
+        "start": 115.01,
+        "end": 119.08,
+        "text": "どうして?息ができないよ"
+      },
+      {
+        "start": 121.03,
+        "end": 124.3,
+        "text": "もがいてもさ動けない"
+      },
+      {
+        "start": 124.93,
+        "end": 128.51,
+        "text": "そんな現状が絶え間無く"
+      },
+      {
+        "start": 129.33,
+        "end": 133.9,
+        "text": "僕を離してくれないよ"
+      },
+      {
+        "start": 135.54,
+        "end": 138.94,
+        "text": "絡みつく冷たい視線"
+      },
+      {
+        "start": 139.22,
+        "end": 140.72,
+        "text": "きっともう"
+      },
+      {
+        "start": 140.98,
+        "end": 142.39,
+        "text": "逃れられない"
+      },
+      {
+        "start": 143.96,
+        "end": 147.66,
+        "text": "隠し事だらけの世界じゃ"
+      },
+      {
+        "start": 147.9,
+        "end": 151.25,
+        "text": "僕は素直になれなかった"
+      },
+      {
+        "start": 151.83,
+        "end": 156.23,
+        "text": "誰かを愛することも出来ずに"
+      },
+      {
+        "start": 158.36,
+        "end": 162.08,
+        "text": "最悪な自己採点ばっか"
+      },
+      {
+        "start": 162.3,
+        "end": 165.82,
+        "text": "優しく差し伸べられた手も"
+      },
+      {
+        "start": 166.15,
+        "end": 167.68,
+        "text": "受け入れられない"
+      },
+      {
+        "start": 167.99,
+        "end": 170.47,
+        "text": "後悔ばっか増えていく"
+      },
+      {
+        "start": 170.92,
+        "end": 172.63,
+        "text": "理由もないまま"
+      },
+      {
+        "start": 172.77,
+        "end": 174.9,
+        "text": "なぜ此処にいるの"
+      }
+    ]
   }
 };

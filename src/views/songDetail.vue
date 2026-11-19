@@ -45,7 +45,7 @@
 import { mapState } from 'vuex';
 import request from '@/utils/request';
 import { parseLyricResponse } from '@/utils/lyrics';
-import { getPublishedLyrics } from '@/api/track';
+import { getFallbackLyrics } from '@/api/track';
 import { songDetailRows } from '@/utils/songDetails';
 import SongReview from '@/components/SongReview.vue';
 const emptyLyrics = () => ({ lyric: [], tlyric: [], timed: false, instrumental: false });
@@ -106,7 +106,7 @@ export default {
       const priority = source => source === 'official' ? 2 : source === 'audio-aligned' ? 1 : 0;
       const candidates = successful.map(data => ({ data, parsed: parseLyricResponse(data, id) })).sort((a,b) => priority(b.parsed.timingSource)-priority(a.parsed.timingSource) || b.parsed.lyric.length-a.parsed.lyric.length);
       const original = candidates[0]?.parsed;
-      const lyrics = original?.lyric.length ? original : await getPublishedLyrics(id).catch(() => null);
+      const lyrics = await getFallbackLyrics(id, original);
       if (id !== this.songId || generation !== this.lyricGeneration) return;
       this.lyrics = lyrics || original || emptyLyrics();
       this.rawLyric = successful.map(data => data.lrc?.lyric || '').join('\n');
