@@ -1,0 +1,16 @@
+{
+  "index_matches": true,
+  "asset": "/assets/index-XIe39flT.js",
+  "asset_matches": true,
+  "prepare": {
+    "status": 200,
+    "songId": "1325905146",
+    "basis": "歌词解读",
+    "bytes": 4121,
+    "hasCredential": false
+  },
+  "school_browser_auth": {
+    "status": 401,
+    "structured": true
+  }
+}

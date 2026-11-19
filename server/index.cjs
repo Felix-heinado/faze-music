@@ -11,12 +11,14 @@ if (!fs.existsSync(tokenPath)) fs.writeFileSync(tokenPath, '');
 const api = require('@neteasecloudmusicapienhanced/api');
 const app = express();
 app.disable('x-powered-by');
+app.use('/api/faze/reviews', express.json({ limit: '24kb' }));
 app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: false, limit: '2mb' }));
 app.use(fileUpload({ limits: { fileSize: 64 * 1024 * 1024 }, useTempFiles: true, tempFileDir: os.tmpdir(), abortOnLimit: true }));
 
 let ready = false;
 app.get('/api/health', (_req, res) => res.json({ code: 200, app: 'Faze Music', ready, apiVersion: require(path.join(apiRoot, 'package.json')).version }));
+require('./reviews.cjs').registerReviewRoutes(app, { api });
 app.use('/api', async (req, res) => {
   const endpoint = req.path.replace(/^\//, '').replace(/\/$/, '').replaceAll('/', '_');
   if (!/^[a-z][a-z0-9_]*$/.test(endpoint) || !fs.existsSync(path.join(apiRoot, 'module', `${endpoint}.js`)) || typeof api[endpoint] !== 'function') {
@@ -53,6 +55,11 @@ app.use('/api', async (req, res) => {
   }
 });
 
+app.use((error, _req, res, next) => {
+  if (error.type === 'entity.too.large') return res.status(413).json({ message: '请求内容过长，请缩短后重试。' });
+  if (error.type === 'entity.parse.failed') return res.status(400).json({ message: '请求格式无效。' });
+  next(error);
+});
 const dist = path.resolve(__dirname, '../dist');
 app.use(express.static(dist, { index: false }));
 app.get('/{*path}', (req, res) => {

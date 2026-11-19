@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "name": "clicking supplemented lyric seeks to aligned audio time",
+      "ok": true
+    },
+    {
+      "name": "real PCM visualizer still loads in new navigation",
+      "ok": true
+    },
+    {
+      "name": "supplemented lyric available to lyric card",
+      "ok": true
+    },
+    {
+      "name": "ordinary YRC track uses official timing after switch",
+      "ok": true
+    },
+    {
+      "name": "YRC also supplies current line in details",
+      "ok": true
+    },
+    {
+      "name": "other untimed songs retain honest text display",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

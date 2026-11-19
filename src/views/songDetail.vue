@@ -34,11 +34,7 @@
             <p class="detail-source">{{ metadataLoading ? '正在补充歌曲资料…' : metadataPartial ? '部分资料暂未加载，可重试补充。' : '歌曲资料来自网易云音乐；缺失信息保留为空。' }} <button v-if="metadataPartial" @click="loadMetadata">重新获取 ↻</button></p>
           </section>
         </div>
-        <section class="detail-review" :data-song-id="track.id" aria-label="这首歌的专属评价">
-          <div class="review-heading"><h2>关于这首歌<span> / LINER NOTES</span></h2><small>{{ review ? review.author || 'FAZE' : '待写入' }}</small></div>
-          <template v-if="review"><h3 v-if="review.title">{{ review.title }}</h3><p v-for="(paragraph,index) in review.paragraphs" :key="index">{{ paragraph }}</p></template>
-          <div v-else class="review-pending"><span class="review-mark">“</span><div><p>「{{ track.name }}」的听后记，留在这里。</p><small>这首歌的专属评价尚未写入。</small></div></div>
-        </section>
+        <SongReview :key="track.id" :track="track" />
         <footer class="detail-footer"><span>FAZE UP · 每一首，都值得细听</span><router-link v-if="player.currentTrackID && !isCurrent" :to="'/song/'+player.currentTrackID">查看正在播放的歌曲 ↗</router-link></footer>
       </template>
     </div>
@@ -49,10 +45,11 @@ import { mapState } from 'vuex';
 import request from '@/utils/request';
 import { parseLyricResponse } from '@/utils/lyrics';
 import { songDetailRows } from '@/utils/songDetails';
-import { songReviews } from '@/data/songReviews';
+import SongReview from '@/components/SongReview.vue';
 const emptyLyrics = () => ({ lyric: [], tlyric: [], timed: false, instrumental: false });
 export default {
   name: 'SongDetail',
+  components: { SongReview },
   data: () => ({ track: null, album: {}, wiki: {}, rawLyric: '', lyrics: emptyLyrics(), loading: true, error: '', lyricLoading: false, lyricError: false, metadataLoading: false, metadataPartial: false, seconds: 0 }),
   computed: {
     ...mapState(['player']),
@@ -61,7 +58,6 @@ export default {
     cover() { return this.track?.al?.picUrl ? this.track.al.picUrl.replace(/^http:/, 'https:') + '?param=1000y1000' : ''; },
     backgroundStyle() { return this.cover ? { backgroundImage: `url("${this.cover}")` } : {}; },
     rows() { return songDetailRows(this.track, this.album, this.wiki, this.rawLyric); },
-    review() { return songReviews[this.songId]; },
     activeIndex() { if (!this.isCurrent || !this.lyrics.timed) return -1; return this.lyrics.lyric.findIndex((line,index,all) => this.seconds >= line.time && (!all[index+1] || this.seconds < all[index+1].time)); },
     activeLine() { return this.lyrics.lyric[this.activeIndex]; },
     nextLine() { return this.lyrics.lyric[this.activeIndex+1]; },

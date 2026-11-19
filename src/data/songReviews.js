@@ -1,4 +1,5 @@
-// Song-specific reviews will be added after the user supplies writing samples.
-// Keys are NetEase song IDs, never titles (different versions may share a title).
-// Shape: 'songId': { title: '...', paragraphs: ['...'], author: '...' }
-export const songReviews = Object.freeze({});
+import originals from './originalReviews.json';
+
+// Only verified recordings are included. The corpus remains separate from this
+// public catalog; unknown and album-level fragments are never matched by title.
+export const songReviews = Object.freeze(originals);

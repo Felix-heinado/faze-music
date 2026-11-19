@@ -1,0 +1,267 @@
+{
+  "totalFragments": 107,
+  "boundOriginals": 55,
+  "remainingFragments": [
+    {
+      "sample": "R001",
+      "scope": "乐队与动画关联、专辑推荐；截图未明确指出当前单曲",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R002",
+      "scope": "先评价整张专辑，再落到当前单曲的一段吉他solo",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R003",
+      "scope": "乐队影响、人声感染力与某次现场评价；当前曲目身份待核对",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R004",
+      "scope": "专辑名解释、乐队风格联想和历史剧玩笑",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R005",
+      "scope": "2024专辑、同名曲偏好与视频推荐曲目比较；不是只评一首歌",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R006",
+      "scope": "跨乐队推荐与另一首歌Triage的歌词引用，不能直接当当前歌的歌词分析",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R007",
+      "scope": "整专与单曲混合或专辑级片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R008",
+      "scope": "整专与单曲混合或专辑级片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R010",
+      "scope": "单曲/乐队推荐或听感片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R012",
+      "scope": "整专与单曲混合或专辑级片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R014",
+      "scope": "整专与单曲混合或专辑级片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R016",
+      "scope": "单曲/乐队推荐或听感片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R017",
+      "scope": "整专与单曲混合或专辑级片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R018",
+      "scope": "整专与单曲混合或专辑级片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R019",
+      "scope": "整专与单曲混合或专辑级片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R020",
+      "scope": "单曲/乐队推荐或听感片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R021",
+      "scope": "整专与单曲混合或专辑级片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R022",
+      "scope": "单曲/乐队推荐或听感片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R023",
+      "scope": "单曲/乐队推荐或听感片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R024",
+      "scope": "单曲/乐队推荐或听感片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R026",
+      "scope": "整专与单曲混合或专辑级片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R027",
+      "scope": "整专与单曲混合或专辑级片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R028",
+      "scope": "单曲/乐队推荐或听感片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R031",
+      "scope": "单曲/乐队推荐或听感片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R032",
+      "scope": "单曲/乐队推荐或听感片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R038",
+      "scope": "单曲/乐队推荐或听感片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R041",
+      "scope": "单曲/乐队推荐或听感片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R042",
+      "scope": "单曲/乐队推荐或听感片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R043",
+      "scope": "整专与单曲混合或专辑级片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R046",
+      "scope": "单曲/乐队推荐或听感片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R051",
+      "scope": "单曲/乐队推荐或听感片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R052",
+      "scope": "尾奏/间奏片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R057",
+      "scope": "单曲/乐队推荐或听感片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R058",
+      "scope": "单曲/乐队推荐或听感片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R059",
+      "scope": "单曲/乐队推荐或听感片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R060",
+      "scope": "单曲/乐队推荐或听感片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R062",
+      "scope": "单曲/乐队推荐或听感片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R063",
+      "scope": "单曲/乐队推荐或听感片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R064",
+      "scope": "单曲/乐队推荐或听感片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R071",
+      "scope": "单曲/乐队推荐或听感片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R079",
+      "scope": "尾奏/间奏片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R083",
+      "scope": "单曲/乐队推荐或听感片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R085",
+      "scope": "单曲/乐队推荐或听感片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R086",
+      "scope": "单曲/乐队推荐或听感片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R087",
+      "scope": "单曲/乐队推荐或听感片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R088",
+      "scope": "单曲/乐队推荐或听感片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R098",
+      "scope": "单曲/乐队推荐或听感片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R099",
+      "scope": "单曲/乐队推荐或听感片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R100",
+      "scope": "单曲/乐队推荐或听感片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R101",
+      "scope": "整专与单曲混合或专辑级片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R102",
+      "scope": "尾奏/间奏片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    },
+    {
+      "sample": "R107",
+      "scope": "单曲/乐队推荐或听感片段",
+      "reason": "Unknown/ambiguous recording, album/band-level passage, or incomplete text; retained in corpus and excluded from public track reviews."
+    }
+  ],
+  "originalTextIntegrity": "All 55 public passages exactly match corpus raw_text; no rewritten original."
+}

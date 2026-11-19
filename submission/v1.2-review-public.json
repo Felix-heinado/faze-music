@@ -1,0 +1,102 @@
+{
+  "checks": [
+    {
+      "name": "original collection lists 55 verified recordings",
+      "ok": true
+    },
+    {
+      "name": "collection search narrows to the actual song",
+      "ok": true
+    },
+    {
+      "name": "original retains exact passage and attribution",
+      "ok": true
+    },
+    {
+      "name": "editing persists under current song and retains original provenance",
+      "ok": true
+    },
+    {
+      "name": "restore recovers complete original",
+      "ok": true
+    },
+    {
+      "name": "sped-up version does not inherit original",
+      "ok": true
+    },
+    {
+      "name": "missing model credentials open helpful settings without a request",
+      "ok": true
+    },
+    {
+      "name": "draft is marked as AI and saved for current song",
+      "ok": true
+    },
+    {
+      "name": "school key goes only to school and prompt uses current server evidence",
+      "ok": true
+    },
+    {
+      "name": "export contains note and song without key",
+      "ok": true
+    },
+    {
+      "name": "changing songs never shows previous draft",
+      "ok": true
+    },
+    {
+      "name": "returning restores cached draft without model call",
+      "ok": true
+    },
+    {
+      "name": "reload preserves draft and model but clears token",
+      "ok": true
+    },
+    {
+      "name": "persistent storage contains no model credential",
+      "ok": true
+    },
+    {
+      "name": "provider failure preserves previous draft and supports retry",
+      "ok": true
+    },
+    {
+      "name": "cancel keeps previous draft intact",
+      "ok": true
+    },
+    {
+      "name": "switching songs during generation cancels old response",
+      "ok": true
+    },
+    {
+      "name": "review settings fit 390x844",
+      "ok": true
+    },
+    {
+      "name": "review settings fit 360x667",
+      "ok": true
+    },
+    {
+      "name": "review settings fit 844x390",
+      "ok": true
+    },
+    {
+      "name": "clear token removes memory credential",
+      "ok": true
+    },
+    {
+      "name": "draft removal returns to per-song empty state",
+      "ok": true
+    },
+    {
+      "name": "mobile collection fits viewport",
+      "ok": true
+    },
+    {
+      "name": "no uncaught browser errors",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "model_calls": "browser fixtures; no real model token used"
+}

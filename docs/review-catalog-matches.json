@@ -1,0 +1,1014 @@
+[
+  {
+    "sample": "R037",
+    "sourceFile": "微信图片_20261119150314_183_2.jpg",
+    "songId": 3956911,
+    "title": "Duvet",
+    "artists": [
+      {
+        "id": 88189,
+        "name": "Bôa"
+      }
+    ],
+    "album": {
+      "id": 400192,
+      "name": "Twilight"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Visible screenshot title, album name/artwork and artist context cross-checked with NetEase song/detail. Text retained as a fragment."
+  },
+  {
+    "sample": "R068",
+    "sourceFile": "微信图片_20261119150348_215_2.jpg",
+    "songId": 27684881,
+    "title": "青い栞",
+    "artists": [
+      {
+        "id": 19574,
+        "name": "Galileo Galilei"
+      }
+    ],
+    "album": {
+      "id": 2657859,
+      "name": "サークルゲーム"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Visible screenshot title, album name/artwork and artist context cross-checked with NetEase song/detail. Text retained as a fragment."
+  },
+  {
+    "sample": "R072",
+    "sourceFile": "微信图片_20261119150353_219_2.jpg",
+    "songId": 545589512,
+    "title": "アイス",
+    "artists": [
+      {
+        "id": 789241,
+        "name": "FLOWER FLOWER"
+      }
+    ],
+    "album": {
+      "id": 37947107,
+      "name": "スポットライト (Extra Edition)"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Visible screenshot title, album name/artwork and artist context cross-checked with NetEase song/detail. Text retained as a fragment."
+  },
+  {
+    "sample": "R073",
+    "sourceFile": "微信图片_20261119150354_220_2.jpg",
+    "songId": 571330,
+    "title": "LET IT OUT",
+    "artists": [
+      {
+        "id": 16348,
+        "name": "福原美穂"
+      }
+    ],
+    "album": {
+      "id": 53684,
+      "name": "LET IT OUT"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Visible screenshot title, album name/artwork and artist context cross-checked with NetEase song/detail. Text retained as a fragment."
+  },
+  {
+    "sample": "R075",
+    "sourceFile": "微信图片_20261119150356_222_2.jpg",
+    "songId": 22683615,
+    "title": "so",
+    "artists": [
+      {
+        "id": 18351,
+        "name": "advantage Lucy"
+      }
+    ],
+    "album": {
+      "id": 2081030,
+      "name": "Have a Good Journey - the best of advantage Lucy 1996-2000"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Visible screenshot title, album name/artwork and artist context cross-checked with NetEase song/detail. Text retained as a fragment."
+  },
+  {
+    "sample": "R080",
+    "sourceFile": "微信图片_20261119150401_227_2.jpg",
+    "songId": 20753116,
+    "title": "A Song For Starlit Beaches",
+    "artists": [
+      {
+        "id": 84839,
+        "name": "Yndi Halda"
+      }
+    ],
+    "album": {
+      "id": 1927250,
+      "name": "Enjoy Eternal Bliss"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Visible screenshot title, album name/artwork and artist context cross-checked with NetEase song/detail. Text retained as a fragment."
+  },
+  {
+    "sample": "R082",
+    "sourceFile": "微信图片_20261119150403_229_2.jpg",
+    "songId": 17670032,
+    "title": "Your Hand in Mine",
+    "artists": [
+      {
+        "id": 91722,
+        "name": "Explosions In The Sky"
+      }
+    ],
+    "album": {
+      "id": 1626070,
+      "name": "The Earth Is Not a Cold Dead Place"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Visible screenshot title, album name/artwork and artist context cross-checked with NetEase song/detail. Text retained as a fragment."
+  },
+  {
+    "sample": "R084",
+    "sourceFile": "微信图片_20261119150406_231_2.jpg",
+    "songId": 26405129,
+    "title": "WHIRLPOOL",
+    "artists": [
+      {
+        "id": 20262,
+        "name": "きのこ帝国"
+      }
+    ],
+    "album": {
+      "id": 2479286,
+      "name": "渦になる"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Visible screenshot title, album name/artwork and artist context cross-checked with NetEase song/detail. Text retained as a fragment.",
+    "correction": "Artist context corrected to きのこ帝国; screenshot album 渦になる."
+  },
+  {
+    "sample": "R089",
+    "sourceFile": "微信图片_20261119150412_236_2.jpg",
+    "songId": 22664745,
+    "title": "two moons",
+    "artists": [
+      {
+        "id": 21826,
+        "name": "toe"
+      }
+    ],
+    "album": {
+      "id": 2078523,
+      "name": "For Long Tomorrow"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Visible screenshot title, album name/artwork and artist context cross-checked with NetEase song/detail. Text retained as a fragment."
+  },
+  {
+    "sample": "R092",
+    "sourceFile": "微信图片_20261119150415_239_2.jpg",
+    "songId": 22639122,
+    "title": "fog",
+    "artists": [
+      {
+        "id": 20324,
+        "name": "LOW-PASS"
+      }
+    ],
+    "album": {
+      "id": 2075484,
+      "name": "trimurti"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Visible screenshot title, album name/artwork and artist context cross-checked with NetEase song/detail. Text retained as a fragment.",
+    "correction": "Screenshot tab reads fog, rendered heading foga; catalog title fog, album trimurti."
+  },
+  {
+    "sample": "R093",
+    "sourceFile": "微信图片_20261119150416_240_2.jpg",
+    "songId": 26484759,
+    "title": "Finger",
+    "artists": [
+      {
+        "id": 776850,
+        "name": "大象体操"
+      }
+    ],
+    "album": {
+      "id": 2508125,
+      "name": "平衡"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Visible screenshot title, album name/artwork and artist context cross-checked with NetEase song/detail. Text retained as a fragment."
+  },
+  {
+    "sample": "R094",
+    "sourceFile": "微信图片_20261119150417_241_2.jpg",
+    "songId": 16502162,
+    "title": "Never Meant",
+    "artists": [
+      {
+        "id": 85804,
+        "name": "American Football"
+      }
+    ],
+    "album": {
+      "id": 1523072,
+      "name": "American Football (Deluxe Edition)"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Visible screenshot title, album name/artwork and artist context cross-checked with NetEase song/detail. Text retained as a fragment."
+  },
+  {
+    "sample": "R095",
+    "sourceFile": "微信图片_20261119150418_242_2.jpg",
+    "songId": 2661478514,
+    "title": "new year theme 2025",
+    "artists": [
+      {
+        "id": 36526595,
+        "name": "corn wave"
+      }
+    ],
+    "album": {
+      "id": 258317280,
+      "name": "new year theme 2025"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Visible screenshot title, album name/artwork and artist context cross-checked with NetEase song/detail. Text retained as a fragment."
+  },
+  {
+    "sample": "R103",
+    "sourceFile": "微信图片_20261119150438_261_2.jpg",
+    "songId": 509312402,
+    "title": "电动少女",
+    "artists": [
+      {
+        "id": 1081839,
+        "name": "Chinese Football"
+      }
+    ],
+    "album": {
+      "id": 36416456,
+      "name": "Here Comes a New Challenger!"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Visible screenshot title, album name/artwork and artist context cross-checked with NetEase song/detail. Text retained as a fragment."
+  },
+  {
+    "sample": "R104",
+    "sourceFile": "微信图片_20261119150439_262_2.jpg",
+    "songId": 1856336348,
+    "title": "8.8",
+    "artists": [
+      {
+        "id": 37687426,
+        "name": "あたらよ"
+      }
+    ],
+    "album": {
+      "id": 129541373,
+      "name": "8.8"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Visible screenshot title, album name/artwork and artist context cross-checked with NetEase song/detail. Text retained as a fragment."
+  },
+  {
+    "sample": "R106",
+    "sourceFile": "微信图片_20261119150442_265_2.jpg",
+    "songId": 28365137,
+    "title": "A Map, a String, a Light",
+    "artists": [
+      {
+        "id": 986260,
+        "name": "yvette young"
+      }
+    ],
+    "album": {
+      "id": 2779932,
+      "name": "Acoustics - EP"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Visible screenshot title, album name/artwork and artist context cross-checked with NetEase song/detail. Text retained as a fragment."
+  },
+  {
+    "sample": "R013",
+    "sourceFile": "微信图片_20261119150245_159_2.jpg",
+    "songId": 22738903,
+    "title": "Squall",
+    "artists": [
+      {
+        "id": 21000,
+        "name": "Pasteboard"
+      }
+    ],
+    "album": {
+      "id": 2087951,
+      "name": "Glitter"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
+  },
+  {
+    "sample": "R033",
+    "sourceFile": "微信图片_20261119150309_179_2.jpg",
+    "songId": 22716669,
+    "title": "Drain Re:act mix (English)",
+    "artists": [
+      {
+        "id": 21960,
+        "name": "ELECTROCUTICA"
+      },
+      {
+        "id": 17610,
+        "name": "ルシュカ"
+      }
+    ],
+    "album": {
+      "id": 2085173,
+      "name": "Hysteresis"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
+  },
+  {
+    "sample": "R034",
+    "sourceFile": "微信图片_20261119150310_180_2.jpg",
+    "songId": 762082,
+    "title": "波よせて",
+    "artists": [
+      {
+        "id": 20088,
+        "name": "クラムボン"
+      }
+    ],
+    "album": {
+      "id": 74944,
+      "name": "clammbon - columbia best"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
+  },
+  {
+    "sample": "R035",
+    "sourceFile": "微信图片_20261119150311_181_2.jpg",
+    "songId": 2736181140,
+    "title": "Surabaya",
+    "artists": [
+      {
+        "id": 58272212,
+        "name": "Crayon Case"
+      }
+    ],
+    "album": {
+      "id": 281530750,
+      "name": "Surabaya"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
+  },
+  {
+    "sample": "R039",
+    "sourceFile": "微信图片_20261119150316_185_2.jpg",
+    "songId": 22650961,
+    "title": "again",
+    "artists": [
+      {
+        "id": 18168,
+        "name": "YUI"
+      }
+    ],
+    "album": {
+      "id": 2076898,
+      "name": "HOLIDAYS IN THE SUN"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
+  },
+  {
+    "sample": "R040",
+    "sourceFile": "微信图片_20261119150317_186_2.jpg",
+    "songId": 804270,
+    "title": "Let Me Be With You",
+    "artists": [
+      {
+        "id": 159495,
+        "name": "ROUND TABLE"
+      }
+    ],
+    "album": {
+      "id": 79821,
+      "name": "Let Me Be With You"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
+  },
+  {
+    "sample": "R045",
+    "sourceFile": "微信图片_20261119150322_191_2.jpg",
+    "songId": 1442466883,
+    "title": "花に亡霊",
+    "artists": [
+      {
+        "id": 12390232,
+        "name": "ヨルシカ"
+      }
+    ],
+    "album": {
+      "id": 88351050,
+      "name": "花に亡霊"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
+  },
+  {
+    "sample": "R049",
+    "sourceFile": "微信图片_20261119150326_195_2.jpg",
+    "songId": 678193,
+    "title": "chic",
+    "artists": [
+      {
+        "id": 18351,
+        "name": "advantage Lucy"
+      }
+    ],
+    "album": {
+      "id": 65481,
+      "name": "グッバイ"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
+  },
+  {
+    "sample": "R053",
+    "sourceFile": "微信图片_20261119150331_199_2.jpg",
+    "songId": 28151054,
+    "title": "Farewell song",
+    "artists": [
+      {
+        "id": 16993,
+        "name": "Lia"
+      },
+      {
+        "id": 95774911,
+        "name": "VISUAL ARTS / Key"
+      }
+    ],
+    "album": {
+      "id": 2735762,
+      "name": "AIR ORIGINAL SOUNDTRACK"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
+  },
+  {
+    "sample": "R054",
+    "sourceFile": "微信图片_20261119150332_200_2.jpg",
+    "songId": 718551,
+    "title": "比翼の羽根",
+    "artists": [
+      {
+        "id": 19271,
+        "name": "eufonius"
+      }
+    ],
+    "album": {
+      "id": 70302,
+      "name": "比翼の羽根"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
+  },
+  {
+    "sample": "R055",
+    "sourceFile": "微信图片_20261119150333_201_2.jpg",
+    "songId": 1815109509,
+    "title": "嘘月",
+    "artists": [
+      {
+        "id": 12390232,
+        "name": "ヨルシカ"
+      }
+    ],
+    "album": {
+      "id": 122157348,
+      "name": "創作"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
+  },
+  {
+    "sample": "R056",
+    "sourceFile": "微信图片_20261119150334_202_2.jpg",
+    "songId": 1483488615,
+    "title": "Komm, süsser Tod ／甘き死よ、来たれ (M-10 Director’s Edit. Version)",
+    "artists": [
+      {
+        "id": 16038,
+        "name": "arianne schreiber"
+      }
+    ],
+    "album": {
+      "id": 96175700,
+      "name": "EVANGELION FINALLY"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
+  },
+  {
+    "sample": "R061",
+    "sourceFile": "微信图片_20261119150339_207_2.jpg",
+    "songId": 1870469768,
+    "title": "老人と海",
+    "artists": [
+      {
+        "id": 12390232,
+        "name": "ヨルシカ"
+      }
+    ],
+    "album": {
+      "id": 131924570,
+      "name": "老人と海"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
+  },
+  {
+    "sample": "R069",
+    "sourceFile": "微信图片_20261119150349_216_2.jpg",
+    "songId": 1428153831,
+    "title": "夜行",
+    "artists": [
+      {
+        "id": 12390232,
+        "name": "ヨルシカ"
+      }
+    ],
+    "album": {
+      "id": 86228902,
+      "name": "夜行"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
+  },
+  {
+    "sample": "R070",
+    "sourceFile": "微信图片_20261119150350_217_2.jpg",
+    "songId": 22736710,
+    "title": "カタチ",
+    "artists": [
+      {
+        "id": 22191,
+        "name": "THE MUSMUS"
+      }
+    ],
+    "album": {
+      "id": 2087719,
+      "name": "Uplift Spice"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
+  },
+  {
+    "sample": "R076",
+    "sourceFile": "微信图片_20261119150357_223_2.jpg",
+    "songId": 22826401,
+    "title": "God knows...",
+    "artists": [
+      {
+        "id": 16400,
+        "name": "平野綾"
+      }
+    ],
+    "album": {
+      "id": 2099032,
+      "name": "Imaginary ENOZ featuring HARUHI"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
+  },
+  {
+    "sample": "R077",
+    "sourceFile": "微信图片_20261119150358_224_2.jpg",
+    "songId": 487527980,
+    "title": "言って。",
+    "artists": [
+      {
+        "id": 12390232,
+        "name": "ヨルシカ"
+      }
+    ],
+    "album": {
+      "id": 35670522,
+      "name": "夏草が邪魔をする"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
+  },
+  {
+    "sample": "R081",
+    "sourceFile": "微信图片_20261119150402_228_2.jpg",
+    "songId": 3947465,
+    "title": "I",
+    "artists": [
+      {
+        "id": 88009,
+        "name": "Athletics"
+      }
+    ],
+    "album": {
+      "id": 399323,
+      "name": "Who You Are Is Not Enough"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
+  },
+  {
+    "sample": "R090",
+    "sourceFile": "微信图片_20261119150413_237_2.jpg",
+    "songId": 446512160,
+    "title": "family",
+    "artists": [
+      {
+        "id": 12213171,
+        "name": "JYOCHO"
+      }
+    ],
+    "album": {
+      "id": 35044275,
+      "name": "祈りでは届かない距離"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
+  },
+  {
+    "sample": "R091",
+    "sourceFile": "微信图片_20261119150414_238_2.jpg",
+    "songId": 28365138,
+    "title": "The Tide",
+    "artists": [
+      {
+        "id": 986260,
+        "name": "yvette young"
+      }
+    ],
+    "album": {
+      "id": 2779932,
+      "name": "Acoustics - EP"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
+  },
+  {
+    "sample": "R009",
+    "sourceFile": "微信图片_20261119150241_155_2.jpg",
+    "songId": 26136081,
+    "title": "きえる",
+    "artists": [
+      {
+        "id": 16214,
+        "name": "Chara"
+      }
+    ],
+    "album": {
+      "id": 2394493,
+      "name": "kiss"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
+  },
+  {
+    "sample": "R011",
+    "sourceFile": "微信图片_20261119150243_157_2.jpg",
+    "songId": 407000481,
+    "title": "Alethea",
+    "artists": [
+      {
+        "id": 1081795,
+        "name": "「Story of Hope」"
+      }
+    ],
+    "album": {
+      "id": 34565030,
+      "name": "Alethea"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
+  },
+  {
+    "sample": "R015",
+    "sourceFile": "微信图片_20261119150247_161_2.jpg",
+    "songId": 1952776225,
+    "title": "蛍狩り",
+    "artists": [
+      {
+        "id": 34045197,
+        "name": "リーガルリリー"
+      }
+    ],
+    "album": {
+      "id": 145910282,
+      "name": "蛍狩り"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
+  },
+  {
+    "sample": "R025",
+    "sourceFile": "微信图片_20261119150301_171_2.jpg",
+    "songId": 4334368,
+    "title": "Luna",
+    "artists": [
+      {
+        "id": 101994,
+        "name": "The Smashing Pumpkins"
+      }
+    ],
+    "album": {
+      "id": 437843,
+      "name": "Siamese Dream"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
+  },
+  {
+    "sample": "R029",
+    "sourceFile": "微信图片_20261119150305_175_2.jpg",
+    "songId": 495848350,
+    "title": "BYE BYE",
+    "artists": [
+      {
+        "id": 849052,
+        "name": "SHISHAMO"
+      }
+    ],
+    "album": {
+      "id": 35889037,
+      "name": "BYE BYE"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
+  },
+  {
+    "sample": "R030",
+    "sourceFile": "微信图片_20261119150306_176_2.jpg",
+    "songId": 1448631387,
+    "title": "Empathica II: Everwinter",
+    "artists": [
+      {
+        "id": 31192707,
+        "name": "Unreqvited"
+      }
+    ],
+    "album": {
+      "id": 89549466,
+      "name": "Empathica"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
+  },
+  {
+    "sample": "R036",
+    "sourceFile": "微信图片_20261119150312_182_2.jpg",
+    "songId": 29775144,
+    "title": "呪いは水色",
+    "artists": [
+      {
+        "id": 761003,
+        "name": "大森靖子"
+      }
+    ],
+    "album": {
+      "id": 3070773,
+      "name": "洗脳"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
+  },
+  {
+    "sample": "R044",
+    "sourceFile": "微信图片_20261119150321_190_2.jpg",
+    "songId": 794154,
+    "title": "完全感覚Dreamer",
+    "artists": [
+      {
+        "id": 20878,
+        "name": "ONE OK ROCK"
+      }
+    ],
+    "album": {
+      "id": 78631,
+      "name": "完全感覚Dreamer"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
+  },
+  {
+    "sample": "R047",
+    "sourceFile": "微信图片_20261119150325_193_2.jpg",
+    "songId": 35023412,
+    "title": "Let Me Hear",
+    "artists": [
+      {
+        "id": 19440,
+        "name": "Fear, and Loathing in Las Vegas"
+      }
+    ],
+    "album": {
+      "id": 3308415,
+      "name": "Feeling of Unity"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
+  },
+  {
+    "sample": "R048",
+    "sourceFile": "微信图片_20261119150326_194_2.jpg",
+    "songId": 1493975219,
+    "title": "Familiar Spirit",
+    "artists": [
+      {
+        "id": 29328,
+        "name": "Buckethead"
+      }
+    ],
+    "album": {
+      "id": 98058387,
+      "name": "Unexpected Journeys"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
+  },
+  {
+    "sample": "R050",
+    "sourceFile": "微信图片_20261119150328_196_2.jpg",
+    "songId": 425008243,
+    "title": "広告の街",
+    "artists": [
+      {
+        "id": 1192526,
+        "name": "sora tob sakana"
+      }
+    ],
+    "album": {
+      "id": 34809593,
+      "name": "sora tob sakana"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
+  },
+  {
+    "sample": "R065",
+    "sourceFile": "微信图片_20261119150345_212_2.jpg",
+    "songId": 2616375998,
+    "title": "终点",
+    "artists": [
+      {
+        "id": 46767744,
+        "name": "环岛行驶Roundabout"
+      }
+    ],
+    "album": {
+      "id": 184311303,
+      "name": "改善生活"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
+  },
+  {
+    "sample": "R066",
+    "sourceFile": "微信图片_20261119150346_213_2.jpg",
+    "songId": 1449741265,
+    "title": "You Lost Me",
+    "artists": [
+      {
+        "id": 740186,
+        "name": "Tiny Moving Parts"
+      }
+    ],
+    "album": {
+      "id": 89745197,
+      "name": "You Lost Me / Guardians"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
+  },
+  {
+    "sample": "R067",
+    "sourceFile": "微信图片_20261119150347_214_2.jpg",
+    "songId": 2646567752,
+    "title": "Chaos Hill",
+    "artists": [
+      {
+        "id": 50651684,
+        "name": "soliremindme"
+      },
+      {
+        "id": 34787335,
+        "name": "三色堇式弛放"
+      },
+      {
+        "id": 48497264,
+        "name": "healing"
+      }
+    ],
+    "album": {
+      "id": 253828532,
+      "name": "Chaos Hill"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
+  },
+  {
+    "sample": "R074",
+    "sourceFile": "微信图片_20261119150355_221_2.jpg",
+    "songId": 838112,
+    "title": "落日",
+    "artists": [
+      {
+        "id": 21821,
+        "name": "東京事変"
+      }
+    ],
+    "album": {
+      "id": 83318,
+      "name": "深夜枠"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
+  },
+  {
+    "sample": "R078",
+    "sourceFile": "微信图片_20261119150359_225_2.jpg",
+    "songId": 22664748,
+    "title": "グッドバイ -album version-",
+    "artists": [
+      {
+        "id": 21826,
+        "name": "toe"
+      },
+      {
+        "id": 17911,
+        "name": "土岐麻子"
+      }
+    ],
+    "album": {
+      "id": 2078523,
+      "name": "For Long Tomorrow"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
+  },
+  {
+    "sample": "R096",
+    "sourceFile": "微信图片_20261119150419_243_2.jpg",
+    "songId": 35678542,
+    "title": "世界悲",
+    "artists": [
+      {
+        "id": 1081839,
+        "name": "Chinese Football"
+      }
+    ],
+    "album": {
+      "id": 3314467,
+      "name": "Chinese Football"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
+  },
+  {
+    "sample": "R097",
+    "sourceFile": "微信图片_20261119150420_244_2.jpg",
+    "songId": 2692445514,
+    "title": "rifle",
+    "artists": [
+      {
+        "id": 95932455,
+        "name": "key vs. locket"
+      }
+    ],
+    "album": {
+      "id": 268401203,
+      "name": "i felt like a sketch"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
+  },
+  {
+    "sample": "R105",
+    "sourceFile": "微信图片_20261119150441_264_2.jpg",
+    "songId": 2070830685,
+    "title": "Sad Song",
+    "artists": [
+      {
+        "id": 46767744,
+        "name": "环岛行驶Roundabout"
+      }
+    ],
+    "album": {
+      "id": 171527271,
+      "name": "Sad Song"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
+  }
+]
