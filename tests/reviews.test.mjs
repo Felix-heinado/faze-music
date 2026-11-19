@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { originalForTrack, writeNote, readNote, readModelSettings, saveModelSettings, modelKey, parseGeneratedReview } from '../src/utils/reviews.js';
+import { originalForTrack, writeNote, readNote, readModelSettings, saveModelSettings, modelKey, parseGeneratedReview, MODEL_KEYS_STORAGE_KEY, reviewRequest } from '../src/utils/reviews.js';
 const require = createRequire(import.meta.url);
 const { registerReviewRoutes, validateInput, lyricText, buildMessages, parseReview, outputText, upstream } = require('../server/reviews.cjs');
 const express = require('express');
@@ -71,13 +71,31 @@ test('per-song notes survive reload, edits preserve AI provenance and originals 
   assert.equal(catalog['3956911'].kind, 'original');
 });
 
-test('model preferences persist without credentials and keys remain memory-only', () => {
-  const storage = store(); saveModelSettings(storage, { provider: 'sufe', model: 'school-model', protocol: 'responses', key: 'private-key' });
-  assert.deepEqual(readModelSettings(storage), { provider: 'sufe', model: 'school-model', protocol: 'responses' });
-  modelKey('private-key'); assert.equal(modelKey(), 'private-key');
-  assert.equal(modelKey(undefined, 'openai'), '');
-  assert.doesNotMatch([...storage.data.values()].join(''), /private-key/); modelKey(''); assert.equal(modelKey(), '');
+test('shared defaults apply on first visit; personal credentials persist by provider and can be cleared', async () => {
+  const storage = store(); assert.equal(readModelSettings(storage).credentialMode, 'shared');
+  saveModelSettings(storage, { credentialMode: 'personal', provider: 'sufe', model: 'school-model', protocol: 'responses', key: 'private-key' });
+  assert.deepEqual(readModelSettings(storage), { credentialMode: 'personal', provider: 'sufe', model: 'school-model', protocol: 'responses' });
+  modelKey('private-key', 'sufe', storage); modelKey('other-private-key', 'openai', storage);
+  const fresh = await import('../src/utils/reviews.js?new-browser-session');
+  assert.equal(fresh.modelKey(undefined, 'sufe', storage), 'private-key');
+  assert.equal(fresh.modelKey(undefined, 'openai', storage), 'other-private-key');
+  assert.doesNotMatch(storage.getItem('faze.review-model.v1'), /private-key/);
+  modelKey('', 'sufe', storage); assert.equal(fresh.modelKey(undefined, 'sufe', storage), '');
+  assert.equal(fresh.modelKey(undefined, 'openai', storage), 'other-private-key');
+  assert.doesNotMatch(storage.getItem(MODEL_KEYS_STORAGE_KEY), /"sufe"/);
+  saveModelSettings(storage, { credentialMode: 'shared', provider: 'openai', model: '', protocol: 'chat' });
+  assert.equal(readModelSettings(storage).credentialMode, 'shared');
   storage.setItem('faze.review-model.v1', '{broken'); assert.equal(readModelSettings(storage).provider, 'sufe');
+});
+
+test('shared browser generation never sends a personal key or calls the school directly', async t => {
+  const previous = globalThis.fetch; t.after(() => { globalThis.fetch = previous; });
+  const calls = [];
+  globalThis.fetch = async (url, options) => { calls.push({ url, options }); return Response.json({ review: { songId: '10' } }); };
+  await reviewRequest('generate', { credentialMode: 'shared', songId: '10' }, 'personal-key-must-not-send');
+  assert.equal(calls.length, 1); assert.equal(calls[0].url, '/api/faze/reviews/generate');
+  assert.equal(calls[0].options.headers.Authorization, undefined);
+  assert.doesNotMatch(calls[0].options.body, /personal-key-must-not-send/);
 });
 
 test('bounded prompt contains distinct evidence and concise examples without claiming to hear audio', () => {
@@ -149,4 +167,39 @@ test('generation route uses server-fetched song evidence, rejects missing materi
   assert.equal(prepared.songId, '11'); assert.equal(prepared.body.model, 'school-model');
   assert.equal(JSON.parse(prepared.body.messages[1].content).evidence.title, '服务端当前歌曲');
   assert.equal(calls.length, callCount, 'preparing evidence makes no model call and requires no school credential');
+  response = await post('prepare', { provider: 'sufe', model: 'deepseek-v4-flash', songId: '11', notes: '这首纯音乐的吉他分解很克制。' });
+  assert.equal(response.status, 200);
+  assert.deepEqual((await response.json()).body.thinking, { type: 'disabled' });
+});
+
+test('shared service hides its credential, pins operator provider/model and preserves personal overrides', async t => {
+  const calls = []; let configured = true;
+  const getSharedConfig = () => configured ? { provider: 'sufe', model: 'owner-model', protocol: 'chat', token: 'owner-secret-never-public' } : {};
+  const api = {
+    song_detail: async () => ({ body: { songs: [{ id: 10, name: '当前歌', ar: [{ name: '歌手' }], al: { name: '专辑' } }] } }),
+    lyric: async () => ({ body: { lrc: { lyric: '[00:01]这是一行当前歌曲的歌词，用来确认读取与发送的材料属于这首作品。' } } }),
+  };
+  const fetcher = async (url, options) => { calls.push({ url, options }); return Response.json({ choices: [{ message: { content: '{"title":"","paragraphs":["从歌词出发的一段草稿。"]}' }, finish_reason: 'stop' }] }); };
+  const app = express(); app.use(express.json()); registerReviewRoutes(app, { api, fetcher, getSharedConfig });
+  const server = app.listen(0, '127.0.0.1'); await new Promise(resolve => server.once('listening', resolve));
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  const base = `http://127.0.0.1:${server.address().port}/api/faze/reviews`;
+  let response = await fetch(base + '/config'); const config = await response.json();
+  assert.deepEqual(config, { shared: { available: true, provider: 'sufe', model: 'owner-model', protocol: 'chat' } });
+  assert.doesNotMatch(JSON.stringify(config), /owner-secret|token/);
+  const post = (action, body, key) => fetch(base + '/' + action, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(key ? { Authorization: 'Bearer ' + key } : {}) }, body: JSON.stringify(body) });
+  response = await post('generate', { credentialMode: 'shared', provider: 'openai', model: 'forged-model', protocol: 'responses', songId: '10' }, 'ignored-personal-secret');
+  assert.equal(response.status, 200); const result = await response.json();
+  assert.equal(result.review.model, 'owner-model'); assert.equal(result.review.provider, 'sufe');
+  assert.equal(calls[0].url, 'https://newapi.sufe.edu.cn/v1/chat/completions');
+  assert.equal(calls[0].options.headers.Authorization, 'Bearer owner-secret-never-public');
+  assert.doesNotMatch(JSON.stringify(result), /owner-secret|ignored-personal-secret/);
+  assert.equal(JSON.parse(calls[0].options.body).model, 'owner-model');
+  response = await post('prepare', { credentialMode: 'shared', songId: '10' }); assert.equal(response.status, 400);
+  response = await post('generate', { credentialMode: 'personal', provider: 'openai', model: 'personal-model', songId: '10' }, 'personal-secret');
+  assert.equal(response.status, 200); assert.equal(calls[1].url, 'https://api.openai.com/v1/chat/completions');
+  assert.equal(calls[1].options.headers.Authorization, 'Bearer personal-secret');
+  configured = false;
+  response = await post('generate', { credentialMode: 'shared', songId: '10' }); assert.equal(response.status, 503);
+  assert.equal((await (await fetch(base + '/config')).json()).shared.available, false);
 });

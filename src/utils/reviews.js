@@ -33,9 +33,24 @@ export function writeNote(storage, id, note) {
   return value;
 }
 
-// API keys never enter localStorage, backups, URLs or the music API transport.
+// Personal keys persist only in this browser, separately for each provider.
+// Shared operator credentials are never returned by the server.
+export const MODEL_KEYS_STORAGE_KEY = 'faze.review-keys.v1';
 const keysInMemory = new Map();
-export function modelKey(value, provider = 'sufe') { if (value !== undefined) keysInMemory.set(provider, String(value).trim()); return keysInMemory.get(provider) || ''; }
+export function modelKey(value, provider = 'sufe', storage = globalThis.localStorage) {
+  if (!reviewProviders.some(p => p.id === provider)) throw new Error('模型服务无效。');
+  let saved = {};
+  try { saved = JSON.parse(storage?.getItem(MODEL_KEYS_STORAGE_KEY) || '{}'); } catch { /* Recover malformed storage. */ }
+  if (!saved || Array.isArray(saved) || typeof saved !== 'object') saved = {};
+  const token = value === undefined ? storage ? clean(saved[provider], 512) : keysInMemory.get(provider) || '' : clean(String(value), 512);
+  keysInMemory.set(provider, token);
+  if (value !== undefined && storage) {
+    const allowed = Object.fromEntries(reviewProviders.filter(p => clean(saved[p.id], 512)).map(p => [p.id, clean(saved[p.id], 512)]));
+    if (token) allowed[provider] = token; else delete allowed[provider];
+    storage.setItem(MODEL_KEYS_STORAGE_KEY, JSON.stringify(allowed));
+  }
+  return token;
+}
 export const reviewProviders = Object.freeze([
   { id: 'sufe', name: '上财 TokenHub', url: 'https://newapi.sufe.edu.cn/v1', keys: 'https://newapi.sufe.edu.cn/keys' },
   { id: 'openai', name: 'OpenAI', url: 'https://api.openai.com/v1', keys: 'https://platform.openai.com/api-keys' },
@@ -45,11 +60,17 @@ export const reviewProviders = Object.freeze([
 export function readModelSettings(storage) {
   try {
     const saved = JSON.parse(storage.getItem('faze.review-model.v1') || '{}');
-    return { provider: reviewProviders.some(p => p.id === saved.provider) ? saved.provider : 'sufe', model: clean(saved.model, 160), protocol: saved.protocol === 'responses' ? 'responses' : 'chat' };
-  } catch { return { provider: 'sufe', model: '', protocol: 'chat' }; }
+    return { credentialMode: saved.credentialMode === 'personal' ? 'personal' : 'shared', provider: reviewProviders.some(p => p.id === saved.provider) ? saved.provider : 'sufe', model: clean(saved.model, 160), protocol: saved.protocol === 'responses' ? 'responses' : 'chat' };
+  } catch { return { credentialMode: 'shared', provider: 'sufe', model: '', protocol: 'chat' }; }
 }
 export function saveModelSettings(storage, settings) {
-  storage.setItem('faze.review-model.v1', JSON.stringify({ provider: settings.provider, model: settings.model, protocol: settings.protocol }));
+  storage.setItem('faze.review-model.v1', JSON.stringify({ credentialMode: settings.credentialMode || 'shared', provider: settings.provider, model: settings.model, protocol: settings.protocol }));
+}
+export async function fetchReviewConfig(signal) {
+  const response = await fetch('/api/faze/reviews/config', { credentials: 'omit', cache: 'no-store', signal });
+  if (!response.ok) throw new Error('默认写评设置暂时无法读取，请稍后重试。');
+  const data = await response.json();
+  return { available: data.shared?.available === true, provider: reviewProviders.some(p => p.id === data.shared?.provider) ? data.shared.provider : 'sufe', model: clean(data.shared?.model, 160), protocol: data.shared?.protocol === 'responses' ? 'responses' : 'chat' };
 }
 
 export function parseGeneratedReview(data, protocol) {
@@ -85,13 +106,13 @@ export async function reviewRequest(action, payload, key, signal) {
   let timedOut = false;
   const timeout = setTimeout(() => { timedOut = true; controller.abort(); }, 55000);
   try {
-    const school = payload.provider === 'sufe';
+    const school = payload.credentialMode !== 'shared' && payload.provider === 'sufe';
     if (school && action === 'models') {
       const data = await schoolRequest('models', null, key, controller.signal);
       return { models: [...new Set((Array.isArray(data.data) ? data.data : []).map(m => m.id).filter(id => typeof id === 'string' && id.length <= 160))].sort() };
     }
     const response = await fetch(`/api/faze/reviews/${school ? 'prepare' : action}`, { method: 'POST', credentials: 'omit', signal: controller.signal,
-      headers: { 'Content-Type': 'application/json', ...(!school ? { Authorization: `Bearer ${key}` } : {}) }, body: JSON.stringify(payload) });
+      headers: { 'Content-Type': 'application/json', ...(!school && payload.credentialMode !== 'shared' ? { Authorization: `Bearer ${key}` } : {}) }, body: JSON.stringify(payload) });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.message || '写评服务暂时不可用，请稍后重试。');
     if (school) {

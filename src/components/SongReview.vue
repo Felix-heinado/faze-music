@@ -24,16 +24,7 @@
     <p v-if="notice" class="review-notice" role="status">{{ notice }}</p>
 
     <div v-show="settingsOpen" class="review-settings">
-      <div class="settings-intro"><h3>把你的写作声音，留给下一首。</h3><p>原评直接展示，不调用 AI。点击写评才使用所选服务的额度，草稿按歌曲保存在此浏览器。</p></div>
-      <div class="review-settings-grid">
-        <label>模型服务 <select v-model="settings.provider" :disabled="busy" @change="changeProvider"><option v-for="provider in providers" :key="provider.id" :value="provider.id">{{ provider.name }}</option></select></label>
-        <label>接口类型 <select v-model="settings.protocol" :disabled="busy"><option value="chat">Chat Completions</option><option value="responses">Responses</option></select></label>
-        <label class="key-field">API 令牌 <input v-model.trim="key" type="password" autocomplete="off" spellcheck="false" :disabled="busy" placeholder="粘贴在服务中创建的令牌" @input="rememberKey" /></label>
-        <label>模型名称 <input v-model.trim="settings.model" :list="'review-models-'+track.id" maxlength="160" :disabled="busy" placeholder="先读取可用模型，或填写名称" /><datalist :id="'review-models-'+track.id"><option v-for="model in models" :key="model" :value="model"></option></datalist></label>
-      </div>
-      <div class="review-toolbar"><button :disabled="busy || !key" @click="loadModels">{{ loadingModels ? '正在读取…' : '读取可用模型' }}</button><button :disabled="busy" @click="saveSettings">保存设置</button><button :disabled="busy || !key" @click="forgetKey">清除令牌</button><a :href="provider.keys" target="_blank" rel="noopener noreferrer">前往{{ provider.name }}创建令牌 ↗</a></div>
-      <p class="settings-footnote">接口地址：{{ provider.url }} · 令牌只在本页会话内使用，刷新后需重新填写；模型名称会保留。</p>
-      <p v-if="settings.provider === 'sufe'" class="settings-footnote">学校令牌由浏览器直接发往 TokenHub，不经过 Faze 云服务器。请保持能访问学校服务的网络。</p>
+      <review-model-settings ref="modelSettings" :disabled="generating" @change="updateModel" />
       <label class="listening-label">这首歌的听感笔记 <span>可选 · {{ notes.length }}/1600</span><textarea v-model="notes" rows="3" maxlength="1600" :disabled="generating" placeholder="比如：前半段清音吉他贴着低声人声，第二遍副歌鼓进来，我更喜欢前面的克制。"></textarea></label>
       <p class="settings-footnote">没有笔记时，会从当前歌词写短评；想写编曲、人声或纯音乐，补充一两句实际听感。发送内容为当前歌的资料、歌词、文风例句及笔记。</p>
     </div>
@@ -49,19 +40,20 @@
 <script>
 import { songReviews } from '@/data/songReviews';
 import journal from '@/data/reviewJournal.json';
-import { originalForTrack, readNote, writeNote, reviewProviders, readModelSettings, saveModelSettings, modelKey, reviewRequest, validNote } from '@/utils/reviews';
+import ReviewModelSettings from '@/components/ReviewModelSettings.vue';
+import { originalForTrack, readNote, writeNote, readModelSettings, modelKey, reviewRequest, validNote } from '@/utils/reviews';
 export default {
   name: 'SongReview',
+  components: { ReviewModelSettings },
   props: { track: { type: Object, required: true } },
   data: () => ({ saved: null, unsaved: null, editing: false, editTitle: '', editText: '', error: '', notice: '', generating: false, loadingModels: false,
-    settingsOpen: false, settings: { provider: 'sufe', model: '', protocol: 'chat' }, key: '', models: [], notes: '', providers: reviewProviders }),
+    settingsOpen: false, settings: { credentialMode: 'shared', provider: 'sufe', model: '', protocol: 'chat' }, key: '', shared: { available: false }, notes: '' }),
   computed: {
     id() { return String(this.track.id); },
     original() { return originalForTrack(this.track, songReviews); },
     albumNotes() { return journal.filter(e => !e.songId && e.albumId && e.albumId === String(this.track.al?.id)); },
     review() { return this.unsaved || this.saved || this.original; },
     busy() { return this.generating || this.loadingModels; },
-    provider() { return this.providers.find(p => p.id === this.settings.provider) || this.providers[0]; },
     label() { return !this.review ? 'FAZE / 待写入' : this.review.kind === 'original' ? 'FAZE / 本人原评' : this.review.generated ? 'FAZE / AI 草稿' : this.review.kind === 'edited-original' ? 'FAZE / 原评修改稿' : 'FAZE / 我的听后记'; },
     sourceLabel() { return this.review?.kind === 'original' ? `${this.review.sourceNote} · ${this.review.sourceIds.join('、')}` : this.review?.generated ? `按本人文风起草 · ${this.review.basis || '听感笔记'} · ${this.review.model || ''}` : '我的记录 · 可继续修改'; },
   },
@@ -71,31 +63,16 @@ export default {
   },
   beforeDestroy() { this.cancel(); },
   methods: {
-    rememberKey() { modelKey(this.key, this.settings.provider); },
-    changeProvider() { this.models = []; this.settings.model = ''; this.key = modelKey(undefined, this.settings.provider); },
-    forgetKey() { this.key = ''; modelKey('', this.settings.provider); this.notice = '令牌已清除。'; },
-    saveSettings() { try { saveModelSettings(localStorage, this.settings); this.notice = '模型设置已保存，令牌仅在会话内使用。'; this.error = ''; } catch { this.error = '浏览器未允许保存设置，本次仍可以使用。'; } },
-    async loadModels() {
-      this.error = ''; this.notice = ''; this.loadingModels = true;
-      const controller = this.requestController = new AbortController();
-      try {
-        const data = await reviewRequest('models', { provider: this.settings.provider }, this.key, controller.signal);
-        if (controller.signal.aborted) return;
-        this.models = data.models || [];
-        this.notice = this.models.length ? `已读取 ${this.models.length} 个可用模型，请在模型名称中选择。` : '服务未返回模型列表，可以手动填写模型名称。';
-      } catch (error) { if (controller === this.requestController && !controller.signal.aborted && error.name !== 'AbortError') this.error = error.message; }
-      finally { if (controller === this.requestController) this.loadingModels = false; }
-    },
+    updateModel({ settings, key, shared, loadingModels }) { this.settings = settings; this.key = key; this.shared = shared; this.loadingModels = loadingModels; },
     async generate() {
       if (this.busy) return;
       this.error = ''; this.notice = '';
-      if (!this.key || !this.settings.model) { this.settingsOpen = true; this.error = '先填写学校或其他服务的令牌，并选择模型，就可以按你的文风写评。'; return; }
-      this.rememberKey();
-      try { saveModelSettings(localStorage, this.settings); } catch { /* Generation can run when storage is unavailable. */ }
+      if (this.settings.credentialMode === 'shared' ? !this.shared.available : !this.key || !this.settings.model) { this.settingsOpen = true; this.error = this.settings.credentialMode === 'shared' ? '默认写评服务尚未配置，可以在设置中使用个人令牌。' : '先填写个人令牌并选择模型，保存后所有歌曲都会沿用。'; return; }
+      try { this.$refs.modelSettings.persist(); } catch { this.settingsOpen = true; this.error = '设置暂时未能保存，本次仍会使用当前配置。'; }
       this.generating = true;
       const controller = this.requestController = new AbortController();
       try {
-        const data = await reviewRequest('generate', { ...this.settings, songId: this.id, notes: this.notes }, this.key, controller.signal);
+        const data = await reviewRequest('generate', { ...(this.settings.credentialMode === 'shared' ? { credentialMode: 'shared' } : this.settings), songId: this.id, notes: this.notes }, this.key, controller.signal);
         if (controller.signal.aborted) return;
         const note = validNote(data.review, this.id);
         if (!note) throw new Error('返回的评价与当前歌曲不匹配，请重新生成。');
@@ -134,7 +111,7 @@ export default {
 button,a { color:inherit;cursor:pointer; }button:disabled { opacity:.45;cursor:default; }button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible { outline:2px solid #f3e2cf;outline-offset:4px; }
 .review-toolbar { display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:20px; }.review-toolbar button,.review-toolbar a { font-size:12px;line-height:1.6;min-height:36px; }.review-toolbar .review-primary { border:1px solid #e9e2d3a0;border-radius:24px;padding:9px 18px;background:#f5eddd12; }.review-primary span { margin-left:10px; }.settings-toggle { margin-left:auto; }
 .review-status,.review-error,.review-notice { font-size:12px;line-height:1.8;margin:16px 0; }.review-error { color:#ffd0c6; }.review-notice { color:#d9dfcc; }.review-status { display:flex;gap:10px;align-items:center; }.review-pulse { width:6px;height:6px;flex:none;border-radius:50%;background:#e8decb;animation:breathe 1.4s infinite; }
-.review-settings { margin-top:22px;border:1px solid #ffffff28;border-radius:8px;padding:24px;background:#15161a65; }.settings-intro h3 { font-size:18px;margin:0 0 10px;font-weight:500; }.settings-intro p,.settings-footnote { font-size:12px;line-height:1.9;color:#c9c6bd; }.review-settings-grid { display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0 4px; }
+.review-settings { margin-top:22px;border:1px solid #ffffff28;border-radius:8px;padding:24px;background:#15161a65;--model-field-bg:#17191fd4;--model-error:#ffd0c6; }.settings-intro h3 { font-size:18px;margin:0 0 10px;font-weight:500; }.settings-intro p,.settings-footnote { font-size:12px;line-height:1.9;color:#c9c6bd; }.review-settings-grid { display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0 4px; }
 label { display:flex;flex-direction:column;gap:10px;font-size:12px;line-height:1.6;color:#e0dcd3; }input,select,textarea { box-sizing:border-box;width:100%;min-width:0;border:1px solid #ffffff30;border-radius:5px;background:#17191fd4;color:#f7f5f0;font:inherit;line-height:1.7;padding:10px 12px; }option { background:#202126; }textarea { resize:vertical; }input::placeholder,textarea::placeholder { color:#aaa69e; }.settings-footnote { font-size:11px;overflow-wrap:anywhere; }.listening-label { margin-top:22px; }.listening-label span { font-size:10px;color:#bcb9af; }.review-editor { display:grid;gap:16px;margin-top:22px; }.review-editor textarea { font-size:15px;line-height:1.9; }.review-bottom { display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:24px;font-size:11px;line-height:1.8;color:#bfbcb5; }.review-bottom>div { display:flex;gap:18px;flex-wrap:wrap; }.review-bottom button,.review-bottom a { font-size:11px; }
 @keyframes breathe { 50% { opacity:.25; } }
 @media(max-width:767px) { .review-heading h2 span { display:none; }.review-heading { gap:12px; }.review-pending p { font-size:14px; }.review-body p { font-size:15px; }.review-settings { padding:18px 14px; }.review-settings-grid { grid-template-columns:1fr;gap:15px; }.review-toolbar { gap:10px 17px; }.settings-toggle { margin-left:0; }.review-bottom>span { width:100%; } }

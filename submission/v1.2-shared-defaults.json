@@ -1,0 +1,283 @@
+{
+  "at": "2026-11-19T10:11:46.671Z",
+  "nodeTests": {
+    "passed": 22
+  },
+  "productionBuild": "passed",
+  "localSettings": {
+    "checks": [
+      {
+        "name": "new visitors use shared defaults without entering a token",
+        "ok": true
+      },
+      {
+        "name": "shared generation uses same-origin service without browser credential",
+        "ok": true
+      },
+      {
+        "name": "personal choice, model and token survive reload",
+        "ok": true
+      },
+      {
+        "name": "personal settings apply on every song",
+        "ok": true
+      },
+      {
+        "name": "personal override sends only that visitor token",
+        "ok": true
+      },
+      {
+        "name": "provider changes restore only their own saved token",
+        "ok": true
+      },
+      {
+        "name": "clear deletes only selected provider credential",
+        "ok": true
+      },
+      {
+        "name": "restore defaults persists for next visit",
+        "ok": true
+      },
+      {
+        "name": "global AI settings fit 360x667",
+        "ok": true
+      },
+      {
+        "name": "global AI settings fit 390x844",
+        "ok": true
+      },
+      {
+        "name": "global AI settings fit 844x390",
+        "ok": true
+      },
+      {
+        "name": "another visitor stays on shared default with no personal token",
+        "ok": true
+      },
+      {
+        "name": "no browser script errors",
+        "ok": true
+      }
+    ],
+    "errors": [],
+    "modelCalls": "fixtures only"
+  },
+  "publicSettings": {
+    "checks": [
+      {
+        "name": "new visitors use shared defaults without entering a token",
+        "ok": true
+      },
+      {
+        "name": "shared generation uses same-origin service without browser credential",
+        "ok": true
+      },
+      {
+        "name": "personal choice, model and token survive reload",
+        "ok": true
+      },
+      {
+        "name": "personal settings apply on every song",
+        "ok": true
+      },
+      {
+        "name": "personal override sends only that visitor token",
+        "ok": true
+      },
+      {
+        "name": "provider changes restore only their own saved token",
+        "ok": true
+      },
+      {
+        "name": "clear deletes only selected provider credential",
+        "ok": true
+      },
+      {
+        "name": "restore defaults persists for next visit",
+        "ok": true
+      },
+      {
+        "name": "global AI settings fit 360x667",
+        "ok": true
+      },
+      {
+        "name": "global AI settings fit 390x844",
+        "ok": true
+      },
+      {
+        "name": "global AI settings fit 844x390",
+        "ok": true
+      },
+      {
+        "name": "another visitor stays on shared default with no personal token",
+        "ok": true
+      },
+      {
+        "name": "no browser script errors",
+        "ok": true
+      }
+    ],
+    "errors": [],
+    "modelCalls": "fixtures only"
+  },
+  "publicReviewRegression": {
+    "checks": [
+      {
+        "name": "original collection exposes all 107 source fragments",
+        "ok": true
+      },
+      {
+        "name": "all 17 contextual originals stay readable without guessed song links",
+        "ok": true
+      },
+      {
+        "name": "secret base keeps full original and states four-version ambiguity",
+        "ok": true
+      },
+      {
+        "name": "context original supports reload and links only to confirmed album",
+        "ok": true
+      },
+      {
+        "name": "recording filter counts fragments independently from 89 recordings",
+        "ok": true
+      },
+      {
+        "name": "two LET IT OUT originals remain separately attributed",
+        "ok": true
+      },
+      {
+        "name": "collection search narrows to the actual song",
+        "ok": true
+      },
+      {
+        "name": "original retains exact passage and attribution",
+        "ok": true
+      },
+      {
+        "name": "editing persists under current song and retains original provenance",
+        "ok": true
+      },
+      {
+        "name": "restore recovers complete original",
+        "ok": true
+      },
+      {
+        "name": "sped-up version does not inherit original",
+        "ok": true
+      },
+      {
+        "name": "missing model credentials open helpful settings without a request",
+        "ok": true
+      },
+      {
+        "name": "draft is marked as AI and saved for current song",
+        "ok": true
+      },
+      {
+        "name": "school key goes only to school and prompt uses current server evidence",
+        "ok": true
+      },
+      {
+        "name": "export contains note and song without key",
+        "ok": true
+      },
+      {
+        "name": "changing songs never shows previous draft",
+        "ok": true
+      },
+      {
+        "name": "returning restores cached draft without model call",
+        "ok": true
+      },
+      {
+        "name": "reload preserves draft, model and saved personal token",
+        "ok": true
+      },
+      {
+        "name": "personal token persists only in dedicated browser credential storage",
+        "ok": true
+      },
+      {
+        "name": "provider failure preserves previous draft and supports retry",
+        "ok": true
+      },
+      {
+        "name": "cancel keeps previous draft intact",
+        "ok": true
+      },
+      {
+        "name": "switching songs during generation cancels old response",
+        "ok": true
+      },
+      {
+        "name": "review settings fit 390x844",
+        "ok": true
+      },
+      {
+        "name": "review settings fit 360x667",
+        "ok": true
+      },
+      {
+        "name": "review settings fit 844x390",
+        "ok": true
+      },
+      {
+        "name": "clear token removes persisted credential",
+        "ok": true
+      },
+      {
+        "name": "draft removal returns to per-song empty state",
+        "ok": true
+      },
+      {
+        "name": "mobile collection fits viewport",
+        "ok": true
+      },
+      {
+        "name": "context original fits 360x667",
+        "ok": true
+      },
+      {
+        "name": "context original fits 390x844",
+        "ok": true
+      },
+      {
+        "name": "context original fits 844x390",
+        "ok": true
+      },
+      {
+        "name": "unresolved song context is discoverable without becoming current-song original",
+        "ok": true
+      },
+      {
+        "name": "no uncaught browser errors",
+        "ok": true
+      }
+    ],
+    "errors": [],
+    "model_calls": "browser fixtures; no real model token used"
+  },
+  "realLocal": {
+    "status": 200,
+    "elapsedMs": 4455,
+    "model": "deepseek-v4-flash",
+    "paragraphCount": 3
+  },
+  "cloud": {
+    "sharedConfigSaved": true,
+    "schoolReachable": false,
+    "dns": {
+      "A": "202.121.140.189",
+      "AAAA": "2001:da8:800d:100::189"
+    },
+    "ipv4": "5-second connection timeout",
+    "ipv6": "ENETUNREACH",
+    "cause": "Network access limitation not yet identified",
+    "requiredDecision": "Local relay or cloud-accessible provider"
+  },
+  "credentialAudit": {
+    "trackedFiles": 0,
+    "frontendBundle": 0
+  }
+}

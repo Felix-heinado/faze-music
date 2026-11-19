@@ -27,6 +27,8 @@
         </div>
       </div>
 
+      <section class="global-review-settings"><review-model-settings /></section>
+
       <div class="item">
         <div class="left">
           <div class="title"> {{ $t('settings.language') }} </div>
@@ -818,6 +820,7 @@ import {
 } from '@/utils/common';
 import { countDBSize, clearDB } from '@/utils/db';
 import pkg from '../../package.json';
+import ReviewModelSettings from '@/components/ReviewModelSettings.vue';
 
 const electron =
   process.env.IS_ELECTRON === true ? window.require('electron') : null;
@@ -828,6 +831,7 @@ const validShortcutCodes = ['=', '-', '~', '[', ']', ';', "'", ',', '.', '/'];
 
 export default {
   name: 'Settings',
+  components: { ReviewModelSettings },
   data() {
     return {
       tracksCache: {
@@ -1518,6 +1522,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.global-review-settings { padding:26px 0 30px;border-bottom:1px solid #8883;margin-bottom:24px;color:var(--color-text); }
 .settings-page {
   display: flex;
   justify-content: center;

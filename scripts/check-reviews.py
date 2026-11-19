@@ -29,6 +29,8 @@ with sync_playwright() as p:
     captured = []
     def model_route(route):
         request = route.request; body = request.post_data_json if request.method == 'POST' else {}
+        if request.url.endswith('/config'):
+            route.fulfill(json={'shared': {'available': False, 'provider': 'sufe', 'model': '', 'protocol': 'chat'}}); return
         captured.append({'url': request.url, 'body': body, 'auth': request.headers.get('authorization'), 'cookie': request.headers.get('cookie')})
         if request.url.endswith('/prepare'):
             route.continue_(); return
@@ -92,6 +94,7 @@ with sync_playwright() as p:
         go(1325905146)
         page.get_by_role('button', name='按我的文风写评', exact=False).click()
         check('missing model credentials open helpful settings without a request', page.locator('.review-settings').is_visible() and len(captured) == 0)
+        page.get_by_label('额度来源', exact=True).select_option('personal')
         page.get_by_label('API 令牌', exact=True).fill('fixture-key-not-real')
         page.get_by_role('button', name='读取可用模型', exact=True).click()
         page.get_by_role('status').filter(has_text='已读取 2').wait_for()
@@ -112,9 +115,8 @@ with sync_playwright() as p:
         check('returning restores cached draft without model call', '从这句歌词' in page.locator('.review-body').inner_text() and len(captured) == 3)
         page.reload(wait_until='domcontentloaded'); page.locator('.review-body').wait_for(timeout=45000)
         page.get_by_role('button', name='写评设置', exact=False).click()
-        check('reload preserves draft and model but clears token', page.get_by_label('API 令牌', exact=True).input_value() == '' and page.get_by_label('模型名称', exact=True).input_value() == 'fixture-model')
-        check('persistent storage contains no model credential', 'fixture-key' not in page.evaluate('JSON.stringify({...localStorage})') and 'fixture-key' not in page.evaluate('JSON.stringify({...sessionStorage})'))
-        page.get_by_label('API 令牌', exact=True).fill('fixture-key-not-real')
+        check('reload preserves draft, model and saved personal token', page.get_by_label('API 令牌', exact=True).input_value() == 'fixture-key-not-real' and page.get_by_label('模型名称', exact=True).input_value() == 'fixture-model')
+        check('personal token persists only in dedicated browser credential storage', page.evaluate('JSON.parse(localStorage.getItem("faze.review-keys.v1")).sufe') == 'fixture-key-not-real' and 'fixture-key' not in page.evaluate('localStorage.getItem("faze.song-notes.v1")') and 'fixture-key' not in page.evaluate('JSON.stringify({...sessionStorage})'))
         mode['value'] = 'error'
         page.get_by_role('button', name='再按我的文风起草', exact=False).click()
         page.get_by_role('alert').filter(has_text='限流').wait_for()
@@ -147,7 +149,7 @@ with sync_playwright() as p:
         page.locator('.review-settings').scroll_into_view_if_needed()
         page.screenshot(path=str(out / ('public-settings-mobile.png' if site.startswith('https') else 'settings-mobile.png')))
         page.get_by_role('button', name='清除令牌', exact=True).click()
-        check('clear token removes memory credential', page.get_by_label('API 令牌', exact=True).input_value() == '')
+        check('clear token removes persisted credential', page.get_by_label('API 令牌', exact=True).input_value() == '' and 'fixture-key' not in page.evaluate('localStorage.getItem("faze.review-keys.v1")'))
         page.get_by_role('button', name='移除草稿', exact=True).click()
         check('draft removal returns to per-song empty state', page.locator('.review-pending').count() == 1)
         page.evaluate('document.querySelector("#app").__vue__.$router.push("/notes")')
