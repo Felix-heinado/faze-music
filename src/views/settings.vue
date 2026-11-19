@@ -214,6 +214,7 @@
       </div>
 
       <h3>{{ $t('settings.lyric') }}</h3>
+      <section class="global-review-settings"><listening-room-preferences /></section>
       <div class="item">
         <div class="left">
           <div class="title">{{ $t('settings.showLyricsTranslation') }}</div>
@@ -821,6 +822,7 @@ import {
 import { countDBSize, clearDB } from '@/utils/db';
 import pkg from '../../package.json';
 import ReviewModelSettings from '@/components/ReviewModelSettings.vue';
+import ListeningRoomPreferences from '@/components/ListeningRoomPreferences.vue';
 
 const electron =
   process.env.IS_ELECTRON === true ? window.require('electron') : null;
@@ -831,7 +833,7 @@ const validShortcutCodes = ['=', '-', '~', '[', ']', ';', "'", ',', '.', '/'];
 
 export default {
   name: 'Settings',
-  components: { ReviewModelSettings },
+  components: { ReviewModelSettings, ListeningRoomPreferences },
   data() {
     return {
       tracksCache: {

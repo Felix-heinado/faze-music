@@ -1,6 +1,10 @@
 import { parseYrc } from './yrc.js';
 import { alignedLyrics } from '../data/alignedLyrics.js';
 
+export const isLyricCredit = text => /^(?:作词|作曲|词|曲|编曲|制作人|演唱|录音|混音|母带|出品|发行|Lyrics|Composer|Lyricist)\s*[:：]/i.test(text.trim());
+const isLyricPlaceholder = text => /^(?:暂无(?:滚动)?歌词|没有歌词|无歌词|无滚动歌词|No lyrics(?: available)?)[。.!！]?$/i.test(text.trim());
+const isLyricBody = text => text.trim() && !isLyricCredit(text) && !isLyricPlaceholder(text);
+
 export function lyricParser(lrc) {
   return {
     lyric: parseLyric(lrc?.lrc?.lyric || ''),
@@ -15,17 +19,16 @@ export function lyricParser(lrc) {
 export function parseLyricResponse(data = {}, songId = null) {
   const parsed = lyricParser(data);
   const wordLines = parseYrc(data.yrc?.lyric || '');
-  let lyric = parsed.lyric.filter(line => line.content.trim());
-  if (!lyric.length && wordLines.length) {
+  let lyric = parsed.lyric.filter(line => line.content.trim() && !isLyricPlaceholder(line.content));
+  if (!lyric.some(line => isLyricBody(line.content)) && wordLines.length) {
     lyric = wordLines.map(line => ({ time: line.start, rawTime: String(line.start), content: line.text }));
   }
-  const isCredit = text => /^(?:作词|作曲|词|曲|编曲|制作人|演唱|录音|混音|母带|出品|发行)\s*[:：]/.test(text.trim());
-  let timed = lyric.some(line => !isCredit(line.content));
+  let timed = lyric.some(line => isLyricBody(line.content));
   let timingSource = timed ? 'official' : null;
   if (!timed) {
     // Untimed lyrics are real lyrics too; retain their text without fake timing.
     lyric = (data.lrc?.lyric || '').split(/\r?\n/).map(line => line.trim())
-      .filter(line => line && !/^[\[{]/.test(line) && !isCredit(line))
+      .filter(line => !/^[\[{]/.test(line) && isLyricBody(line))
       .map((content, index) => ({ time: null, rawTime: `text-${index}`, content }));
     const aligned = alignedLyrics[String(songId)];
     const normalized = text => text.replace(/\s+/g, '').normalize('NFKC');
@@ -95,9 +98,9 @@ export function parseLyric(lrc) {
 
     for (const timestamp of lyricTimestamps.matchAll(extractTimestampRegex)) {
       const { min, sec, ms } = timestamp.groups;
-      const validMs = ms?.slice(0, 2) ?? '00';
-      const rawTime = `[${min}:${sec}.${validMs}]`;
-      const time = Number(min) * 60 + Number(sec) + Number(validMs) * 0.01;
+      const millis = (ms || '').padEnd(3, '0').slice(0, 3);
+      const rawTime = `[${Number(min)}:${Number(sec)}.${millis}]`;
+      const time = Number(min) * 60 + Number(sec) + Number(millis) / 1000;
 
       /** @type {ParsedLyric} */
       const parsedLyric = { rawTime, time, content: trimContent(content) };

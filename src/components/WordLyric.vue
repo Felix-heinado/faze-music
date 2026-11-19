@@ -19,8 +19,11 @@ export default {
   opacity: 1 !important;
   display: inline !important;
   color: transparent;
-  background-image: linear-gradient(to right, #fff 0%, #fff var(--word-progress), rgba(255,255,255,.38) var(--word-progress), rgba(255,255,255,.38) 100%);
+  background-image: linear-gradient(to right, var(--word-ink, #fff) 0%, var(--word-ink, #fff) var(--word-progress), var(--word-idle, #ffffff61) var(--word-progress), var(--word-idle, #ffffff61) 100%);
   -webkit-background-clip: text;
   background-clip: text;
+}
+@media (forced-colors: active) {
+  .word-lyric .timed-word { color: CanvasText; background-image: none; }
 }
 </style>

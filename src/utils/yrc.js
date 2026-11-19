@@ -3,11 +3,11 @@ export function parseYrc(source = '') {
   return source.split(/\r?\n/).flatMap(line => {
     const header = line.match(/^\[(\d+),(\d+)\]/);
     if (!header) return [];
-    const words = [...line.slice(header[0].length).matchAll(/\((\d+),(\d+),\d+\)([^()]*)/g)]
+    const words = [...line.slice(header[0].length).matchAll(/\((\d+),(\d+),\d+\)(.*?)(?=\(\d+,\d+,\d+\)|$)/g)]
       .map(match => ({ start: Number(match[1]) / 1000, duration: Number(match[2]) / 1000, text: match[3] }));
     if (!words.length) return [];
     return [{ start: Number(header[1]) / 1000, duration: Number(header[2]) / 1000, text: words.map(word => word.text).join(''), words }];
-  });
+  }).sort((a, b) => a.start - b.start);
 }
 
 export function wordProgress(word, seconds) {

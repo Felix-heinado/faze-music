@@ -1,6 +1,8 @@
 import store from '@/store';
 import request from '@/utils/request';
 import { mapTrackPlayableStatus } from '@/utils/common';
+import { bestLyricVersion } from '@/utils/listeningLyrics';
+import { parseLyricResponse } from '@/utils/lyrics';
 import {
   cacheTrackDetail,
   getTrackDetailFromCache,
@@ -91,6 +93,16 @@ export function getLyric(id, { refresh = false } = {}) {
   return getLyricFromCache(id).catch(() => undefined).then(result => {
     return result?.lrc?.lyric ? result : fetchLatest();
   });
+}
+
+export async function fetchLyricVersion(id) {
+  const results = await Promise.allSettled([
+    getLyric(id, { refresh: true }),
+    request({ url: '/lyric/new', params: { id } }),
+  ]);
+  const versions = results.filter(result => result.status === 'fulfilled').map(result => parseLyricResponse(result.value, id));
+  if (!versions.length) throw new Error('歌词请求失败');
+  return bestLyricVersion(versions);
 }
 
 /**

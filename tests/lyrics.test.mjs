@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { parseYrc, wordProgress } from '../src/utils/yrc.js';
 import { parseLyric, parseLyricResponse } from '../src/utils/lyrics.js';
 import { alignedLyrics } from '../src/data/alignedLyrics.js';
+import { activeLyricIndex, bestLyricVersion, prepareLyricLines } from '../src/utils/listeningLyrics.js';
 
 test('YRC parses actual word timestamps, punctuation, and spaces, ignoring credit metadata', () => {
   const lines = parseYrc('{"t":0,"c":[{"tx":"作词"}]}\n[22180,4550](22180,290,0)拦(22470,320,0)路(22790,270,0)雨 \n');
@@ -25,12 +26,45 @@ test('LRC fallback sorts repeated timestamps and keeps translations on a shared 
   assert.equal(lines[0].content, lines[2].content);
 });
 
+test('word timing stays exact when the LRC has only credits, including literal parentheses', () => {
+  const parsed = parseLyricResponse({
+    lrc: { lyric: '[00:00.000]作词：测试' },
+    yrc: { lyric: '[2120,760](2120,400,0)word (again) (2520,360,0)now' },
+  });
+  assert.equal(parsed.lyric[0].content, 'word (again) now');
+  assert.equal(parsed.wordLines[0].words[1].start, 2.52);
+  assert.equal(parsed.timed, true);
+});
+
+test('supplemental lines survive separate endpoints and match a millisecond clock once', () => {
+  const classic = parseLyricResponse({
+    lrc: { lyric: '[00:01.8]流れる\n[00:02.150]流れる\n[00:10.010]遠く' },
+    tlyric: { lyric: '[00:02.150]流过' },
+    romalrc: { lyric: '[00:01.800]nagareru' },
+  });
+  const newer = parseLyricResponse({
+    lrc: { lyric: '[00:01.800]流れる\n[00:02.150]流れる\n[00:10.010]遠く' },
+    yrc: { lyric: '[10100,600](10100,600,0)遠く' },
+  });
+  const version = bestLyricVersion([classic, newer]);
+  const lines = prepareLyricLines(version.lyric, version.wordLines, version.tlyric, version.romalyric);
+  assert.deepEqual(lines.map(line => [line.time, line.translation, line.romanization]), [
+    [1.8, '', 'nagareru'], [2.15, '流过', ''], [10.1, '', ''],
+  ]);
+  assert.equal(lines[0].words.length, 0);
+  assert.equal(lines[2].words[0].start, 10.1);
+  assert.equal(activeLyricIndex(lines, 1.79), -1);
+  assert.equal(activeLyricIndex(lines, 10.09), 1);
+  assert.equal(activeLyricIndex(lines, 10.1), 2);
+});
+
 test('YRC-only responses supply display lines and credit-only responses stay empty', () => {
   const parsed = parseLyricResponse({ yrc: { lyric: '[18000,2000](18000,1000,0)夜空(19000,1000,0)的星' } });
   assert.equal(parsed.lyric[0].content, '夜空的星');
   assert.equal(parsed.lyric[0].time, 18);
   assert.equal(parsed.wordLines[0].words.length, 2);
   assert.deepEqual(parseLyricResponse({ lrc: { lyric: '[00:00.00]作词 : 作者\n[00:01.00]作曲 : 作者' } }).lyric, []);
+  assert.deepEqual(parseLyricResponse({ lrc: { lyric: '[00:00.00]暂无歌词' } }).lyric, []);
   assert.equal(parseLyricResponse({ lrc: { lyric: '[00:00.00]纯音乐，请欣赏' } }).instrumental, true);
 });
 

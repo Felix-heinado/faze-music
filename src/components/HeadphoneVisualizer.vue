@@ -21,7 +21,7 @@ const shapes = [
   'M 596 280 C 626 278 647 297 650 331 L 647 397 C 643 427 619 441 590 436 L 567 432 C 552 427 547 411 550 393 L 561 308 C 563 288 576 278 596 280 Z',
 ];
 export default {
-  props: { active: Boolean },
+  props: { active: Boolean, light: Boolean },
   data: () => ({ status: 'loading' }),
   computed: { ...mapState(['player']), trackId() { return this.player.currentTrackID; } },
   watch: {
@@ -102,7 +102,9 @@ export default {
             const x = point.x + point.nx * displacement, y = point.y + point.ny * displacement;
             if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
           });
-          ctx.strokeStyle = layer ? 'rgba(255,238,218,.32)' : 'rgba(255,244,231,.94)';
+          ctx.strokeStyle = this.light
+            ? (layer ? '#949096' : '#27252a')
+            : (layer ? 'rgba(255,238,218,.32)' : 'rgba(255,244,231,.94)');
           ctx.lineWidth = shape === 1 ? 1.3 : 2.4;
           ctx.shadowColor = 'rgba(255,213,177,.3)'; ctx.shadowBlur = 5;
           ctx.stroke();
@@ -123,7 +125,12 @@ export default {
         if (!x) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
       const gradient = ctx.createLinearGradient(0, 0, width, 0);
-      gradient.addColorStop(0, 'rgba(255,236,220,0)'); gradient.addColorStop(.2, 'rgba(255,236,220,.7)'); gradient.addColorStop(.5, '#fff2e6'); gradient.addColorStop(.8, 'rgba(255,236,220,.7)'); gradient.addColorStop(1, 'rgba(255,236,220,0)');
+      const glow = this.light ? '39,37,42' : '255,236,220';
+      gradient.addColorStop(0, 'rgba(' + glow + ',0)');
+      gradient.addColorStop(.2, 'rgba(' + glow + ',.7)');
+      gradient.addColorStop(.5, 'rgb(' + glow + ')');
+      gradient.addColorStop(.8, 'rgba(' + glow + ',.7)');
+      gradient.addColorStop(1, 'rgba(' + glow + ',0)');
       ctx.strokeStyle = gradient; ctx.lineWidth = 1.4; ctx.shadowColor = '#ffe3cb'; ctx.shadowBlur = 3; ctx.stroke();
     },
   },
@@ -134,6 +141,6 @@ export default {
 .headphone-stage { height: clamp(200px, 36vh, 420px); display: grid; place-items: center; }
 .headphone-stage canvas { width: 100%; height: 100%; }
 .pulse-line { display: block; width: 100%; height: 72px; margin-top: 6px; }
-.analysis-status { text-align: center; font-size: 11px; color: #fff8; height: 16px; margin: 0; }
+.analysis-status { text-align: center; font-size: 11px; color: var(--room-muted, #fff8); height: 16px; margin: 0; }
 @media(max-width: 767px) { .headphone-stage { height: 190px; } .pulse-line { height: 54px; } }
 </style>

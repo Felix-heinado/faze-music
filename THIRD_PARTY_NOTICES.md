@@ -6,6 +6,7 @@ Faze Music 是 Faze up 团队基于 [YesPlayMusic](https://github.com/qier222/Ye
 - [NeteaseCloudMusicApiEnhanced/api-enhanced](https://github.com/NeteaseCloudMusicApiEnhanced/api-enhanced)：MIT，运行时依赖版本见 package-lock.json。完整网易云接口服务；原许可保留在依赖包 LICENSE。
 - howler.js：MIT。音频播放。
 - Vue 2、Vue Router、Vuex、Vite：MIT。界面与构建。
+- [Discflow v2.0.7](https://github.com/JiAng10es/Discflow/releases/tag/v2.0.7)，作者 JiAng10es，采用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)。Faze Music 参考其唱片与唱臂、双色玻璃控件、歌词对照和时间轴交互，使用 Vue、CSS 与现有播放器重新实现。发布版 EXE、截图、图标和源码未随 Faze Music 分发。
 - 本版本未集成 applemusic-like-lyrics 的 AGPL 源码。歌词视觉可作为设计参考，新增实现遵循本项目许可。
 - 《ティミッドカレッジ》的补充逐句时间戳由本机 stable-ts（MIT）和 OpenAI Whisper（MIT）离线对齐生成，标明音频对齐，不代表网易云官方时间戳。模型与音频不打包、不提交仓库；歌词、封面及歌曲元数据权利归各自权利人。运行时不依赖对齐模型。
 - 歌曲详情使用网易云实际歌曲、专辑与百科信息；不根据封面或歌曲名称猜测 BPM、曲风和乐器。按歌曲 ID 预留的听后记目前为空，等待团队提供写作样本。
