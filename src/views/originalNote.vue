@@ -1,16 +1,16 @@
 <template>
   <article v-if="entry" class="original-note">
-    <router-link class="note-back" to="/notes">← 原评选集</router-link>
+    <router-link class="note-back" to="/notes">← heinado 的乐评</router-link>
     <div class="original-layout">
-      <aside><img :src="entry.recording.cover+'?param=700y700'" :alt="entry.recording.album+' 封面'" /><small>HEINA RADIO / {{ entry.id }}</small><router-link v-if="entry.songId" :to="'/song/'+entry.songId">打开对应歌曲 ↗</router-link><a v-else-if="entry.recordingLink" :href="entry.recordingLink.url" target="_blank" rel="noopener noreferrer">{{ entry.recordingLink.label }} ↗</a><router-link v-else-if="entry.albumId" :to="'/album/'+entry.albumId">打开已确认的专辑 ↗</router-link></aside>
+      <aside><img :src="entry.recording.cover+'?param=700y700'" :alt="entry.recording.album+' 封面'" /><small>HEINA RADIO / {{ entry.id }}</small><router-link v-if="entry.songId" :to="'/song/'+entry.songId">打开对应歌曲 ↗</router-link><a v-else-if="entry.recordingLink" :href="entry.recordingLink.url" target="_blank" rel="noopener noreferrer">{{ entry.recordingLink.label }} ↗</a><router-link v-if="entry.relatedSongId" :to="'/song/' + entry.relatedSongId">在 Heina Radio 播放重制版 ↗</router-link><router-link v-else-if="!entry.songId && entry.albumId" :to="'/album/'+entry.albumId">打开已确认的专辑 ↗</router-link></aside>
       <div class="original-copy"><small>{{ entry.recording.artist }}</small><h1>{{ entry.recording.title }}</h1><p class="scope-label">{{ entry.scopeLabel }}</p>
         <div class="original-prose"><p v-for="(paragraph,index) in entry.paragraphs" :key="index">{{ paragraph }}</p></div>
-        <p class="source-note">{{ entry.sourceNote }} · {{ entry.id }}</p>
-        <div class="match-note"><h2>这段原评的作品范围</h2><p>{{ entry.matchNote }}</p><p v-if="entry.catalogNote">{{ entry.catalogNote }}</p><small>原文按截图保留；缺字未补写，评价中的背景陈述未逐项重新核实。</small></div>
+        <p class="source-note">heinado · {{ entry.sourceNote }}</p>
+        <div class="match-note"><h2>曲目与版本</h2><p>{{ entry.matchNote }}</p><p v-if="entry.catalogNote">{{ entry.catalogNote }}</p><small>原文按截图保留；缺字未补写，评价中的背景陈述未逐项重新核实。</small></div>
       </div>
     </div>
   </article>
-  <div v-else class="original-note"><h1>还没有这条原评</h1><router-link to="/notes">返回原评选集 ↗</router-link></div>
+  <div v-else class="original-note"><h1>找不到这篇乐评</h1><router-link to="/notes">返回 heinado 的乐评 ↗</router-link></div>
 </template>
 <script>
 import journal from '@/data/reviewJournal.json';

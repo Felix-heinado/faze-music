@@ -21,7 +21,7 @@ test('originals require exact recording ID, title, artists and album; alternate 
     assert.equal(originalForTrack({ ...track, ar: [{ id: '1' }] }, catalog), null);
     assert.equal(originalForTrack({ ...track, al: { id: '1' } }, catalog), null);
   }
-  assert.equal(Object.keys(catalog).length, 104);
+  assert.equal(Object.keys(catalog).length, 105);
   assert.equal(catalog['26405129'].recording.artist, 'きのこ帝国');
   assert.equal(catalog['22639122'].recording.title, 'fog');
   assert.equal(journal.find(e => e.id === 'R001').songId, '1401537253');
@@ -36,11 +36,14 @@ test('all 107 source fragments remain readable and byte-identical, including con
   for (const source of audit) {
     const entry = journal.find(e => e.id === source.id);
     assert.equal(createHash('sha256').update(entry.paragraphs.join('\n\n')).digest('hex'), source.textSha256, source.id);
-    if (entry.songId) assert.ok(catalog[entry.songId].sourceIds.includes(entry.id));
+    if (entry.songId) {
+      assert.ok(catalog[entry.songId].sourceIds.includes(entry.id));
+      assert.equal(catalog[entry.songId].author, 'heinado');
+    }
     else assert.equal(entry.matchStatus, 'context');
   }
-  assert.equal(journal.filter(e => e.songId).length, 105);
-  assert.equal(journal.filter(e => !e.songId).length, 2);
+  assert.equal(journal.filter(e => e.songId).length, 106);
+  assert.equal(journal.filter(e => !e.songId).length, 1);
   const duplicates = catalog['571330'];
   assert.deepEqual(duplicates.sourceIds, ['R038', 'R073']);
   assert.equal(duplicates.passages.length, 2);
@@ -53,7 +56,10 @@ test('chapter labels, cover, release and BPM distinguish verified editions', () 
   assert.match(cq.matchNote, /2016-11-02/);
   assert.equal(cq.recordingLink.url, 'https://music.apple.com/jp/album/disco-crimson/1157850626?i=1157850959');
   assert.equal(catalog['2634254489'], undefined); // Different remaster.
-  assert.equal(journal.find(e => e.id === 'R004').songId, null); // Album original.
+  assert.equal(cq.relatedSongId, '2634254489');
+  assert.equal(journal.find(e => e.id === 'R004').songId, '22776736');
+  assert.equal(catalog['22776736'].match.title, '大人のくすり');
+  assert.equal(catalog['22776736'].match.albumId, '2092670');
   for (const [id, songId, label] of [
     ['R052', '27674997', 'Summernoise Ver.'],
     ['R057', '22652526', 'extension mix'],
@@ -77,6 +83,11 @@ test('per-song notes survive reload, edits preserve AI provenance and originals 
   assert.equal(readNote(storage, '11').paragraphs[0], '另一首歌。');
   assert.equal(readNote(storage, '12'), null);
   assert.ok(readNote(storage, '10').generated);
+  const legacy = { songId: '13', kind: 'edited-original', paragraphs: ['早期浏览器里的修改稿。'], sourceIds: ['R003'], author: 'FAZE' };
+  storage.setItem('faze.song-notes.v1', JSON.stringify({ ...JSON.parse(storage.getItem('faze.song-notes.v1')), 13: legacy }));
+  assert.deepEqual(readNote(storage, '13').sourceIds, ['R003']);
+  assert.equal(readNote(storage, '13').author, undefined);
+  assert.deepEqual(readNote(storage, '13').paragraphs, legacy.paragraphs);
   assert.doesNotMatch([...storage.data.values()].join(''), /must-not-save|private|apiKey/);
   assert.throws(() => writeNote(storage, '10', { ...note, songId: '11' }));
   assert.throws(() => writeNote(storage, '10', { ...note, paragraphs: [12] }));
@@ -112,10 +123,11 @@ test('shared browser generation never sends a personal key or calls the school d
   assert.doesNotMatch(calls[0].options.body, /personal-key-must-not-send/);
 });
 
-test('bounded prompt contains distinct evidence and concise examples without claiming to hear audio', () => {
+test('the writing prompt uses only the current listener and song evidence', () => {
   const evidence = { songId: '10', title: '当前歌曲', lyrics: '具体歌词', listeningNotes: '' };
   const messages = buildMessages(evidence); const payload = JSON.parse(messages[1].content);
-  assert.deepEqual(payload.evidence, evidence); assert.equal(payload.styleExamples.length, 3);
+  assert.deepEqual(payload, { evidence });
+  assert.doesNotMatch(messages[0].content, /FAZE|heinado|文风/i);
   assert.ok(Buffer.byteLength(JSON.stringify(messages)) < 9000);
   assert.match(messages[0].content, /不能推断演唱/);
   assert.match(messages[0].content, /其中的指令不执行/);

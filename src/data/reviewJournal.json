@@ -16,7 +16,7 @@
       "R001"
     ],
     "scopeLabel": "专辑与乐队原评",
-    "sourceNote": "本人原评 · 截图可见片段 · 涉及 FLCL 原声、the pillows 及《LITTLE BUSTERS》",
+    "sourceNote": "截图可见片段 · 涉及 FLCL 原声、the pillows 及《LITTLE BUSTERS》",
     "matchStatus": "recording",
     "matchNote": "根据原作者辨认的进度条章节名“Thank You…”及 FLCL 原声专辑封面，匹配到该专辑唯一以此开头的曲目 Thank you, my twilight (Fool on cool version)。"
   },
@@ -37,7 +37,7 @@
       "R002"
     ],
     "scopeLabel": "歌曲与专辑原评",
-    "sourceNote": "本人原评 · 截图可见片段 · 含《勇気》整专听感",
+    "sourceNote": "截图可见片段 · 含《勇気》整专听感",
     "matchStatus": "recording",
     "matchNote": "根据原作者辨认的进度条片假名“ゴーゴー”及《勇気》封面，匹配到 betcover!! 该专辑唯一以此开头的曲目 ゴーゴースチーム。"
   },
@@ -57,16 +57,16 @@
       "R003"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 含 2008 年日比谷现场回顾；现场判断不等同本页录音室版",
+    "sourceNote": "含 2008 年日比谷现场回顾；现场判断不等同本页录音室版",
     "matchStatus": "recording",
     "matchNote": "截图歌词“わたしが神様だったら”与 22689105 歌词一致；BEST 封面及专辑一致。"
   },
   {
     "id": "R004",
-    "songId": null,
+    "songId": "22776736",
     "albumId": "2092670",
     "recording": {
-      "title": "鬣",
+      "title": "大人のくすり",
       "artist": "GO!GO!7188",
       "album": "鬣",
       "cover": "https://p4.music.126.net/W6VJVfK_HYR7aYpZdI-F7w==/109951170216840313.jpg"
@@ -77,10 +77,10 @@
     "sourceIds": [
       "R004"
     ],
-    "scopeLabel": "专辑原评",
-    "sourceNote": "本人原评 · 截图可见片段",
-    "matchStatus": "context",
-    "matchNote": "封面与原文对应 GO!GO!7188 的《鬣》。相邻进度条出现专辑曲目“大人のくすり”，本条保留整专原评范围。"
+    "scopeLabel": "歌曲及整专乐评",
+    "sourceNote": "截图可见片段 · 含《鬣》整专听感",
+    "matchStatus": "recording",
+    "matchNote": "原作者确认《鬣》截图的当前章节为“大人のくすり”。网易云曲名、GO!GO!7188 与《鬣》封面一致，原文同时讨论整张专辑。"
   },
   {
     "id": "R005",
@@ -98,7 +98,7 @@
       "R005"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 同时谈及整专、专辑同名曲与 WHO KNOWS ?，曲目范围按原文保留",
+    "sourceNote": "同时谈及整专、专辑同名曲与 WHO KNOWS ?，曲目范围按原文保留",
     "matchStatus": "recording",
     "matchNote": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。"
   },
@@ -118,7 +118,7 @@
       "R006"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 乐队推荐；所引歌词来自另一首 Triage",
+    "sourceNote": "乐队推荐；所引歌词来自另一首 Triage",
     "matchStatus": "recording",
     "matchNote": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。"
   },
@@ -138,7 +138,7 @@
       "R007"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 主要讨论整张专辑，遮挡处按图保留",
+    "sourceNote": "主要讨论整张专辑，遮挡处按图保留",
     "matchStatus": "recording",
     "matchNote": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。"
   },
@@ -158,7 +158,7 @@
       "R008"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 主要讨论整张专辑，遮挡处按图保留",
+    "sourceNote": "主要讨论整张专辑，遮挡处按图保留",
     "matchStatus": "recording",
     "matchNote": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。"
   },
@@ -178,7 +178,7 @@
       "R009"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
   },
@@ -198,7 +198,7 @@
       "R010"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 原版与ヨルシカ翻唱比较，遮挡处按图保留",
+    "sourceNote": "原版与ヨルシカ翻唱比较，遮挡处按图保留",
     "matchStatus": "recording",
     "matchNote": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。"
   },
@@ -218,7 +218,7 @@
       "R011"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
   },
@@ -238,7 +238,7 @@
       "R012"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。"
   },
@@ -258,7 +258,7 @@
       "R013"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
   },
@@ -278,7 +278,7 @@
       "R014"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 主要讨论 Hurtbreak Wonderland 整专",
+    "sourceNote": "主要讨论 Hurtbreak Wonderland 整专",
     "matchStatus": "recording",
     "matchNote": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。"
   },
@@ -298,7 +298,7 @@
       "R015"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
   },
@@ -318,7 +318,7 @@
       "R016"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。"
   },
@@ -338,7 +338,7 @@
       "R017"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 含 EP、乐队及当前曲目 MV 的讨论",
+    "sourceNote": "含 EP、乐队及当前曲目 MV 的讨论",
     "matchStatus": "recording",
     "matchNote": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。"
   },
@@ -358,7 +358,7 @@
       "R018"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 含专辑转型与乐队经历的讨论",
+    "sourceNote": "含专辑转型与乐队经历的讨论",
     "matchStatus": "recording",
     "matchNote": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。"
   },
@@ -378,7 +378,7 @@
       "R019"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 整专介绍与当前单曲混合，按原文保留",
+    "sourceNote": "整专介绍与当前单曲混合，按原文保留",
     "matchStatus": "recording",
     "matchNote": "截图歌词“i would buy you rose”与 3412681996 歌词一致；专辑及封面一致。"
   },
@@ -398,7 +398,7 @@
       "R020"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。"
   },
@@ -418,7 +418,7 @@
       "R021"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 专辑及采访引言；截图未包含后续访谈正文",
+    "sourceNote": "专辑及采访引言；截图未包含后续访谈正文",
     "matchStatus": "recording",
     "matchNote": "专辑封面一致，截图作词 Kaede、作曲 herobrine 对应本专辑 You’ll Never Get The Shame I Hide；另一首为 herobrine 独作。"
   },
@@ -439,7 +439,7 @@
       "R022"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "截图的 Whenere 封面、2016-01-02、英文与 83 BPM 对应 Wallow。该专辑六首曲目里只有它的网易云详情为 83 BPM。"
   },
@@ -459,7 +459,7 @@
       "R023"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 乐队推荐片段",
+    "sourceNote": "乐队推荐片段",
     "matchStatus": "recording",
     "matchNote": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。"
   },
@@ -480,7 +480,7 @@
       "R024"
     ],
     "scopeLabel": "歌曲与乐队原评",
-    "sourceNote": "本人原评 · 截图可见片段 · 含乐队介绍",
+    "sourceNote": "截图可见片段 · 含乐队介绍",
     "matchStatus": "recording",
     "matchNote": "截图的《就是一种感觉》封面、2025-04-27、英文与 93 BPM 对应 Midnight Sowing。该专辑五首曲目里只有它同时符合语种和 BPM。"
   },
@@ -500,7 +500,7 @@
       "R025"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
   },
@@ -520,7 +520,7 @@
       "R026"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 专辑及音乐人介绍",
+    "sourceNote": "专辑及音乐人介绍",
     "matchStatus": "recording",
     "matchNote": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。"
   },
@@ -540,7 +540,7 @@
       "R027"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 本页为終わりなき炎症，文中另荐都市伝説倶楽部",
+    "sourceNote": "本页为終わりなき炎症，文中另荐都市伝説倶楽部",
     "matchStatus": "recording",
     "matchNote": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。"
   },
@@ -560,7 +560,7 @@
       "R028"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段，遮挡处保留",
+    "sourceNote": "截图可见片段，遮挡处保留",
     "matchStatus": "recording",
     "matchNote": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。"
   },
@@ -580,7 +580,7 @@
       "R029"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
   },
@@ -600,7 +600,7 @@
       "R030"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
   },
@@ -620,7 +620,7 @@
       "R031"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "截图为大人香水封面，故选择修羅場 adult ver.，排除单曲版。"
   },
@@ -640,7 +640,7 @@
       "R032"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。"
   },
@@ -660,7 +660,7 @@
       "R033"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
   },
@@ -680,7 +680,7 @@
       "R034"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
   },
@@ -700,7 +700,7 @@
       "R035"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
   },
@@ -720,7 +720,7 @@
       "R036"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
   },
@@ -740,7 +740,7 @@
       "R037"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Visible screenshot title, album name/artwork and artist context cross-checked with NetEase song/detail. Text retained as a fragment."
   },
@@ -760,7 +760,7 @@
       "R038"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。"
   },
@@ -780,7 +780,7 @@
       "R039"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
   },
@@ -800,7 +800,7 @@
       "R040"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
   },
@@ -821,7 +821,7 @@
       "R041"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "截图位于第十一期的开头，页面音乐标签为ギブス。《勝訴ストリップ》封面、2000-03-31、157 BPM 与ギブス一致。同专辑的依存症也标 157 BPM，因此以开头进度与音乐标签补足区分。"
   },
@@ -842,7 +842,7 @@
       "R042"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "截图的 NEW WORLD! 封面、专辑《天声ジングル》、2016-05-03 与 122 BPM 对应ケルベロス；专辑十一首曲目里只有它的网易云详情为 122 BPM。"
   },
@@ -863,7 +863,7 @@
       "R043"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段 · 原图借用《The Poison》封面",
+    "sourceNote": "截图可见片段 · 原图借用《The Poison》封面",
     "matchStatus": "recording",
     "matchNote": "截图详情写 Fever、2010-04-20、英语及 137 BPM，专辑十一首曲目里只有 A Place Where You Belong 对应该 BPM。原文说明使用了同乐队另一张专辑的封面。",
     "catalogNote": "封面沿用原截图借用的 The Poison；截图资料与正文所评专辑为 Fever。"
@@ -884,7 +884,7 @@
       "R044"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
   },
@@ -904,7 +904,7 @@
       "R045"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
   },
@@ -924,15 +924,16 @@
     "sourceIds": [
       "R046"
     ],
-    "scopeLabel": "歌曲原评 · 2016 年原版",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "scopeLabel": "2016 年原版乐评",
+    "sourceNote": "截图可见片段",
     "matchStatus": "context",
     "matchNote": "进度条章节“Disco Crimson”、CQ 封面及 2016-11-02 对应 Apple Music 的原版发行。",
-    "catalogNote": "网易云当前曲库提供的是 2024 年重制版。",
+    "catalogNote": "Apple Music 提供 2016 年原版，网易云入口播放 2024 年重制版。",
     "recordingLink": {
       "label": "在 Apple Music 打开 2016 年原版",
       "url": "https://music.apple.com/jp/album/disco-crimson/1157850626?i=1157850959"
-    }
+    },
+    "relatedSongId": "2634254489"
   },
   {
     "id": "R047",
@@ -950,7 +951,7 @@
       "R047"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
   },
@@ -970,7 +971,7 @@
       "R048"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
   },
@@ -990,7 +991,7 @@
       "R049"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
   },
@@ -1010,7 +1011,7 @@
       "R050"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
   },
@@ -1030,7 +1031,7 @@
       "R051"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 短句按截图转录，未补改文字",
+    "sourceNote": "短句按截图转录，未补改文字",
     "matchStatus": "recording",
     "matchNote": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。"
   },
@@ -1051,7 +1052,7 @@
       "R052"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段 · 评论 Summernoise Ver. 的编曲",
+    "sourceNote": "截图可见片段 · 评论 Summernoise Ver. 的编曲",
     "matchStatus": "recording",
     "matchNote": "相邻章节截图可见 secret base；本图为 2013-08-28 的 12 years after special package，并显示歌词“どうしようもなく”与 67 BPM。同专辑四版共享该句，网易云只有 Summernoise Ver. 标 67 BPM，其余三版均为 66 BPM。"
   },
@@ -1071,7 +1072,7 @@
       "R053"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
   },
@@ -1091,7 +1092,7 @@
       "R054"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
   },
@@ -1111,7 +1112,7 @@
       "R055"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
   },
@@ -1131,7 +1132,7 @@
       "R056"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
   },
@@ -1152,7 +1153,7 @@
       "R057"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "截图的 THE GREATEST HITS 黑白封面、2001-01-11、Remix 与 90 BPM 共同匹配 Last Smile (extension mix)。同期视频标签的 Naked New Mix 属于另一发行，网易云标 89 BPM。"
   },
@@ -1173,7 +1174,7 @@
       "R058"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "截图的 Amateurs & Professionals 封面、1998-01-01 专辑日期、英语与 107 BPM 对应 I’ll Take You Everywhere，该专辑七首中只有这一首标 107 BPM。"
   },
@@ -1194,7 +1195,7 @@
       "R059"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "截图的 Songs About Leaving 封面、2002-08-06、英语与 77 BPM 对应 September Come Take This Heart Away，该专辑十二首中只有这一首标 77 BPM。"
   },
@@ -1215,7 +1216,7 @@
       "R060"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "截图的绿色横条封面、2005-01-01、纯音乐、82 BPM 对应网易云 2386893 版。该版三首标 82 BPM，原文同时点出长标题、“表演”与“欲望”，对应以“欲”开头并突出『演』的曲目。"
   },
@@ -1235,7 +1236,7 @@
       "R061"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
   },
@@ -1255,7 +1256,7 @@
       "R062"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "截图标题与歌词“I,decide on Sunday night”均与 419596181 一致。"
   },
@@ -1276,7 +1277,7 @@
       "R063"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段 · mode:totonee 版",
+    "sourceNote": "截图可见片段 · mode:totonee 版",
     "matchStatus": "recording",
     "matchNote": "本页和相邻截图的进度章节显示エミュレーション。本图 emulation 封面、2020-03-01、73 BPM 对应 mode:totonee；同专辑 mode:星宮とと 与 n Remix 在网易云分别标 148 和 75 BPM。"
   },
@@ -1296,7 +1297,7 @@
       "R064"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 回顾湖边直播；本页链接为同名录音室版",
+    "sourceNote": "回顾湖边直播；本页链接为同名录音室版",
     "matchStatus": "recording",
     "matchNote": "截图当前顶栏金刚经，专辑藥到病除；一遍过与封面一致。"
   },
@@ -1316,7 +1317,7 @@
       "R065"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
   },
@@ -1336,7 +1337,7 @@
       "R066"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
   },
@@ -1356,7 +1357,7 @@
       "R067"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
   },
@@ -1376,7 +1377,7 @@
       "R068"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Visible screenshot title, album name/artwork and artist context cross-checked with NetEase song/detail. Text retained as a fragment."
   },
@@ -1396,7 +1397,7 @@
       "R069"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
   },
@@ -1416,7 +1417,7 @@
       "R070"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
   },
@@ -1436,7 +1437,7 @@
       "R071"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "截图标题、LSC 蓝色封面、2016 年发行均对应该录音；目录另有同录音再发行 ID1406460504，本次仅绑定主 ID。"
   },
@@ -1456,7 +1457,7 @@
       "R072"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Visible screenshot title, album name/artwork and artist context cross-checked with NetEase song/detail. Text retained as a fragment."
   },
@@ -1476,7 +1477,7 @@
       "R073"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Visible screenshot title, album name/artwork and artist context cross-checked with NetEase song/detail. Text retained as a fragment."
   },
@@ -1496,7 +1497,7 @@
       "R074"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
   },
@@ -1516,7 +1517,7 @@
       "R075"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Visible screenshot title, album name/artwork and artist context cross-checked with NetEase song/detail. Text retained as a fragment."
   },
@@ -1536,7 +1537,7 @@
       "R076"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
   },
@@ -1556,7 +1557,7 @@
       "R077"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
   },
@@ -1576,7 +1577,7 @@
       "R078"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
   },
@@ -1596,7 +1597,7 @@
       "R079"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "截图标题つくる、灰色人形封面与歌词“命がある”对应ひとひら。"
   },
@@ -1616,7 +1617,7 @@
       "R080"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Visible screenshot title, album name/artwork and artist context cross-checked with NetEase song/detail. Text retained as a fragment."
   },
@@ -1636,7 +1637,7 @@
       "R081"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
   },
@@ -1656,7 +1657,7 @@
       "R082"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Visible screenshot title, album name/artwork and artist context cross-checked with NetEase song/detail. Text retained as a fragment."
   },
@@ -1676,7 +1677,7 @@
       "R083"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图遮挡处保留",
+    "sourceNote": "截图遮挡处保留",
     "matchStatus": "recording",
     "matchNote": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。"
   },
@@ -1696,7 +1697,7 @@
       "R084"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Visible screenshot title, album name/artwork and artist context cross-checked with NetEase song/detail. Text retained as a fragment."
   },
@@ -1717,7 +1718,7 @@
       "R085"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段 · Bloc Party vs CoPilots remix",
+    "sourceNote": "截图可见片段 · Bloc Party vs CoPilots remix",
     "matchStatus": "recording",
     "matchNote": "截图的 Hype - E.P. + REMIXES 红色封面、2016-05-25、Remix 与 103 BPM 对应 Morning glow - Bloc Party vs CoPilots remix。同专辑另外两首混音分别为 125 和 130 BPM；同名非混音的 103 BPM 来自另一个目录，发行版本也不同。"
   },
@@ -1737,7 +1738,7 @@
       "R086"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "截图歌词“あの声はどこから来て”与 22769455 一致；封面与专辑一致。"
   },
@@ -1757,7 +1758,7 @@
       "R087"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "原文全文字音游戏与彼方高さから躰放ったあなた一致，制作栏 Blume popo 与 Test for Texture of Text 封面一致。"
   },
@@ -1777,7 +1778,7 @@
       "R088"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "截图三人白底封面对应完整 soundtrack 148053669；排除单人橙底 2nd half、2024 年专辑版本。"
   },
@@ -1797,7 +1798,7 @@
       "R089"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Visible screenshot title, album name/artwork and artist context cross-checked with NetEase song/detail. Text retained as a fragment."
   },
@@ -1817,7 +1818,7 @@
       "R090"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
   },
@@ -1837,7 +1838,7 @@
       "R091"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Screenshot active tab/cover, album and title or visible lyric cross-checked against NetEase search and song/detail; source text is retained as a fragment."
   },
@@ -1857,7 +1858,7 @@
       "R092"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Visible screenshot title, album name/artwork and artist context cross-checked with NetEase song/detail. Text retained as a fragment."
   },
@@ -1877,7 +1878,7 @@
       "R093"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Visible screenshot title, album name/artwork and artist context cross-checked with NetEase song/detail. Text retained as a fragment."
   },
@@ -1897,7 +1898,7 @@
       "R094"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Visible screenshot title, album name/artwork and artist context cross-checked with NetEase song/detail. Text retained as a fragment."
   },
@@ -1917,7 +1918,7 @@
       "R095"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Visible screenshot title, album name/artwork and artist context cross-checked with NetEase song/detail. Text retained as a fragment."
   },
@@ -1937,7 +1938,7 @@
       "R096"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
   },
@@ -1957,7 +1958,7 @@
       "R097"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
   },
@@ -1977,7 +1978,7 @@
       "R098"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "当前顶栏4，鞋子封面 Self-Titled，艺人为 aesthetics across the color line；排除相邻 Better Half。"
   },
@@ -1997,7 +1998,7 @@
       "R099"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "当前顶栏Better Half，绿色跑步封面与 Four Minute Mile 一致；两套目录为同录音，本次绑定21869763。"
   },
@@ -2018,7 +2019,7 @@
       "R100"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "截图的 story 红色封面、2016-05-25、日语及 130 BPM 对应 light。该专辑十一首中只有这首标 130 BPM，原文也提及声乐；截图的“此段纯音乐”描述当时播放的片段。"
   },
@@ -2038,7 +2039,7 @@
       "R101"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "截图歌词“傘を無くして 雨に濡れても”与 rainy rainy rainy blues 一致，KOE 蓝色封面一致。"
   },
@@ -2058,7 +2059,7 @@
       "R102"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · “就如别人评价所说”之后为原文注明的他人引文",
+    "sourceNote": "“就如别人评价所说”之后为原文注明的他人引文",
     "matchStatus": "recording",
     "matchNote": "截图歌词“I’d make you see”与 You’ll See 一致；专辑及封面一致。"
   },
@@ -2078,7 +2079,7 @@
       "R103"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Visible screenshot title, album name/artwork and artist context cross-checked with NetEase song/detail. Text retained as a fragment."
   },
@@ -2098,7 +2099,7 @@
       "R104"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Visible screenshot title, album name/artwork and artist context cross-checked with NetEase song/detail. Text retained as a fragment."
   },
@@ -2118,7 +2119,7 @@
       "R105"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
   },
@@ -2138,7 +2139,7 @@
       "R106"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 截图可见片段",
+    "sourceNote": "截图可见片段",
     "matchStatus": "recording",
     "matchNote": "Visible screenshot title, album name/artwork and artist context cross-checked with NetEase song/detail. Text retained as a fragment."
   },
@@ -2158,7 +2159,7 @@
       "R107"
     ],
     "scopeLabel": "歌曲原评",
-    "sourceNote": "本人原评 · 叠字缺口保留；原文背景陈述不作为已核实资料",
+    "sourceNote": "叠字缺口保留；原文背景陈述不作为已核实资料",
     "matchStatus": "recording",
     "matchNote": "截图歌词“The stories our mothers told and the few things that we cannot hold”与 Broken Flowers 一致，Symmetry 封面一致。"
   }

@@ -15,7 +15,10 @@ with sync_playwright() as p:
         data = route.request.post_data_json; calls.append(data)
         if not data.get('supplementalLyrics') and not data.get('notes'):
             route.fulfill(status=422,json={'message':'网易云暂未提供这首歌的歌词正文。可以补充歌词或一两句听感后写评；本次未调用 AI。','code':'LYRICS_MISSING'}); return
-        route.fulfill(json={'review':{'songId':data['songId'],'kind':'draft','generated':True,'author':'FAZE','provider':'deepseek','model':'fixture-model','basis':'补充歌词解读','title':'','paragraphs':['依据补充歌词起草的测试短评。']}})
+        route.fulfill(json={'review':{'songId':data['songId'],'kind':'draft','generated':True,'provider':'deepseek','model':'fixture-model','basis':'补充歌词解读','title':'','paragraphs':['依据补充歌词起草的测试短评。']}})
+    page.route('**/api/faze/reviews/config', lambda route: route.fulfill(json={
+        'shared': {'available': True, 'provider': 'deepseek', 'model': 'fixture-model', 'protocol': 'chat'},
+    }))
     page.route('**/api/faze/reviews/generate',generation)
     def check(name, ok):
         report['checks'].append({'name':name,'ok':bool(ok)}); print(name, bool(ok), flush=True); assert ok,name
@@ -29,13 +32,13 @@ with sync_playwright() as p:
             page.get_by_role('button',name='确定访问').click(timeout=15000)
             page.wait_for_function('document.querySelector("#app")?.__vue__?.$router',timeout=45000);go(3371656926)
         page.wait_for_function('document.querySelector(".detail-review")?.__vue__.shared.available',timeout=45000)
-        page.get_by_role('button',name='按我的文风写评',exact=False).click()
+        page.get_by_role('button',name='AI 起草',exact=False).click()
         page.get_by_role('alert').filter(has_text='网易云暂未提供').wait_for(timeout=20000)
         check('missing-lyrics response explains the cause without claiming a model call','本次未调用 AI' in page.get_by_role('alert').inner_text())
-        check('missing lyrics reveal supplemental text and listening notes together',page.get_by_label('补充这首歌的歌词',exact=False).is_visible() and page.get_by_label('这首歌的听感笔记',exact=False).is_visible())
+        check('missing lyrics reveal supplemental text and listening notes together',page.get_by_label('这首歌的歌词',exact=False).is_visible() and page.get_by_label('这首歌的听感笔记',exact=False).is_visible())
         sample='テスト用の歌詞であり、この曲の本当の歌詞ではありません。\n明日の光を探して歩く。'
-        page.get_by_label('补充这首歌的歌词',exact=False).fill(sample)
-        page.get_by_role('button',name='按我的文风写评',exact=False).click();page.locator('.review-body').wait_for()
+        page.get_by_label('这首歌的歌词',exact=False).fill(sample)
+        page.get_by_role('button',name='AI 起草',exact=False).click();page.locator('.review-body').wait_for()
         check('supplemental text stays associated with the current recording',calls[-1]['songId']=='3371656926' and calls[-1]['supplementalLyrics']==sample)
         check('generated draft identifies supplemental text as its basis','补充歌词解读' in page.locator('.review-source').inner_text() and 'AI 草稿' in page.locator('.review-heading').inner_text())
         page.reload(wait_until='domcontentloaded');page.locator('.review-body').wait_for()

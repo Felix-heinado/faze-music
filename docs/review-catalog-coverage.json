@@ -1,20 +1,13 @@
 {
   "totalFragments": 107,
-  "boundRecordings": 104,
-  "boundFragments": 105,
-  "contextFragments": 2,
+  "boundRecordings": 105,
+  "boundFragments": 106,
+  "contextFragments": 1,
   "visibleFragments": 107,
   "remainingFragments": [
     {
-      "sample": "R004",
-      "scope": "专辑原评",
-      "artist": "GO!GO!7188",
-      "album": "鬣",
-      "reason": "封面与原文对应 GO!GO!7188 的《鬣》。相邻进度条出现专辑曲目“大人のくすり”，本条保留整专原评范围。"
-    },
-    {
       "sample": "R046",
-      "scope": "歌曲原评 · 2016 年原版",
+      "scope": "2016 年原版乐评",
       "artist": "CQ",
       "album": "Communication, Cultural, Curiosity Quotient",
       "reason": "进度条章节“Disco Crimson”、CQ 封面及 2016-11-02 对应 Apple Music 的原版发行。",
@@ -22,9 +15,10 @@
         "label": "在 Apple Music 打开 2016 年原版",
         "url": "https://music.apple.com/jp/album/disco-crimson/1157850626?i=1157850959"
       },
-      "catalogNote": "网易云当前曲库提供的是 2024 年重制版。"
+      "catalogNote": "Apple Music 提供 2016 年原版，网易云入口播放 2024 年重制版。",
+      "relatedSongId": "2634254489"
     }
   ],
   "originalTextIntegrity": "All 107 public journal fragments exactly match corpus raw_text; distinct passages on the same recording remain separately attributed.",
-  "versionPolicy": "Album originals stay attached to the album. If a recording is verified outside NetEase, its original is linked to the matching edition without assigning a mismatched NetEase recording."
+  "versionPolicy": "The 2016 Disco Crimson review is listed with the other reviews and can also be read from the 2024 remaster song page with explicit edition labels. Only the original release is identified as the subject of the review."
 }
