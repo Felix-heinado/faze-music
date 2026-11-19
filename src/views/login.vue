@@ -1,7 +1,7 @@
 <template>
   <div class="login">
     <div class="section-1">
-      <img src="/faze-mark.svg" alt="Faze Music" />
+      <img src="/heina-mark.svg" alt="Heina Radio" />
       <svg-icon icon-class="x"></svg-icon>
       <img src="/img/logos/netease-music.png" />
     </div>

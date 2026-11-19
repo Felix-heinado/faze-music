@@ -69,7 +69,7 @@ export default {
     move(entry,delta) { this.reorder(entry,entry.position+delta); },
     dragStart(event,entry) { if(entry.group==='current'){event.preventDefault();return;}this.dragged=entry;event.dataTransfer.effectAllowed='move';event.dataTransfer.setData('text/plain',entry.key); },
     drop(entry) { if(this.dragged?.group===entry.group)this.reorder(this.dragged,entry.position);this.dragged=null; },
-    exportBackup() { downloadBlob(new Blob([backupLibrary(this.library)],{type:'application/json'}),'Faze-Music-备份.json');this.message='已导出本地歌单与播放记录'; },
+    exportBackup() { downloadBlob(new Blob([backupLibrary(this.library)],{type:'application/json'}),'Heina-Radio-备份.json');this.message='已导出本地歌单与播放记录'; },
     async importBackup(event) { const file=event.target.files[0];event.target.value='';if(!file)return;try{if(file.size>5*1024*1024)throw new Error('备份文件不能超过 5MB');const incoming=validateLibrary(JSON.parse(await file.text()));const existing=new Set(this.library.playlists.map(p=>p.id));const playlists=incoming.playlists.map((p,i)=>({...p,id:existing.has(p.id)?`import-${Date.now()}-${i}`:p.id}));if(playlists.length+this.library.playlists.length>100)throw new Error('本地歌单最多支持 100 个');const history=[...this.library.history,...incoming.history].sort((a,b)=>b.playedAt-a.playedAt).filter((item,index,all)=>all.findIndex(e=>e.track.id===item.track.id)===index).slice(0,200);this.library={history,playlists:[...this.library.playlists,...playlists]};this.persist();this.message=`已导入 ${playlists.length} 个歌单，原有内容已保留`;}catch(error){this.message=error instanceof SyntaxError?'文件不是有效的 JSON 备份':error.message;} },
   },
 };

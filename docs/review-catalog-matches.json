@@ -1679,5 +1679,283 @@
     "verifiedAt": "2026-11-19",
     "basis": "截图歌词“The stories our mothers told and the few things that we cannot hold”与 Broken Flowers 一致，Symmetry 封面一致。",
     "scopeNote": "本人原评 · 叠字缺口保留；原文背景陈述不作为已核实资料"
+  },
+  {
+    "sample": "R001",
+    "sourceFile": "9b2e20bdca2f6eed3d590fc7561583d7.jpg",
+    "songId": 1401537253,
+    "title": "Thank you, my twilight (Fool on cool version)",
+    "artists": [
+      {
+        "id": 21828,
+        "name": "the pillows"
+      }
+    ],
+    "album": {
+      "id": 83054918,
+      "name": "FLCL Progressive / Alternative (Music from the Series)"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "根据原作者辨认的进度条章节名“Thank You…”及 FLCL 原声专辑封面，匹配到该专辑唯一以此开头的曲目 Thank you, my twilight (Fool on cool version)。"
+  },
+  {
+    "sample": "R002",
+    "sourceFile": "98c29674911d5461622a9ef275636f8c.jpg",
+    "songId": 2713981584,
+    "title": "ゴーゴースチーム",
+    "artists": [
+      {
+        "id": 30986109,
+        "name": "betcover!!"
+      }
+    ],
+    "album": {
+      "id": 274707860,
+      "name": "勇気"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "根据原作者辨认的进度条片假名“ゴーゴー”及《勇気》封面，匹配到 betcover!! 该专辑唯一以此开头的曲目 ゴーゴースチーム。"
+  },
+  {
+    "sample": "R022",
+    "sourceFile": "微信图片_20261119150257_168_2.jpg",
+    "songId": 40255645,
+    "title": "Wallow",
+    "artists": [
+      {
+        "id": 1197037,
+        "name": "Forsaken Autumn"
+      }
+    ],
+    "album": {
+      "id": 3442241,
+      "name": "Whenere"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图的 Whenere 封面、2016-01-02、英文与 83 BPM 对应 Wallow。该专辑六首曲目里只有它的网易云详情为 83 BPM。"
+  },
+  {
+    "sample": "R024",
+    "sourceFile": "微信图片_20261119150300_170_2.jpg",
+    "songId": 2698773944,
+    "title": "Midnight Sowing",
+    "artists": [
+      {
+        "id": 34369136,
+        "name": "Silly Function"
+      }
+    ],
+    "album": {
+      "id": 270129843,
+      "name": "就是一种感觉"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图的《就是一种感觉》封面、2025-04-27、英文与 93 BPM 对应 Midnight Sowing。该专辑五首曲目里只有它同时符合语种和 BPM。"
+  },
+  {
+    "sample": "R041",
+    "sourceFile": "微信图片_20261119150318_187_2.jpg",
+    "songId": 22719342,
+    "title": "ギブス",
+    "artists": [
+      {
+        "id": 17635,
+        "name": "椎名林檎"
+      }
+    ],
+    "album": {
+      "id": 2085453,
+      "name": "勝訴ストリップ"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图位于第十一期的开头，页面音乐标签为ギブス。《勝訴ストリップ》封面、2000-03-31、157 BPM 与ギブス一致。同专辑的依存症也标 157 BPM，因此以开头进度与音乐标签补足区分。"
+  },
+  {
+    "sample": "R042",
+    "sourceFile": "微信图片_20261119150319_188_2.jpg",
+    "songId": 411500377,
+    "title": "ケルベロス",
+    "artists": [
+      {
+        "id": 21319,
+        "name": "相対性理論"
+      }
+    ],
+    "album": {
+      "id": 34678303,
+      "name": "天声ジングル"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图的 NEW WORLD! 封面、专辑《天声ジングル》、2016-05-03 与 122 BPM 对应ケルベロス；专辑十一首曲目里只有它的网易云详情为 122 BPM。"
+  },
+  {
+    "sample": "R043",
+    "sourceFile": "微信图片_20261119150320_189_2.jpg",
+    "songId": 16842857,
+    "title": "A Place Where You Belong",
+    "artists": [
+      {
+        "id": 88159,
+        "name": "Bullet for My Valentine"
+      }
+    ],
+    "album": {
+      "id": 1552066,
+      "name": "Fever"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图详情写 Fever、2010-04-20、英语及 137 BPM，专辑十一首曲目里只有 A Place Where You Belong 对应该 BPM。原文说明使用了同乐队另一张专辑的封面。"
+  },
+  {
+    "sample": "R052",
+    "sourceFile": "微信图片_20261119150330_198_2.jpg",
+    "songId": 27674997,
+    "title": "secret base ~君がくれたもの~ (Summernoise Ver.)",
+    "artists": [
+      {
+        "id": 16906,
+        "name": "茅野愛衣"
+      },
+      {
+        "id": 17905,
+        "name": "戸松遥"
+      },
+      {
+        "id": 16501,
+        "name": "早見沙織"
+      }
+    ],
+    "album": {
+      "id": 2657088,
+      "name": "secret base ～君がくれたもの～12 years after special package"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "相邻章节截图可见 secret base；本图为 2013-08-28 的 12 years after special package，并显示歌词“どうしようもなく”与 67 BPM。同专辑四版共享该句，网易云只有 Summernoise Ver. 标 67 BPM，其余三版均为 66 BPM。"
+  },
+  {
+    "sample": "R057",
+    "sourceFile": "微信图片_20261119150335_203_2.jpg",
+    "songId": 22652526,
+    "title": "Last Smile (extension mix)",
+    "artists": [
+      {
+        "id": 20289,
+        "name": "LOVE PSYCHEDELICO"
+      }
+    ],
+    "album": {
+      "id": 2077067,
+      "name": "THE GREATEST HITS"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图的 THE GREATEST HITS 黑白封面、2001-01-11、Remix 与 90 BPM 共同匹配 Last Smile (extension mix)。同期视频标签的 Naked New Mix 属于另一发行，网易云标 89 BPM。"
+  },
+  {
+    "sample": "R058",
+    "sourceFile": "微信图片_20261119150336_204_2.jpg",
+    "songId": 1401722072,
+    "title": "I'll Take You Everywhere",
+    "artists": [
+      {
+        "id": 71028,
+        "name": "Penfold"
+      }
+    ],
+    "album": {
+      "id": 328430,
+      "name": "Amateurs & Professionals"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图的 Amateurs & Professionals 封面、1998-01-01 专辑日期、英语与 107 BPM 对应 I’ll Take You Everywhere，该专辑七首中只有这一首标 107 BPM。"
+  },
+  {
+    "sample": "R059",
+    "sourceFile": "微信图片_20261119150337_205_2.jpg",
+    "songId": 17088776,
+    "title": "September Come Take This Heart Away",
+    "artists": [
+      {
+        "id": 51169,
+        "name": "Carissa's Wierd"
+      }
+    ],
+    "album": {
+      "id": 1575024,
+      "name": "Songs About Leaving"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图的 Songs About Leaving 封面、2002-08-06、英语与 77 BPM 对应 September Come Take This Heart Away，该专辑十二首中只有这一首标 77 BPM。"
+  },
+  {
+    "sample": "R060",
+    "sourceFile": "微信图片_20261119150338_206_2.jpg",
+    "songId": 26098884,
+    "title": "欲は全ての言葉を話し、全ての役を演じ、無欲者すら『演』ずる。",
+    "artists": [
+      {
+        "id": 21854,
+        "name": "té"
+      }
+    ],
+    "album": {
+      "id": 2386893,
+      "name": "ならば、意味から解放された響きは『音』の世界の深淵を語る。"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图的绿色横条封面、2005-01-01、纯音乐、82 BPM 对应网易云 2386893 版。该版三首标 82 BPM，原文同时点出长标题、“表演”与“欲望”，对应以“欲”开头并突出『演』的曲目。"
+  },
+  {
+    "sample": "R063",
+    "sourceFile": "微信图片_20261119150343_210_2.jpg",
+    "songId": 1451729560,
+    "title": "エミュレーション (mode:totonee)",
+    "artists": [
+      {
+        "id": 34776973,
+        "name": "stargaze shelter"
+      }
+    ],
+    "album": {
+      "id": 87659106,
+      "name": "emulation"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "本页和相邻截图的进度章节显示エミュレーション。本图 emulation 封面、2020-03-01、73 BPM 对应 mode:totonee；同专辑 mode:星宮とと 与 n Remix 在网易云分别标 148 和 75 BPM。"
+  },
+  {
+    "sample": "R085",
+    "sourceFile": "微信图片_20261119150407_232_2.jpg",
+    "songId": 406300343,
+    "title": "Morning glow - Bloc Party vs CoPilots remix",
+    "artists": [
+      {
+        "id": 19800,
+        "name": "Heavenstamp"
+      }
+    ],
+    "album": {
+      "id": 34549491,
+      "name": "Hype - E.P. + REMIXES"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图的 Hype - E.P. + REMIXES 红色封面、2016-05-25、Remix 与 103 BPM 对应 Morning glow - Bloc Party vs CoPilots remix。同专辑另外两首混音分别为 125 和 130 BPM；同名非混音的 103 BPM 来自另一个目录，发行版本也不同。"
+  },
+  {
+    "sample": "R100",
+    "sourceFile": "微信图片_20261119150435_258_2.jpg",
+    "songId": 414691986,
+    "title": "light",
+    "artists": [
+      {
+        "id": 20014,
+        "name": "jizue"
+      }
+    ],
+    "album": {
+      "id": 34700794,
+      "name": "story"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图的 story 红色封面、2016-05-25、日语及 130 BPM 对应 light。该专辑十一首中只有这首标 130 BPM，原文也提及声乐；截图的“此段纯音乐”描述当时播放的片段。"
   }
 ]

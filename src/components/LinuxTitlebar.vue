@@ -1,7 +1,7 @@
 <template>
   <div class="linux-titlebar">
     <div class="logo">
-      <img src="/faze-mark.svg" />
+      <img src="/heina-mark.svg" />
     </div>
     <div class="title">{{ title }}</div>
     <div class="controls">

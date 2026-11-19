@@ -17,7 +17,7 @@ app.use(express.urlencoded({ extended: false, limit: '2mb' }));
 app.use(fileUpload({ limits: { fileSize: 64 * 1024 * 1024 }, useTempFiles: true, tempFileDir: os.tmpdir(), abortOnLimit: true }));
 
 let ready = false;
-app.get('/api/health', (_req, res) => res.json({ code: 200, app: 'Faze Music', ready, apiVersion: require(path.join(apiRoot, 'package.json')).version }));
+app.get('/api/health', (_req, res) => res.json({ code: 200, app: 'Heina Radio', ready, apiVersion: require(path.join(apiRoot, 'package.json')).version }));
 const { createLrclibLookup, registerLrclibRoute } = require('./lrclib.cjs');
 const getLrclibLyrics = createLrclibLookup(api);
 require('./reviews.cjs').registerReviewRoutes(app, { api });
@@ -72,7 +72,7 @@ app.get('/{*path}', (req, res) => {
   res.sendFile(path.join(dist, 'index.html'));
 });
 const port = Number(process.env.PORT || 3001);
-app.listen(port, '0.0.0.0', () => console.log(`Faze Music: http://localhost:${port}`));
+app.listen(port, '0.0.0.0', () => console.log(`Heina Radio: http://localhost:${port}`));
 
 async function initialize() {
   const { generateDeviceId } = require(path.join(apiRoot, 'util'));

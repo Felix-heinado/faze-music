@@ -56,7 +56,7 @@ export default {
     albumNotes() { return journal.filter(e => !e.songId && e.albumId && e.albumId === String(this.track.al?.id)); },
     review() { return this.unsaved || this.saved || this.original; },
     busy() { return this.generating || this.loadingModels; },
-    label() { return !this.review ? 'FAZE / 待写入' : this.review.kind === 'original' ? 'FAZE / 本人原评' : this.review.generated ? 'FAZE / AI 草稿' : this.review.kind === 'edited-original' ? 'FAZE / 原评修改稿' : 'FAZE / 我的听后记'; },
+    label() { return !this.review ? 'HEINA / 待写入' : this.review.kind === 'original' ? 'HEINA / 本人原评' : this.review.generated ? 'HEINA / AI 草稿' : this.review.kind === 'edited-original' ? 'HEINA / 原评修改稿' : 'HEINA / 我的听后记'; },
     sourceLabel() { return this.review?.kind === 'original' ? `${this.review.sourceNote} · ${this.review.sourceIds.join('、')}` : this.review?.generated ? `按本人文风起草 · ${this.review.basis || '听感笔记'} · ${this.review.model || ''}` : '我的记录 · 可继续修改'; },
   },
   created() {
@@ -98,7 +98,7 @@ export default {
     exportReview() {
       const payload = { version: 1, song: { id: this.id, name: this.track.name, artists: this.track.ar.map(a => a.name), album: this.track.al?.name }, review: this.review };
       const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' }));
-      const a = document.createElement('a'); a.href = url; a.download = `Faze-听后记-${this.id}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+      const a = document.createElement('a'); a.href = url; a.download = `Heina-听后记-${this.id}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
     },
   },
 };

@@ -1,6 +1,6 @@
 <template>
   <div class="notes-page">
-    <header><div><small>FAZE / LISTENING JOURNAL</small><h1>听过，留下几句<span>.</span></h1><p>你的歌曲、专辑与现场原评，逐条保留。</p></div><span class="notes-count">{{ entries.length }}<small>条原评 · {{ recordingCount }} 首已匹配</small></span></header>
+    <header><div><small>HEINA RADIO / LISTENING JOURNAL</small><h1>听过，留下几句<span>.</span></h1><p>你的歌曲、专辑与现场原评，逐条保留。</p></div><span class="notes-count">{{ entries.length }}<small>条原评 · {{ recordingCount }} 首已匹配</small></span></header>
     <div class="notes-filter"><label><svg-icon icon-class="search" /><input v-model="query" type="search" aria-label="搜索原评" placeholder="找一首歌、一位音乐人，或一句听感" /></label><span>{{ visible.length }} 条</span></div>
     <div class="notes-scopes" role="group" aria-label="原评范围"><button v-for="option in scopes" :key="option.id" :aria-pressed="String(scope === option.id)" @click="scope = option.id">{{ option.label }}</button></div>
     <div class="notes-grid">
@@ -10,15 +10,29 @@
       </router-link>
     </div>
     <p v-if="!visible.length" class="notes-empty">还没找到这句听感，换个词试试。</p>
-    <footer><p>107 条原评片段全部收录；90 条对应 89 首歌曲，另 17 条按已确认的专辑或音乐人展示。遮挡处、引文与现场语境按原文保留，未确定的曲目和版本单独注明。</p><router-link to="/workbench">回到音乐工作台 ↗</router-link></footer>
+    <footer><p>共收录 {{ entries.length }} 条原评片段。{{ songFragmentCount }} 条对应 {{ recordingCount }} 首歌曲，另 {{ contextFragmentCount }} 条为整专原评或附有站外原版链接。</p><router-link to="/workbench">回到音乐工作台 ↗</router-link></footer>
   </div>
 </template>
 <script>
 import { songReviews } from '@/data/songReviews';
 import journal from '@/data/reviewJournal.json';
+const songFragmentCount = journal.filter(entry => entry.matchStatus === 'recording').length;
+const contextFragmentCount = journal.length - songFragmentCount;
 export default {
   name: 'Notes',
-  data: () => ({ query: '', scope: 'all', entries: journal, recordingCount: Object.keys(songReviews).length, scopes: [{ id: 'all', label: '全部原评 · 107' }, { id: 'recording', label: '歌曲原评 · 90' }, { id: 'context', label: '专辑与待确认曲目 · 17' }] }),
+  data: () => ({
+    query: '',
+    scope: 'all',
+    entries: journal,
+    recordingCount: Object.keys(songReviews).length,
+    songFragmentCount,
+    contextFragmentCount,
+    scopes: [
+      { id: 'all', label: `全部原评 · ${journal.length}` },
+      { id: 'recording', label: `歌曲原评 · ${songFragmentCount}` },
+      { id: 'context', label: `专辑与站外原评 · ${contextFragmentCount}` },
+    ],
+  }),
   computed: { visible() { const query = this.query.toLocaleLowerCase().trim(); return this.entries.filter(e => (this.scope === 'all' || e.matchStatus === this.scope) && [e.id, e.recording.title, e.recording.artist, e.recording.album, e.scopeLabel, ...e.paragraphs].join(' ').toLocaleLowerCase().includes(query)); } },
 };
 </script>

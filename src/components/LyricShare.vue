@@ -9,7 +9,7 @@
           <p class="share-hint">选择 1–6 句歌词 · 已选 {{ selected.length }} 句</p>
           <div class="share-lines"><label v-for="(line, index) in lines" :key="index" :class="{ selected: selected.includes(index) }"><input type="checkbox" :checked="selected.includes(index)" :disabled="selected.length >= 6 && !selected.includes(index)" @change="toggle(index)" /><span>{{ line.content }}</span></label></div>
           <p v-if="error" role="alert">{{ error }}</p>
-          <p class="share-hint">{{ artwork ? '包含专辑封面与歌曲信息' : '封面暂不可用，已使用 Faze 标识' }}</p>
+          <p class="share-hint">{{ artwork ? '包含专辑封面与歌曲信息' : '封面暂不可用，已使用 Heina Radio 标识' }}</p>
           <button class="share-download" :disabled="!selected.length || rendering" @click="download">保存图片 PNG ↓</button>
         </div>
       </div>
@@ -50,7 +50,7 @@ export default {
     },
     download() {
       this.$refs.preview.toBlob(blob => {
-        if (blob) downloadBlob(blob, `Faze-${(this.track.name || '歌词').replace(/[\\/:*?"<>|]/g, '')}.png`);
+        if (blob) downloadBlob(blob, `Heina-Radio-${(this.track.name || '歌词').replace(/[\\/:*?"<>|]/g, '')}.png`);
         else this.error = '图片导出失败，请重试';
       }, 'image/png');
     },

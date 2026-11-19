@@ -2,7 +2,7 @@
   <article v-if="entry" class="original-note">
     <router-link class="note-back" to="/notes">← 原评选集</router-link>
     <div class="original-layout">
-      <aside><img :src="entry.recording.cover+'?param=700y700'" :alt="entry.recording.album+' 封面'" /><small>FAZE / {{ entry.id }}</small><router-link v-if="entry.songId" :to="'/song/'+entry.songId">打开对应歌曲 ↗</router-link><router-link v-else-if="entry.albumId" :to="'/album/'+entry.albumId">打开已确认的专辑 ↗</router-link></aside>
+      <aside><img :src="entry.recording.cover+'?param=700y700'" :alt="entry.recording.album+' 封面'" /><small>HEINA RADIO / {{ entry.id }}</small><router-link v-if="entry.songId" :to="'/song/'+entry.songId">打开对应歌曲 ↗</router-link><a v-else-if="entry.recordingLink" :href="entry.recordingLink.url" target="_blank" rel="noopener noreferrer">{{ entry.recordingLink.label }} ↗</a><router-link v-else-if="entry.albumId" :to="'/album/'+entry.albumId">打开已确认的专辑 ↗</router-link></aside>
       <div class="original-copy"><small>{{ entry.recording.artist }}</small><h1>{{ entry.recording.title }}</h1><p class="scope-label">{{ entry.scopeLabel }}</p>
         <div class="original-prose"><p v-for="(paragraph,index) in entry.paragraphs" :key="index">{{ paragraph }}</p></div>
         <p class="source-note">{{ entry.sourceNote }} · {{ entry.id }}</p>

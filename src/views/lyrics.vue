@@ -12,7 +12,7 @@
     <header class="room-header" @click.stop>
       <div class="room-header-start">
         <button class="room-exit glass-control" aria-label="收起沉浸播放页" @click="toggleLyrics"><svg-icon icon-class="arrow-down" /></button>
-        <span class="room-brand">FAZE<span>.</span><small>{{ vinyl ? 'VINYL ROOM' : 'THE LISTENING ROOM' }}</small></span>
+        <span class="room-brand">Heina<span>.</span><small>{{ vinyl ? 'VINYL ROOM' : 'THE LISTENING ROOM' }}</small></span>
       </div>
       <div class="room-header-actions">
         <button class="glass-control layout-toggle" :aria-label="vinyl ? '切换到耳机律动' : '切换到唱片机'" @click="setPreference('listeningRoomLayout', vinyl ? 'headphones' : 'vinyl')">{{ vinyl ? '耳机律动' : '唱片机' }}</button>
@@ -30,7 +30,7 @@
         <div v-else class="room-cover" :class="{ playing: player.playing }">
           <img v-if="imageUrl" :src="imageUrl" :alt="album.name + ' 专辑封面'" />
         </div>
-        <span class="room-cover-caption"><b>{{ album.name }}</b><span>{{ vinyl ? '33⅓ RPM' : 'FAZE UP' }} / {{ player.playing ? 'NOW PLAYING' : 'PAUSED' }}</span></span>
+        <span class="room-cover-caption"><b>{{ album.name }}</b><span>{{ vinyl ? '33⅓ RPM' : 'HEINA RADIO' }} / {{ player.playing ? 'NOW PLAYING' : 'PAUSED' }}</span></span>
       </div>
       <div ref="visualSide" class="room-visual-side" :class="{ 'glass-control': vinyl }">
         <component :is="vinyl ? 'div' : 'HeadphoneVisualizer'" class="room-playback" v-bind="vinyl ? {} : { active: showLyrics, light: roomTheme === 'light' }">

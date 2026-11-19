@@ -790,10 +790,9 @@
       </div>
 
       <div class="footer">
-        <p class="author"
-          >MADE BY
-          <a href="http://github.com/qier222" target="_blank">QIER222</a></p
-        >
+        <p class="author">Heina Radio · heinado<br />
+          基于 <a href="https://github.com/qier222/YesPlayMusic" target="_blank" rel="noopener noreferrer">YesPlayMusic</a> 二次开发
+        </p>
         <p class="version">v{{ version }}</p>
 
         <a

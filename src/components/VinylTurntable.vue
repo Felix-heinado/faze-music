@@ -5,7 +5,7 @@
       <div class="record">
         <div class="record-label">
           <img v-if="cover" :src="cover" alt="" />
-          <span v-else>FAZE.</span>
+          <span v-else>Heina.</span>
           <i class="record-spindle"></i>
         </div>
       </div>
@@ -20,7 +20,7 @@
     </div>
     <div class="record-sleeve">
       <img v-if="cover" :src="cover" :alt="album + ' 专辑封面'" />
-      <span v-else>FAZE.</span>
+      <span v-else>Heina.</span>
     </div>
   </div>
 </template>

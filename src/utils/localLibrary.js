@@ -10,7 +10,7 @@ export function cleanTrack(track) {
   };
 }
 export function validateLibrary(data) {
-  if (!data || data.format !== 'faze-music-library' || data.version !== 1 || !Array.isArray(data.history) || !Array.isArray(data.playlists)) throw new Error('请选择 Faze Music 导出的备份文件');
+  if (!data || data.format !== 'faze-music-library' || data.version !== 1 || !Array.isArray(data.history) || !Array.isArray(data.playlists)) throw new Error('请选择 Heina Radio 导出的备份文件');
   if (data.playlists.length > 100 || data.history.length > 200 || data.playlists.some(p => !p || !Array.isArray(p.tracks) || p.tracks.length > 2000) || data.history.some(item => !item)) throw new Error('备份内容超出支持范围');
   return {
     history: data.history.map(item => { const track = cleanTrack(item.track); return track ? { track, playedAt: Math.min(Date.now(), Number(item.playedAt) || 0) } : null; }).filter(Boolean),

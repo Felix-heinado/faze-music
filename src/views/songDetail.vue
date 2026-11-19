@@ -3,7 +3,7 @@
     <div class="detail-backdrop" :style="backgroundStyle" aria-hidden="true"></div>
     <div class="detail-shade" aria-hidden="true"></div>
     <div ref="scroll" class="detail-scroll">
-      <header class="detail-topbar"><button aria-label="返回上一页" @click="back">← <span>返回</span></button><router-link to="/">FAZE<span> / </span>SONG NOTES</router-link><button :disabled="!track" @click="openImmersive">沉浸播放 ↗</button></header>
+      <header class="detail-topbar"><button aria-label="返回上一页" @click="back">← <span>返回</span></button><router-link to="/">Heina<span> / </span>SONG NOTES</router-link><button :disabled="!track" @click="openImmersive">沉浸播放 ↗</button></header>
       <div v-if="loading && !track" class="detail-state" role="status">正在打开这首歌的故事…</div>
       <div v-else-if="error" class="detail-state" role="alert"><p>{{ error }}</p><button @click="load">重新加载 ↻</button></div>
       <template v-else-if="track">
@@ -36,7 +36,7 @@
           </section>
         </div>
         <SongReview :key="track.id" :track="track" />
-        <footer class="detail-footer"><span>FAZE UP · 每一首，都值得细听</span><router-link v-if="player.currentTrackID && !isCurrent" :to="'/song/'+player.currentTrackID">查看正在播放的歌曲 ↗</router-link></footer>
+        <footer class="detail-footer"><span>HEINA RADIO</span><router-link v-if="player.currentTrackID && !isCurrent" :to="'/song/'+player.currentTrackID">查看正在播放的歌曲 ↗</router-link></footer>
       </template>
     </div>
   </article>

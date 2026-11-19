@@ -1,7 +1,7 @@
 <template>
   <section class="review-model-settings" aria-label="AI 写评设置">
-    <div class="settings-intro"><h3>AI 写评设置</h3><p>默认使用 Faze 提供的写评额度，所有歌曲通用。也可以换成自己的服务，保存后下次继续使用。</p></div>
-    <label>额度来源 <select v-model="settings.credentialMode" aria-label="额度来源" :disabled="busy" @change="changed"><option value="shared">使用 Faze 默认额度</option><option value="personal">使用我的令牌</option></select></label>
+    <div class="settings-intro"><h3>AI 写评设置</h3><p>默认使用站点提供的写评额度，所有歌曲通用。也可以换成自己的服务，保存后下次继续使用。</p></div>
+    <label>额度来源 <select v-model="settings.credentialMode" aria-label="额度来源" :disabled="busy" @change="changed"><option value="shared">使用站点默认额度</option><option value="personal">使用我的令牌</option></select></label>
     <div v-if="settings.credentialMode === 'shared'" class="shared-summary"><p v-if="shared.available">当前默认：{{ sharedProvider }} · {{ shared.model }}</p><p v-else>{{ configError || '默认写评服务尚未配置，配置完成后即可直接使用。' }}</p><small>点击写评才使用额度；已有原评直接展示。</small></div>
     <template v-else>
       <div class="review-settings-grid">

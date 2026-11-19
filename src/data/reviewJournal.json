@@ -1,13 +1,13 @@
 [
   {
     "id": "R001",
-    "songId": null,
+    "songId": "1401537253",
     "albumId": "83054918",
     "recording": {
-      "title": "FLCL Progressive / Alternative (Music from the Series)",
+      "title": "Thank you, my twilight (Fool on cool version)",
       "artist": "the pillows",
       "album": "FLCL Progressive / Alternative (Music from the Series)",
-      "cover": "https://p3.music.126.net/bAjQPKEZ3kBdCj3IToCJGA==/109951164472603035.jpg"
+      "cover": "https://p4.music.126.net/bAjQPKEZ3kBdCj3IToCJGA==/109951164472603035.jpg"
     },
     "paragraphs": [
       "说到枕头那不得不提及FLCL了，与枕头如今另类摇滚风格的印象相对比以前的旧曲其实尝试了很多风格，除了枕头为动画写的曲目以外动漫中也安插了很多乐队旧曲，动漫主题也与乐队风格很贴合，都是以摇滚，青春，热血，成长为主题所创作，FLCL和枕头属于是相互成就了彼此，另外还有粉丝推荐的《LITTLE BUSTERS》同乐队专辑也很好听听"
@@ -16,19 +16,19 @@
       "R001"
     ],
     "scopeLabel": "专辑与乐队原评",
-    "sourceNote": "本人原评 · 截图可见片段",
-    "matchStatus": "context",
-    "matchNote": "已核对 the pillows 与黄色 FLCL 封面。顶栏同时显示其他歌曲，不能据此判断本页单曲。"
+    "sourceNote": "本人原评 · 截图可见片段 · 涉及 FLCL 原声、the pillows 及《LITTLE BUSTERS》",
+    "matchStatus": "recording",
+    "matchNote": "根据原作者辨认的进度条章节名“Thank You…”及 FLCL 原声专辑封面，匹配到该专辑唯一以此开头的曲目 Thank you, my twilight (Fool on cool version)。"
   },
   {
     "id": "R002",
-    "songId": null,
+    "songId": "2713981584",
     "albumId": "274707860",
     "recording": {
-      "title": "勇気",
+      "title": "ゴーゴースチーム",
       "artist": "betcover!!",
       "album": "勇気",
-      "cover": "https://p4.music.126.net/Ajjx1NutGc4X7BWVkiW5yw==/109951171287775655.jpg"
+      "cover": "https://p3.music.126.net/Ajjx1NutGc4X7BWVkiW5yw==/109951171287775655.jpg"
     },
     "paragraphs": [
       "一张爵士摇滚，前卫摇滚专辑，整专听下来会有碎片化叙事的感觉，在编曲中更多地加入爵士元素与摇滚达成巧妙地平衡，这首单曲有一段吉他solo就很有爵士即兴的感觉"
@@ -36,10 +36,10 @@
     "sourceIds": [
       "R002"
     ],
-    "scopeLabel": "专辑已确认 · 单曲待确认",
-    "sourceNote": "本人原评 · 截图可见片段",
-    "matchStatus": "context",
-    "matchNote": "封面与 2025 年 betcover!!《勇気》一致；截图没有当前歌名。顶栏“大人のくすり”属于相邻 GO!GO!7188 页面。"
+    "scopeLabel": "歌曲与专辑原评",
+    "sourceNote": "本人原评 · 截图可见片段 · 含《勇気》整专听感",
+    "matchStatus": "recording",
+    "matchNote": "根据原作者辨认的进度条片假名“ゴーゴー”及《勇気》封面，匹配到 betcover!! 该专辑唯一以此开头的曲目 ゴーゴースチーム。"
   },
   {
     "id": "R003",
@@ -80,7 +80,7 @@
     "scopeLabel": "专辑原评",
     "sourceNote": "本人原评 · 截图可见片段",
     "matchStatus": "context",
-    "matchNote": "已核对 GO!GO!7188《鬣》与封面。原文讨论整专，没有足够依据指定单曲。"
+    "matchNote": "封面与原文对应 GO!GO!7188 的《鬣》。相邻进度条出现专辑曲目“大人のくすり”，本条保留整专原评范围。"
   },
   {
     "id": "R005",
@@ -424,13 +424,13 @@
   },
   {
     "id": "R022",
-    "songId": null,
+    "songId": "40255645",
     "albumId": "3442241",
     "recording": {
-      "title": "Whenere",
+      "title": "Wallow",
       "artist": "Forsaken Autumn",
       "album": "Whenere",
-      "cover": "https://p3.music.126.net/QAMfRCUsLoPLsTvj1k1Vlw==/16596028509909219.jpg"
+      "cover": "https://p4.music.126.net/QAMfRCUsLoPLsTvj1k1Vlw==/16596028509909219.jpg"
     },
     "paragraphs": [
       "看封面就知道盯鞋味够足了，很好的一首国产盯鞋，大家有喜欢东京酒吐座和蘑菇帝国的，可以尝试一下，很对味的音墙"
@@ -438,10 +438,10 @@
     "sourceIds": [
       "R022"
     ],
-    "scopeLabel": "专辑已确认 · 单曲待确认",
+    "scopeLabel": "歌曲原评",
     "sourceNote": "本人原评 · 截图可见片段",
-    "matchStatus": "context",
-    "matchNote": "已核对 Forsaken Autumn《Whenere》的封面及六首曲目。截图无歌名或可对照歌词，不能仅凭音墙描述选曲。"
+    "matchStatus": "recording",
+    "matchNote": "截图的 Whenere 封面、2016-01-02、英文与 83 BPM 对应 Wallow。该专辑六首曲目里只有它的网易云详情为 83 BPM。"
   },
   {
     "id": "R023",
@@ -465,10 +465,10 @@
   },
   {
     "id": "R024",
-    "songId": null,
+    "songId": "2698773944",
     "albumId": "270129843",
     "recording": {
-      "title": "就是一种感觉",
+      "title": "Midnight Sowing",
       "artist": "Silly Function",
       "album": "就是一种感觉",
       "cover": "https://p4.music.126.net/xyKZkd8ShWX2roIix54ZoQ==/109951170883083681.jpg"
@@ -479,10 +479,10 @@
     "sourceIds": [
       "R024"
     ],
-    "scopeLabel": "专辑与乐队原评",
-    "sourceNote": "本人原评 · 截图可见片段",
-    "matchStatus": "context",
-    "matchNote": "已核对 Silly Function《就是一种感觉》封面及五首曲目；截图无当前歌名，乐队介绍不能确定单曲。"
+    "scopeLabel": "歌曲与乐队原评",
+    "sourceNote": "本人原评 · 截图可见片段 · 含乐队介绍",
+    "matchStatus": "recording",
+    "matchNote": "截图的《就是一种感觉》封面、2025-04-27、英文与 93 BPM 对应 Midnight Sowing。该专辑五首曲目里只有它同时符合语种和 BPM。"
   },
   {
     "id": "R025",
@@ -806,13 +806,13 @@
   },
   {
     "id": "R041",
-    "songId": null,
+    "songId": "22719342",
     "albumId": "2085453",
     "recording": {
-      "title": "勝訴ストリップ",
+      "title": "ギブス",
       "artist": "椎名林檎",
       "album": "勝訴ストリップ",
-      "cover": "https://p4.music.126.net/_dxT7aOEzme193MI-_ZTYA==/109951170517282364.jpg"
+      "cover": "https://p3.music.126.net/_dxT7aOEzme193MI-_ZTYA==/109951170517282364.jpg"
     },
     "paragraphs": [
       "噪音元素，失真吉他、爆裂鼓点、跳脱的电子音效，苹果的嘶吼，高饱和的失真音墙，混响的独特处理，赋予了这首单曲独特的生长感"
@@ -820,20 +820,20 @@
     "sourceIds": [
       "R041"
     ],
-    "scopeLabel": "专辑已确认 · 单曲待确认",
+    "scopeLabel": "歌曲原评",
     "sourceNote": "本人原评 · 截图可见片段",
-    "matchStatus": "context",
-    "matchNote": "已核对《勝訴ストリップ》花冠封面及十三首曲目。画面没有标题或歌词；嘶吼、噪音与 BPM 不能独立确定歌曲。"
+    "matchStatus": "recording",
+    "matchNote": "截图位于第十一期的开头，页面音乐标签为ギブス。《勝訴ストリップ》封面、2000-03-31、157 BPM 与ギブス一致。同专辑的依存症也标 157 BPM，因此以开头进度与音乐标签补足区分。"
   },
   {
     "id": "R042",
-    "songId": null,
+    "songId": "411500377",
     "albumId": "34678303",
     "recording": {
-      "title": "天声ジングル",
+      "title": "ケルベロス",
       "artist": "相対性理論",
       "album": "天声ジングル",
-      "cover": "https://p4.music.126.net/zyy2itCU1irhFNbjVbNSyA==/109951167864978522.jpg"
+      "cover": "https://p3.music.126.net/zyy2itCU1irhFNbjVbNSyA==/109951167864978522.jpg"
     },
     "paragraphs": [
       "整首吉他音色大多只用了轻音，在没有音墙的编曲下，贝斯的音色都被格外凸显出来了，少女感的音色搭配灵动的吉他点弦，总能把最硬核、最冷门的意象，用最轻盈可爱的方式拆解掉"
@@ -841,20 +841,20 @@
     "sourceIds": [
       "R042"
     ],
-    "scopeLabel": "专辑已确认 · 单曲待确认",
+    "scopeLabel": "歌曲原评",
     "sourceNote": "本人原评 · 截图可见片段",
-    "matchStatus": "context",
-    "matchNote": "已核对相対性理論《天声ジングル》与 NEW WORLD! 封面，目录十一首；画面没有当前标题或歌词。"
+    "matchStatus": "recording",
+    "matchNote": "截图的 NEW WORLD! 封面、专辑《天声ジングル》、2016-05-03 与 122 BPM 对应ケルベロス；专辑十一首曲目里只有它的网易云详情为 122 BPM。"
   },
   {
     "id": "R043",
-    "songId": null,
+    "songId": "16842857",
     "albumId": "1552066",
     "recording": {
-      "title": "Fever",
+      "title": "A Place Where You Belong",
       "artist": "Bullet for My Valentine",
       "album": "Fever",
-      "cover": "https://p3.music.126.net/E62bednn52NAZHLO0pfzIQ==/109951165991788585.jpg"
+      "cover": "https://p3.music.126.net/v3CD2VvPYvv9hTwS36VOlw==/109951165991931349.jpg"
     },
     "paragraphs": [
       "封面我采用了乐队其他专辑封面，因为这专封面估计有点放不出来，相比于其他金属音乐这首里的核嗓还是挺少的，就最后才有核嗓，前奏从轻音带点混响的音色再到失真，进入主歌后加入了木吉他，编曲在充满力量感的同时又略带一丝悲伤"
@@ -862,10 +862,10 @@
     "sourceIds": [
       "R043"
     ],
-    "scopeLabel": "专辑已确认 · 单曲待确认",
-    "sourceNote": "本人原评 · 截图可见片段",
-    "matchStatus": "context",
-    "matchNote": "截图资料写 Fever，正文明确借用 The Poison 封面。已查 Fever 十一首；仅靠木吉他和末段核嗓描述不能确认当前曲。",
+    "scopeLabel": "歌曲原评",
+    "sourceNote": "本人原评 · 截图可见片段 · 原图借用《The Poison》封面",
+    "matchStatus": "recording",
+    "matchNote": "截图详情写 Fever、2010-04-20、英语及 137 BPM，专辑十一首曲目里只有 A Place Where You Belong 对应该 BPM。原文说明使用了同乐队另一张专辑的封面。",
     "catalogNote": "封面沿用原截图借用的 The Poison；截图资料与正文所评专辑为 Fever。"
   },
   {
@@ -915,8 +915,8 @@
     "recording": {
       "title": "Disco Crimson",
       "artist": "CQ",
-      "album": "Communication,Cultural,Curiosity Quotient",
-      "cover": "https://p4.music.126.net/-fPLEZ_uLaShTveKxrptow==/109951170024324125.jpg"
+      "album": "Communication, Cultural, Curiosity Quotient",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/46/15/ba/4615ba24-112b-d3b1-b64f-7ea90c24be71/vjr3199_CQ_front.jpg/500x500bb.jpg"
     },
     "paragraphs": [
       "核心成员为东京酒吐座前成员，音乐风格一脉相承，可视为东京酒吐座的“延续版”，在保留自赏内核的同时，加入更多金属与实验元素，编曲更复杂、激烈。"
@@ -924,11 +924,15 @@
     "sourceIds": [
       "R046"
     ],
-    "scopeLabel": "歌曲已确认 · 原发行版本待确认",
+    "scopeLabel": "歌曲原评 · 2016 年原版",
     "sourceNote": "本人原评 · 截图可见片段",
     "matchStatus": "context",
-    "matchNote": "顶栏为 Disco Crimson，艺人为 CQ。现目录只找到 2024 Remastered，截图发行日期为 2016-11-02；暂不把原评绑定到重制版本。",
-    "catalogNote": "可核对的现目录为 2024 Remastered；原发行暂未绑定。"
+    "matchNote": "进度条章节“Disco Crimson”、CQ 封面及 2016-11-02 对应 Apple Music 的原版发行。",
+    "catalogNote": "网易云当前曲库提供的是 2024 年重制版。",
+    "recordingLink": {
+      "label": "在 Apple Music 打开 2016 年原版",
+      "url": "https://music.apple.com/jp/album/disco-crimson/1157850626?i=1157850959"
+    }
   },
   {
     "id": "R047",
@@ -1032,13 +1036,13 @@
   },
   {
     "id": "R052",
-    "songId": null,
+    "songId": "27674997",
     "albumId": "2657088",
     "recording": {
-      "title": "secret base ～君がくれたもの～12 years after special package",
-      "artist": "茅野愛衣",
+      "title": "secret base ~君がくれたもの~ (Summernoise Ver.)",
+      "artist": "茅野愛衣 / 戸松遥 / 早見沙織",
       "album": "secret base ～君がくれたもの～12 years after special package",
-      "cover": "https://p4.music.126.net/kb3r026XCvJ_maSSzWLOqw==/109951166198072262.jpg"
+      "cover": "https://p3.music.126.net/kb3r026XCvJ_maSSzWLOqw==/109951166198072262.jpg"
     },
     "paragraphs": [
       "我最喜欢的一个版本，相比于原版来说可能知名度不高但这首的编曲我感觉是最干净的一个版本，十分有其特点所在，在这一版中器乐编排以原声吉他的扫弦打底，后续加入器乐顺序是钢琴，鼓，电吉他，钢琴在以吉他扫弦下用单音点缀，后续加入的电吉他也是以次进行编排，在尾奏阶段用电吉他的音色代替了原版中陶笛的音色（原版中加入的陶笛编排太美了）。，最让我喜欢的是它在全程只使用原声吉他和鼓推进情绪的情况下还能做到与原版情绪平分秋色"
@@ -1046,10 +1050,10 @@
     "sourceIds": [
       "R052"
     ],
-    "scopeLabel": "专辑已确认 · 编曲版本待确认",
-    "sourceNote": "本人原评 · 截图可见片段",
-    "matchStatus": "context",
-    "matchNote": "专辑与日期对应 12 years after special package，含 10 years after、Memento mori、Summernoise、those dizzy days 四版；截图未显示版本名，并使用另选动画画面。"
+    "scopeLabel": "歌曲原评",
+    "sourceNote": "本人原评 · 截图可见片段 · 评论 Summernoise Ver. 的编曲",
+    "matchStatus": "recording",
+    "matchNote": "相邻章节截图可见 secret base；本图为 2013-08-28 的 12 years after special package，并显示歌词“どうしようもなく”与 67 BPM。同专辑四版共享该句，网易云只有 Summernoise Ver. 标 67 BPM，其余三版均为 66 BPM。"
   },
   {
     "id": "R053",
@@ -1133,13 +1137,13 @@
   },
   {
     "id": "R057",
-    "songId": null,
+    "songId": "22652526",
     "albumId": "2077067",
     "recording": {
-      "title": "THE GREATEST HITS",
+      "title": "Last Smile (extension mix)",
       "artist": "LOVE PSYCHEDELICO",
       "album": "THE GREATEST HITS",
-      "cover": "https://p3.music.126.net/5ldFRaXqUuOqXjnGbsZwIg==/109951167357607791.jpg"
+      "cover": "https://p4.music.126.net/5ldFRaXqUuOqXjnGbsZwIg==/109951167357607791.jpg"
     },
     "paragraphs": [
       "LOVE PSYCHEDELICO的风格融合之作，核心底色是日式摇滚，浓郁的乡村民谣底色，原声吉他的扫弦随性自然，没有传统摇滚的尖锐紧绷，编曲里藏着非常淡的迷幻氛围，混响处理得松弛又朦胧"
@@ -1147,20 +1151,20 @@
     "sourceIds": [
       "R057"
     ],
-    "scopeLabel": "专辑已确认 · 单曲待确认",
+    "scopeLabel": "歌曲原评",
     "sourceNote": "本人原评 · 截图可见片段",
-    "matchStatus": "context",
-    "matchNote": "封面为 THE GREATEST HITS，已查曲目。Last Smile (extension mix) 是候选；正文没有标题或歌词，不能把视频统一配乐标签当作当前页证据。"
+    "matchStatus": "recording",
+    "matchNote": "截图的 THE GREATEST HITS 黑白封面、2001-01-11、Remix 与 90 BPM 共同匹配 Last Smile (extension mix)。同期视频标签的 Naked New Mix 属于另一发行，网易云标 89 BPM。"
   },
   {
     "id": "R058",
-    "songId": null,
+    "songId": "1401722072",
     "albumId": "328430",
     "recording": {
-      "title": "Amateurs & Professionals",
+      "title": "I'll Take You Everywhere",
       "artist": "Penfold",
       "album": "Amateurs & Professionals",
-      "cover": "https://p3.music.126.net/ZuH3aWLJWyHt_IMZUSeIjA==/109951165264915096.jpg"
+      "cover": "https://p4.music.126.net/ZuH3aWLJWyHt_IMZUSeIjA==/109951165264915096.jpg"
     },
     "paragraphs": [
       "双吉他编排，一把铺着细碎的延音颗粒，另一把进行起伏的旋律，带着点原始的毛边感，没有过度修音的精致感。双吉他在爆发段直接把失真度拉满，两把琴从之前的缠绕状态完全舒展，用厚重的延音织出一整面没有缝隙的音墙"
@@ -1168,20 +1172,20 @@
     "sourceIds": [
       "R058"
     ],
-    "scopeLabel": "专辑已确认 · 单曲待确认",
+    "scopeLabel": "歌曲原评",
     "sourceNote": "本人原评 · 截图可见片段",
-    "matchStatus": "context",
-    "matchNote": "已核对 Penfold《Amateurs & Professionals》封面与七首曲目；截图不含歌名及歌词，双吉他描述不足以区分。"
+    "matchStatus": "recording",
+    "matchNote": "截图的 Amateurs & Professionals 封面、1998-01-01 专辑日期、英语与 107 BPM 对应 I’ll Take You Everywhere，该专辑七首中只有这一首标 107 BPM。"
   },
   {
     "id": "R059",
-    "songId": null,
+    "songId": "17088776",
     "albumId": "1575024",
     "recording": {
-      "title": "Songs About Leaving",
+      "title": "September Come Take This Heart Away",
       "artist": "Carissa's Wierd",
       "album": "Songs About Leaving",
-      "cover": "https://p3.music.126.net/O8OlnzA3rwRKWNsDizKB9A==/109951173485490431.jpg"
+      "cover": "https://p4.music.126.net/O8OlnzA3rwRKWNsDizKB9A==/109951173485490431.jpg"
     },
     "paragraphs": [
       "以提琴作为核心骨架，搭配木吉他式音色，以细碎的钢琴点缀，没有激烈的爆发，却把慢核音乐里那种克制又绵长的悲伤藏进了每一段旋律里"
@@ -1189,20 +1193,20 @@
     "sourceIds": [
       "R059"
     ],
-    "scopeLabel": "专辑已确认 · 单曲待确认",
+    "scopeLabel": "歌曲原评",
     "sourceNote": "本人原评 · 截图可见片段",
-    "matchStatus": "context",
-    "matchNote": "已核对 Carissa’s Wierd《Songs About Leaving》封面与十二首曲目；截图只有编曲评价，无法由提琴、钢琴描述确定单曲。"
+    "matchStatus": "recording",
+    "matchNote": "截图的 Songs About Leaving 封面、2002-08-06、英语与 77 BPM 对应 September Come Take This Heart Away，该专辑十二首中只有这一首标 77 BPM。"
   },
   {
     "id": "R060",
-    "songId": null,
-    "albumId": "145584573",
+    "songId": "26098884",
+    "albumId": "2386893",
     "recording": {
-      "title": "ならば、意味から解放された響きは「音」世界の深淵を語る。",
+      "title": "欲は全ての言葉を話し、全ての役を演じ、無欲者すら『演』ずる。",
       "artist": "té",
-      "album": "ならば、意味から解放された響きは「音」世界の深淵を語る。",
-      "cover": "https://p3.music.126.net/qtjcu6MAJ_9Apqubv2kszQ==/109951167478587481.jpg"
+      "album": "ならば、意味から解放された響きは『音』の世界の深淵を語る。",
+      "cover": "https://p4.music.126.net/uv0_pwsOxI2sFiEC13ALFw==/2299078813703129.jpg"
     },
     "paragraphs": [
       "作为一首纯器乐曲，它把数学摇滚的复杂切分节奏和后摇滚的动态爆发完美融合，té刻意抽离了人声，把所有解读空间完全交给器乐本身，超长哲学曲名不是噱头更像一场用器乐完成的小型哲学实验，让你在复杂精巧的律动里，撞见自己藏在最深处的、正在\"表演\"的欲望。"
@@ -1210,10 +1214,10 @@
     "sourceIds": [
       "R060"
     ],
-    "scopeLabel": "专辑已确认 · 单曲待确认",
+    "scopeLabel": "歌曲原评",
     "sourceNote": "本人原评 · 截图可见片段",
-    "matchStatus": "context",
-    "matchNote": "已核对 té 专辑封面，并比较两套目录。原文“表演”的欲望使“欲は全ての言葉を話し…”成为候选，但没有可见歌名或歌词，保留待确认。"
+    "matchStatus": "recording",
+    "matchNote": "截图的绿色横条封面、2005-01-01、纯音乐、82 BPM 对应网易云 2386893 版。该版三首标 82 BPM，原文同时点出长标题、“表演”与“欲望”，对应以“欲”开头并突出『演』的曲目。"
   },
   {
     "id": "R061",
@@ -1257,13 +1261,13 @@
   },
   {
     "id": "R063",
-    "songId": null,
+    "songId": "1451729560",
     "albumId": "87659106",
     "recording": {
-      "title": "エミュレーション",
+      "title": "エミュレーション (mode:totonee)",
       "artist": "stargaze shelter",
       "album": "emulation",
-      "cover": "https://p4.music.126.net/Npu-fq7g63BbaoEu6OAClA==/109951167940867778.jpg"
+      "cover": "https://p3.music.126.net/Npu-fq7g63BbaoEu6OAClA==/109951167940867778.jpg"
     },
     "paragraphs": [
       "stargaze shelter把梦幻的朦胧感揉到日系摇滚中，让你在声场里伸手就能触碰到平行时空里没做完的那场旧梦。这首作品最动人的地方，是它用日系音乐独有的细腻质感，接住了每个藏在心底的、关于“未完成”的柔软执念。"
@@ -1271,10 +1275,10 @@
     "sourceIds": [
       "R063"
     ],
-    "scopeLabel": "歌曲已确认 · 人声版本待确认",
-    "sourceNote": "本人原评 · 截图可见片段",
-    "matchStatus": "context",
-    "matchNote": "顶栏为エミュレーション，专辑 emulation。同专辑含 mode:totonee、mode:星宮とと 与 n Remix；画面未显示后缀，没有歌词时序可区分。"
+    "scopeLabel": "歌曲原评",
+    "sourceNote": "本人原评 · 截图可见片段 · mode:totonee 版",
+    "matchStatus": "recording",
+    "matchNote": "本页和相邻截图的进度章节显示エミュレーション。本图 emulation 封面、2020-03-01、73 BPM 对应 mode:totonee；同专辑 mode:星宮とと 与 n Remix 在网易云分别标 148 和 75 BPM。"
   },
   {
     "id": "R064",
@@ -1698,10 +1702,10 @@
   },
   {
     "id": "R085",
-    "songId": null,
+    "songId": "406300343",
     "albumId": "34549491",
     "recording": {
-      "title": "Hype - E.P. + REMIXES",
+      "title": "Morning glow - Bloc Party vs CoPilots remix",
       "artist": "Heavenstamp",
       "album": "Hype - E.P. + REMIXES",
       "cover": "https://p3.music.126.net/GNyPvAOsuKuGFcYz_8Yt_Q==/109951167230916769.jpg"
@@ -1712,10 +1716,10 @@
     "sourceIds": [
       "R085"
     ],
-    "scopeLabel": "专辑已确认 · 单曲与混音待确认",
-    "sourceNote": "本人原评 · 截图可见片段",
-    "matchStatus": "context",
-    "matchNote": "已核对 Heavenstamp《Hype - E.P. + REMIXES》与七首曲目，含三首混音；截图没有标题或歌词，晨光意象不足以确认 Morning glow。"
+    "scopeLabel": "歌曲原评",
+    "sourceNote": "本人原评 · 截图可见片段 · Bloc Party vs CoPilots remix",
+    "matchStatus": "recording",
+    "matchNote": "截图的 Hype - E.P. + REMIXES 红色封面、2016-05-25、Remix 与 103 BPM 对应 Morning glow - Bloc Party vs CoPilots remix。同专辑另外两首混音分别为 125 和 130 BPM；同名非混音的 103 BPM 来自另一个目录，发行版本也不同。"
   },
   {
     "id": "R086",
@@ -1999,10 +2003,10 @@
   },
   {
     "id": "R100",
-    "songId": null,
+    "songId": "414691986",
     "albumId": "34700794",
     "recording": {
-      "title": "story",
+      "title": "light",
       "artist": "jizue",
       "album": "story",
       "cover": "https://p3.music.126.net/GuONlwktEbNcYBTI9GMAcA==/3413983606583133.jpg"
@@ -2013,10 +2017,10 @@
     "sourceIds": [
       "R100"
     ],
-    "scopeLabel": "专辑已确认 · 单曲待确认",
+    "scopeLabel": "歌曲原评",
     "sourceNote": "本人原评 · 截图可见片段",
-    "matchStatus": "context",
-    "matchNote": "已核对 jizue《story》红色封面与十一首曲目。画面写“此段纯音乐”，没有歌名，钢琴、声乐描述不能唯一定位。"
+    "matchStatus": "recording",
+    "matchNote": "截图的 story 红色封面、2016-05-25、日语及 130 BPM 对应 light。该专辑十一首中只有这首标 130 BPM，原文也提及声乐；截图的“此段纯音乐”描述当时播放的片段。"
   },
   {
     "id": "R101",

@@ -1,130 +1,30 @@
 {
   "totalFragments": 107,
-  "boundRecordings": 89,
-  "boundFragments": 90,
-  "contextFragments": 17,
+  "boundRecordings": 104,
+  "boundFragments": 105,
+  "contextFragments": 2,
   "visibleFragments": 107,
   "remainingFragments": [
-    {
-      "sample": "R001",
-      "scope": "专辑与乐队原评",
-      "artist": "the pillows",
-      "album": "FLCL Progressive / Alternative (Music from the Series)",
-      "reason": "已核对 the pillows 与黄色 FLCL 封面。顶栏同时显示其他歌曲，不能据此判断本页单曲。"
-    },
-    {
-      "sample": "R002",
-      "scope": "专辑已确认 · 单曲待确认",
-      "artist": "betcover!!",
-      "album": "勇気",
-      "reason": "封面与 2025 年 betcover!!《勇気》一致；截图没有当前歌名。顶栏“大人のくすり”属于相邻 GO!GO!7188 页面。"
-    },
     {
       "sample": "R004",
       "scope": "专辑原评",
       "artist": "GO!GO!7188",
       "album": "鬣",
-      "reason": "已核对 GO!GO!7188《鬣》与封面。原文讨论整专，没有足够依据指定单曲。"
-    },
-    {
-      "sample": "R022",
-      "scope": "专辑已确认 · 单曲待确认",
-      "artist": "Forsaken Autumn",
-      "album": "Whenere",
-      "reason": "已核对 Forsaken Autumn《Whenere》的封面及六首曲目。截图无歌名或可对照歌词，不能仅凭音墙描述选曲。"
-    },
-    {
-      "sample": "R024",
-      "scope": "专辑与乐队原评",
-      "artist": "Silly Function",
-      "album": "就是一种感觉",
-      "reason": "已核对 Silly Function《就是一种感觉》封面及五首曲目；截图无当前歌名，乐队介绍不能确定单曲。"
-    },
-    {
-      "sample": "R041",
-      "scope": "专辑已确认 · 单曲待确认",
-      "artist": "椎名林檎",
-      "album": "勝訴ストリップ",
-      "reason": "已核对《勝訴ストリップ》花冠封面及十三首曲目。画面没有标题或歌词；嘶吼、噪音与 BPM 不能独立确定歌曲。"
-    },
-    {
-      "sample": "R042",
-      "scope": "专辑已确认 · 单曲待确认",
-      "artist": "相対性理論",
-      "album": "天声ジングル",
-      "reason": "已核对相対性理論《天声ジングル》与 NEW WORLD! 封面，目录十一首；画面没有当前标题或歌词。"
-    },
-    {
-      "sample": "R043",
-      "scope": "专辑已确认 · 单曲待确认",
-      "artist": "Bullet for My Valentine",
-      "album": "Fever",
-      "reason": "截图资料写 Fever，正文明确借用 The Poison 封面。已查 Fever 十一首；仅靠木吉他和末段核嗓描述不能确认当前曲。"
+      "reason": "封面与原文对应 GO!GO!7188 的《鬣》。相邻进度条出现专辑曲目“大人のくすり”，本条保留整专原评范围。"
     },
     {
       "sample": "R046",
-      "scope": "歌曲已确认 · 原发行版本待确认",
+      "scope": "歌曲原评 · 2016 年原版",
       "artist": "CQ",
-      "album": "Communication,Cultural,Curiosity Quotient",
-      "reason": "顶栏为 Disco Crimson，艺人为 CQ。现目录只找到 2024 Remastered，截图发行日期为 2016-11-02；暂不把原评绑定到重制版本。"
-    },
-    {
-      "sample": "R052",
-      "scope": "专辑已确认 · 编曲版本待确认",
-      "artist": "茅野愛衣",
-      "album": "secret base ～君がくれたもの～12 years after special package",
-      "reason": "专辑与日期对应 12 years after special package，含 10 years after、Memento mori、Summernoise、those dizzy days 四版；截图未显示版本名，并使用另选动画画面。"
-    },
-    {
-      "sample": "R057",
-      "scope": "专辑已确认 · 单曲待确认",
-      "artist": "LOVE PSYCHEDELICO",
-      "album": "THE GREATEST HITS",
-      "reason": "封面为 THE GREATEST HITS，已查曲目。Last Smile (extension mix) 是候选；正文没有标题或歌词，不能把视频统一配乐标签当作当前页证据。"
-    },
-    {
-      "sample": "R058",
-      "scope": "专辑已确认 · 单曲待确认",
-      "artist": "Penfold",
-      "album": "Amateurs & Professionals",
-      "reason": "已核对 Penfold《Amateurs & Professionals》封面与七首曲目；截图不含歌名及歌词，双吉他描述不足以区分。"
-    },
-    {
-      "sample": "R059",
-      "scope": "专辑已确认 · 单曲待确认",
-      "artist": "Carissa's Wierd",
-      "album": "Songs About Leaving",
-      "reason": "已核对 Carissa’s Wierd《Songs About Leaving》封面与十二首曲目；截图只有编曲评价，无法由提琴、钢琴描述确定单曲。"
-    },
-    {
-      "sample": "R060",
-      "scope": "专辑已确认 · 单曲待确认",
-      "artist": "té",
-      "album": "ならば、意味から解放された響きは「音」世界の深淵を語る。",
-      "reason": "已核对 té 专辑封面，并比较两套目录。原文“表演”的欲望使“欲は全ての言葉を話し…”成为候选，但没有可见歌名或歌词，保留待确认。"
-    },
-    {
-      "sample": "R063",
-      "scope": "歌曲已确认 · 人声版本待确认",
-      "artist": "stargaze shelter",
-      "album": "emulation",
-      "reason": "顶栏为エミュレーション，专辑 emulation。同专辑含 mode:totonee、mode:星宮とと 与 n Remix；画面未显示后缀，没有歌词时序可区分。"
-    },
-    {
-      "sample": "R085",
-      "scope": "专辑已确认 · 单曲与混音待确认",
-      "artist": "Heavenstamp",
-      "album": "Hype - E.P. + REMIXES",
-      "reason": "已核对 Heavenstamp《Hype - E.P. + REMIXES》与七首曲目，含三首混音；截图没有标题或歌词，晨光意象不足以确认 Morning glow。"
-    },
-    {
-      "sample": "R100",
-      "scope": "专辑已确认 · 单曲待确认",
-      "artist": "jizue",
-      "album": "story",
-      "reason": "已核对 jizue《story》红色封面与十一首曲目。画面写“此段纯音乐”，没有歌名，钢琴、声乐描述不能唯一定位。"
+      "album": "Communication, Cultural, Curiosity Quotient",
+      "reason": "进度条章节“Disco Crimson”、CQ 封面及 2016-11-02 对应 Apple Music 的原版发行。",
+      "recordingLink": {
+        "label": "在 Apple Music 打开 2016 年原版",
+        "url": "https://music.apple.com/jp/album/disco-crimson/1157850626?i=1157850959"
+      },
+      "catalogNote": "网易云当前曲库提供的是 2024 年重制版。"
     }
   ],
   "originalTextIntegrity": "All 107 public journal fragments exactly match corpus raw_text; distinct passages on the same recording remain separately attributed.",
-  "versionPolicy": "Ambiguous mixes, vocal modes, remasters and unknown tracks are readable as context, without a guessed song binding."
+  "versionPolicy": "Album originals stay attached to the album. If a recording is verified outside NetEase, its original is linked to the matching edition without assigning a mismatched NetEase recording."
 }

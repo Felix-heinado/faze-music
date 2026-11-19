@@ -21,9 +21,13 @@ test('originals require exact recording ID, title, artists and album; alternate 
     assert.equal(originalForTrack({ ...track, ar: [{ id: '1' }] }, catalog), null);
     assert.equal(originalForTrack({ ...track, al: { id: '1' } }, catalog), null);
   }
-  assert.equal(Object.keys(catalog).length, 89);
+  assert.equal(Object.keys(catalog).length, 104);
   assert.equal(catalog['26405129'].recording.artist, 'きのこ帝国');
   assert.equal(catalog['22639122'].recording.title, 'fog');
+  assert.equal(journal.find(e => e.id === 'R001').songId, '1401537253');
+  assert.equal(catalog['1401537253'].match.title, 'Thank you, my twilight (Fool on cool version)');
+  assert.equal(journal.find(e => e.id === 'R002').songId, '2713981584');
+  assert.equal(catalog['2713981584'].match.title, 'ゴーゴースチーム');
 });
 
 test('all 107 source fragments remain readable and byte-identical, including context and same-song passages', () => {
@@ -35,19 +39,29 @@ test('all 107 source fragments remain readable and byte-identical, including con
     if (entry.songId) assert.ok(catalog[entry.songId].sourceIds.includes(entry.id));
     else assert.equal(entry.matchStatus, 'context');
   }
-  assert.equal(journal.filter(e => e.songId).length, 90);
-  assert.equal(journal.filter(e => !e.songId).length, 17);
+  assert.equal(journal.filter(e => e.songId).length, 105);
+  assert.equal(journal.filter(e => !e.songId).length, 2);
   const duplicates = catalog['571330'];
   assert.deepEqual(duplicates.sourceIds, ['R038', 'R073']);
   assert.equal(duplicates.passages.length, 2);
   for (const passage of duplicates.passages) assert.deepEqual(passage.paragraphs, journal.find(e => e.id === passage.sourceIds[0]).paragraphs);
 });
 
-test('uncertain mixes are context only, while lyrics and artwork distinguish verified editions', () => {
-  for (const id of ['R046', 'R052', 'R063', 'R085']) {
-    const entry = journal.find(e => e.id === id);
-    assert.equal(entry.songId, null, id);
-    assert.match(entry.matchNote, /版本|Remastered|混音|四版|mode:/);
+test('chapter labels, cover, release and BPM distinguish verified editions', () => {
+  const cq = journal.find(e => e.id === 'R046');
+  assert.equal(cq.songId, null);
+  assert.match(cq.matchNote, /2016-11-02/);
+  assert.equal(cq.recordingLink.url, 'https://music.apple.com/jp/album/disco-crimson/1157850626?i=1157850959');
+  assert.equal(catalog['2634254489'], undefined); // Different remaster.
+  assert.equal(journal.find(e => e.id === 'R004').songId, null); // Album original.
+  for (const [id, songId, label] of [
+    ['R052', '27674997', 'Summernoise Ver.'],
+    ['R057', '22652526', 'extension mix'],
+    ['R063', '1451729560', 'mode:totonee'],
+    ['R085', '406300343', 'Bloc Party vs CoPilots remix'],
+  ]) {
+    assert.equal(journal.find(e => e.id === id).songId, songId);
+    assert.ok(catalog[songId].match.title.includes(label));
   }
   assert.equal(catalog['838459'].match.albumId, '83367'); // Adult album version of 修羅場.
   assert.equal(catalog['1963704575'].match.albumId, '148053669'); // White three-person soundtrack cover.

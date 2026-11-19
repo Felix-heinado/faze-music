@@ -4,9 +4,9 @@
       <Win32Titlebar v-if="enableWin32Titlebar" />
       <LinuxTitlebar v-if="enableLinuxTitlebar" />
       <div class="navigation-buttons">
-        <router-link to="/" class="faze-wordmark" aria-label="Faze Music 首页">
-          <img src="/faze-mark.svg" alt="" />
-          <span>FAZE<span class="faze-wordmark-dot">.</span></span>
+        <router-link to="/" class="faze-wordmark" aria-label="Heina Radio 首页">
+          <img src="/heina-mark.svg" alt="" />
+          <span>Heina<span class="faze-wordmark-dot">.</span></span>
         </router-link>
         <button-icon @click.native="go('back')"
           ><svg-icon icon-class="arrow-left"
@@ -117,7 +117,7 @@ export default {
     avatarUrl() {
       return this.data?.user?.avatarUrl && this.isLooseLoggedIn
         ? `${this.data?.user?.avatarUrl}?param=512y512`
-        : '/faze-mark.svg';
+        : '/heina-mark.svg';
     },
     hasCustomTitlebar() {
       return this.enableWin32Titlebar || this.enableLinuxTitlebar;

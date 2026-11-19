@@ -2,13 +2,13 @@
   <div class="home">
     <section class="faze-hero">
       <div>
-        <div class="eyebrow">FAZE MUSIC / VOL. 01</div>
+        <div class="eyebrow">HEINA RADIO</div>
         <h1>把世界，调到你的频率。</h1>
         <p>发现下一首心动。让喜欢的音乐，陪你过好每一刻。</p>
       </div>
       <div class="hero-action">
         <router-link to="/explore">探索音乐 ↗</router-link>
-        <span>MADE FOR LISTENING · BY FAZE UP</span>
+        <span>BY HEINADO</span>
       </div>
     </section>
     <div v-if="loadError" class="api-error">{{ loadError }} <button @click="loadData">重新加载</button></div>
@@ -77,7 +77,7 @@
         :image-size="1024"
       />
     </div>
-    <footer class="faze-credit">Faze Music · Faze up<br />基于 <a href="https://github.com/qier222/YesPlayMusic" target="_blank" rel="noreferrer">YesPlayMusic</a> 二次开发 · <a href="/THIRD_PARTY_NOTICES.md" target="_blank">开源说明</a></footer>
+    <footer class="faze-credit">Heina Radio · heinado<br />基于 <a href="https://github.com/qier222/YesPlayMusic" target="_blank" rel="noreferrer">YesPlayMusic</a> 二次开发 · <a href="/THIRD_PARTY_NOTICES.md" target="_blank">开源说明</a></footer>
   </div>
 </template>
 

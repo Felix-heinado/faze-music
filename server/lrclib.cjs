@@ -24,7 +24,7 @@ function createLrclibLookup(api, fetcher = fetch) {
       duration: String(Math.round(track.dt / 1000)),
     });
     const response = await fetcher('https://lrclib.net/api/get?' + params, {
-      headers: { 'User-Agent': 'Faze Music (https://github.com/Felix-heinado/faze-music)' },
+      headers: { 'User-Agent': 'Heina Radio (https://github.com/Felix-heinado/faze-music)' },
       signal: AbortSignal.timeout(5500),
       redirect: 'error',
     });

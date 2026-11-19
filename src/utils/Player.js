@@ -44,8 +44,8 @@ const excludeSaveKeys = [
 
 function setTitle(track) {
   document.title = track
-    ? `${track.name} · ${track.ar[0].name} - Faze Music`
-    : 'Faze Music';
+    ? `${track.name} · ${track.ar[0].name} - Heina Radio`
+    : 'Heina Radio';
   if (isCreateTray) {
     ipcRenderer?.send('updateTrayTooltip', document.title);
   }
