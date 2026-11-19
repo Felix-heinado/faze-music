@@ -3,8 +3,8 @@
     <div class="review-heading"><h2>关于这首歌<span> / LINER NOTES</span></h2><small>{{ label }}</small></div>
     <template v-if="review && !editing">
       <h3 v-if="review.title">{{ review.title }}</h3>
-      <div class="review-body"><p v-for="(paragraph,index) in review.paragraphs" :key="index">{{ paragraph }}</p></div>
-      <p class="review-source">{{ sourceLabel }}</p>
+      <div class="review-body"><template v-if="review === original && original.passages"><div v-for="passage in original.passages" :key="passage.sourceIds.join('-')" class="review-passage"><p v-for="(paragraph,index) in passage.paragraphs" :key="index">{{ paragraph }}</p><p class="review-source">{{ passage.sourceNote }} · {{ passage.sourceIds.join(' / ') }}</p></div></template><template v-else><p v-for="(paragraph,index) in review.paragraphs" :key="index">{{ paragraph }}</p></template></div>
+      <p v-if="!(review === original && original.passages)" class="review-source">{{ sourceLabel }}</p>
     </template>
     <div v-else-if="!editing" class="review-pending"><span class="review-mark" aria-hidden="true">“</span><div><p>「{{ track.name }}」的听后记，留在这里。</p><small>从一句听感开始，也可以按我的文风起草。</small></div></div>
 
@@ -42,11 +42,13 @@
       <span v-if="review">{{ original && review === original ? '原文保留，随时细听。' : '仅保存在此浏览器 · 可以继续修改' }}</span><span v-else>每一首，都有自己的话要说。</span>
       <div><button v-if="saved && original" :disabled="busy || editing" @click="restore">恢复原评</button><button v-else-if="saved" :disabled="busy || editing" @click="remove">移除草稿</button><button v-if="review" @click="exportReview">导出这篇</button><router-link to="/notes">原评选集 ↗</router-link></div>
     </div>
+    <div v-if="albumNotes.length" class="album-notes"><h3>同专辑的原评片段</h3><p>这些原评已确认专辑，具体曲目或版本仍待核对。</p><router-link v-for="note in albumNotes" :key="note.id" :to="'/notes/'+note.id">{{ note.recording.title }} · {{ note.id }} ↗</router-link></div>
   </section>
 </template>
 
 <script>
 import { songReviews } from '@/data/songReviews';
+import journal from '@/data/reviewJournal.json';
 import { originalForTrack, readNote, writeNote, reviewProviders, readModelSettings, saveModelSettings, modelKey, reviewRequest, validNote } from '@/utils/reviews';
 export default {
   name: 'SongReview',
@@ -56,6 +58,7 @@ export default {
   computed: {
     id() { return String(this.track.id); },
     original() { return originalForTrack(this.track, songReviews); },
+    albumNotes() { return journal.filter(e => !e.songId && e.albumId && e.albumId === String(this.track.al?.id)); },
     review() { return this.unsaved || this.saved || this.original; },
     busy() { return this.generating || this.loadingModels; },
     provider() { return this.providers.find(p => p.id === this.settings.provider) || this.providers[0]; },
@@ -126,6 +129,7 @@ export default {
 .detail-review { max-width:1240px;margin:30px auto 0;padding:26px 0 18px;border-top:1px solid #ffffff33;color:#f7f5f0; }
 .review-heading { display:flex;align-items:center;justify-content:space-between;gap:20px; }h2 { font-size:17px;font-weight:500;margin:0; }h2 span { font-size:9px;letter-spacing:2px;margin-left:10px;opacity:.4; }.review-heading>small { font-size:10px;color:#ddd8ce; }h3 { font-size:22px;margin:25px 0 15px; }
 .review-body { max-width:100ch; }.review-body p { font-size:16px;line-height:2;white-space:pre-line;overflow-wrap:anywhere;margin:22px 0 12px; }.review-source { font-size:11px;color:#c3bdb3;line-height:1.8; }
+.review-body .review-source { font-size:11px;line-height:1.8;margin:10px 0 20px; }.review-passage+.review-passage { border-top:1px solid #ffffff22;margin-top:25px;padding-top:4px; }.album-notes { border-top:1px solid #ffffff25;padding-top:8px;margin-top:25px; }.album-notes h3 { font-size:15px; }.album-notes p,.album-notes a { font-size:12px;line-height:1.8;color:#d0c9bf; }.album-notes a { display:block;margin:10px 0; }
 .review-pending { display:flex;align-items:center;gap:22px;padding:20px 0 8px; }.review-mark { font:70px Georgia,serif;color:#ffffff33;height:55px; }.review-pending p { font-size:16px;line-height:1.7;margin:0 0 7px; }.review-pending small { font-size:12px;color:#bfbcb5; }
 button,a { color:inherit;cursor:pointer; }button:disabled { opacity:.45;cursor:default; }button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible { outline:2px solid #f3e2cf;outline-offset:4px; }
 .review-toolbar { display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:20px; }.review-toolbar button,.review-toolbar a { font-size:12px;line-height:1.6;min-height:36px; }.review-toolbar .review-primary { border:1px solid #e9e2d3a0;border-radius:24px;padding:9px 18px;background:#f5eddd12; }.review-primary span { margin-left:10px; }.settings-toggle { margin-left:auto; }

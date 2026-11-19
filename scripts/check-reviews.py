@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 import json, os
 
 site = os.environ.get('FAZE_TEST_URL', 'http://127.0.0.1:3001')
-out = Path('../artifacts/faze-music/reviews-integration'); out.mkdir(parents=True, exist_ok=True)
+out = Path('../artifacts/faze-music/reviews-matching'); out.mkdir(parents=True, exist_ok=True)
 report = {'checks': [], 'errors': [], 'model_calls': 'browser fixtures; no real model token used'}
 
 with sync_playwright() as p:
@@ -51,7 +51,26 @@ with sync_playwright() as p:
             page.evaluate('document.querySelector("#app").__vue__.$router.push("/notes")')
         page.locator('.notes-page').wait_for(timeout=40000)
         page.wait_for_function('[...document.querySelectorAll(".note-card img")].slice(0,4).every(i=>i.complete&&i.naturalWidth>0)', timeout=35000)
-        check('original collection lists 55 verified recordings', page.locator('.note-card').count() == 55)
+        check('original collection exposes all 107 source fragments', page.locator('.note-card').count() == 107)
+        page.get_by_role('button', name='专辑与待确认曲目 · 17', exact=True).click()
+        check('all 17 contextual originals stay readable without guessed song links', page.locator('.note-card').count() == 17 and page.locator('.note-card[href*="/song/"]').count() == 0)
+        page.get_by_role('searchbox', name='搜索原评').fill('R052')
+        page.locator('.note-card').click()
+        page.locator('.original-note').wait_for()
+        check('secret base keeps full original and states four-version ambiguity', '我最喜欢的一个版本' in page.locator('.original-prose').inner_text() and '四版' in page.locator('.match-note').inner_text())
+        page.reload(wait_until='domcontentloaded')
+        page.locator('.original-note').wait_for()
+        check('context original supports reload and links only to confirmed album', page.locator('a[href="#/album/2657088"]').count() == 1 and page.locator('.original-note a[href*="/song/"]').count() == 0)
+        page.get_by_role('link', name='← 原评选集', exact=True).click()
+        page.locator('.notes-page').wait_for()
+        page.get_by_role('button', name='歌曲原评 · 90', exact=True).click()
+        check('recording filter counts fragments independently from 89 recordings', page.locator('.note-card').count() == 90 and '89' in page.locator('.notes-count').inner_text())
+        page.get_by_role('button', name='全部原评 · 107', exact=True).click()
+        go(571330)
+        page.locator('.review-passage').first.wait_for(timeout=45000)
+        check('two LET IT OUT originals remain separately attributed', page.locator('.review-passage').count() == 2 and 'R038' in page.locator('.review-passage').first.inner_text() and 'R073' in page.locator('.review-passage').last.inner_text())
+        page.evaluate('document.querySelector("#app").__vue__.$router.push("/notes")')
+        page.locator('.notes-page').wait_for()
         page.screenshot(path=str(out / ('public-collection.png' if site.startswith('https') else 'collection-desktop.png')))
         page.get_by_role('searchbox', name='搜索原评').fill('two moons')
         check('collection search narrows to the actual song', page.locator('.note-card').count() == 1)
@@ -135,6 +154,16 @@ with sync_playwright() as p:
         page.locator('.notes-page').wait_for()
         check('mobile collection fits viewport', page.locator('.notes-page').evaluate('(e)=>e.scrollWidth<=e.clientWidth+1'))
         page.screenshot(path=str(out / ('public-collection-mobile.png' if site.startswith('https') else 'collection-mobile.png')))
+        page.evaluate('document.querySelector("#app").__vue__.$router.push("/notes/R052")')
+        page.locator('.original-note').wait_for()
+        for width, height in [(360,667), (390,844), (844,390)]:
+            page.set_viewport_size({'width':width,'height':height})
+            check(f'context original fits {width}x{height}', page.locator('.original-note').evaluate('(e)=>e.scrollWidth<=e.clientWidth+1'))
+        page.set_viewport_size({'width':390,'height':844})
+        page.screenshot(path=str(out / ('public-context-mobile.png' if site.startswith('https') else 'context-mobile.png')), full_page=True)
+        page.evaluate('document.querySelector("#app").__vue__.$router.push("/song/22719348")')
+        page.locator('.album-notes').wait_for(timeout=45000)
+        check('unresolved song context is discoverable without becoming current-song original', page.locator('.review-pending').count() == 1 and page.locator('.album-notes a[href="#/notes/R041"]').count() == 1)
         check('no uncaught browser errors', not report['errors'])
     except Exception as error:
         report['failure'] = str(error)

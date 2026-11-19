@@ -2,11 +2,14 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { originalForTrack, writeNote, readNote, readModelSettings, saveModelSettings, modelKey, parseGeneratedReview } from '../src/utils/reviews.js';
 const require = createRequire(import.meta.url);
 const { registerReviewRoutes, validateInput, lyricText, buildMessages, parseReview, outputText, upstream } = require('../server/reviews.cjs');
 const express = require('express');
 const catalog = JSON.parse(await readFile(new URL('../src/data/originalReviews.json', import.meta.url), 'utf8'));
+const journal = JSON.parse(await readFile(new URL('../src/data/reviewJournal.json', import.meta.url), 'utf8'));
+const audit = JSON.parse(await readFile(new URL('../docs/review-fragment-audit.json', import.meta.url), 'utf8'));
 const store = () => { const data = new Map(); return { getItem: key => data.get(key), setItem: (key, value) => data.set(key, value), data }; };
 
 test('originals require exact recording ID, title, artists and album; alternate versions stay separate', () => {
@@ -18,9 +21,39 @@ test('originals require exact recording ID, title, artists and album; alternate 
     assert.equal(originalForTrack({ ...track, ar: [{ id: '1' }] }, catalog), null);
     assert.equal(originalForTrack({ ...track, al: { id: '1' } }, catalog), null);
   }
-  assert.equal(Object.keys(catalog).length, 55);
+  assert.equal(Object.keys(catalog).length, 89);
   assert.equal(catalog['26405129'].recording.artist, 'きのこ帝国');
   assert.equal(catalog['22639122'].recording.title, 'fog');
+});
+
+test('all 107 source fragments remain readable and byte-identical, including context and same-song passages', () => {
+  assert.equal(journal.length, 107);
+  assert.equal(new Set(journal.map(e => e.id)).size, 107);
+  for (const source of audit) {
+    const entry = journal.find(e => e.id === source.id);
+    assert.equal(createHash('sha256').update(entry.paragraphs.join('\n\n')).digest('hex'), source.textSha256, source.id);
+    if (entry.songId) assert.ok(catalog[entry.songId].sourceIds.includes(entry.id));
+    else assert.equal(entry.matchStatus, 'context');
+  }
+  assert.equal(journal.filter(e => e.songId).length, 90);
+  assert.equal(journal.filter(e => !e.songId).length, 17);
+  const duplicates = catalog['571330'];
+  assert.deepEqual(duplicates.sourceIds, ['R038', 'R073']);
+  assert.equal(duplicates.passages.length, 2);
+  for (const passage of duplicates.passages) assert.deepEqual(passage.paragraphs, journal.find(e => e.id === passage.sourceIds[0]).paragraphs);
+});
+
+test('uncertain mixes are context only, while lyrics and artwork distinguish verified editions', () => {
+  for (const id of ['R046', 'R052', 'R063', 'R085']) {
+    const entry = journal.find(e => e.id === id);
+    assert.equal(entry.songId, null, id);
+    assert.match(entry.matchNote, /版本|Remastered|混音|四版|mode:/);
+  }
+  assert.equal(catalog['838459'].match.albumId, '83367'); // Adult album version of 修羅場.
+  assert.equal(catalog['1963704575'].match.albumId, '148053669'); // White three-person soundtrack cover.
+  assert.equal(catalog['1972382414'], undefined); // Orange 2nd half artwork is a different edition.
+  assert.match(catalog['22689105'].sourceNote, /现场/);
+  assert.match(catalog['1993532275'].sourceNote, /另一首 Triage/);
 });
 
 test('per-song notes survive reload, edits preserve AI provenance and originals are immutable', () => {

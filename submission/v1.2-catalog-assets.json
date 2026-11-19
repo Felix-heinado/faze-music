@@ -1,0 +1,25 @@
+{
+  "indexIdentical": true,
+  "assets": [
+    {
+      "name": "reviewJournal-CoQ0kIcq.js",
+      "identical": true,
+      "sha256": "32505fbf84412d29590a0071a1bab3c1aa3711b9ea9f5e6b1080f62386b11e6d"
+    },
+    {
+      "name": "songReviews-BCS_32kW.js",
+      "identical": true,
+      "sha256": "b68c05cd4ed8d455ad66c7c3544debf9774feb92d005b0b6ec0cea95c7c4bdf4"
+    },
+    {
+      "name": "notes-Bfvc216X.js",
+      "identical": true,
+      "sha256": "66a2de67f83a31644c73ba723749cad10f83e97a33f8207a3321f190de4510ae"
+    },
+    {
+      "name": "originalNote-CLlXboxx.js",
+      "identical": true,
+      "sha256": "90ce666e7a48b281c080f50fcf22e2c7fa1d58503b00c170b729d078d28741f5"
+    }
+  ]
+}

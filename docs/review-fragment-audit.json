@@ -1,0 +1,537 @@
+[
+  {
+    "id": "R001",
+    "sourceFile": "9b2e20bdca2f6eed3d590fc7561583d7.jpg",
+    "textSha256": "f18a2d6c69a71ec037ec5b34b38e108d386a1718fa903bc29537464614733848"
+  },
+  {
+    "id": "R002",
+    "sourceFile": "98c29674911d5461622a9ef275636f8c.jpg",
+    "textSha256": "53d7068711ea395f439a422cedab563dad5f5bbc1de1cc2096e865637849c834"
+  },
+  {
+    "id": "R003",
+    "sourceFile": "cc9c625ba7b4d8a5e3ba6a611ee338c2.jpg",
+    "textSha256": "abb776832f3ee43381a1eb664f61ea30d5b19f6e643180f353d82449d5c9e4a8"
+  },
+  {
+    "id": "R004",
+    "sourceFile": "3d81ec7115b7c9fc21cb6fbdff6c855f.jpg",
+    "textSha256": "01b330debe4c029435f283c8f253225ddd1c6d809173f1a071f641c00168ed12"
+  },
+  {
+    "id": "R005",
+    "sourceFile": "12fe95f44a57edf9d044d87792c83c03.jpg",
+    "textSha256": "e240074dbdb802e41d03f13bff3529b649e888a398d7f3a4ceff6b9b71abb0d3"
+  },
+  {
+    "id": "R006",
+    "sourceFile": "88466063a72cdb46ada990a26105d207.jpg",
+    "textSha256": "cd26d62721827064f206e8bcc3799243ae09e5ca46829ec433bfbf9198cd1d7e"
+  },
+  {
+    "id": "R007",
+    "sourceFile": "微信图片_20261119150238_153_2.jpg",
+    "textSha256": "57020fb003cc81e34a3839217eadbb9e679d19114f0e2e8cee18157f547a10b5"
+  },
+  {
+    "id": "R008",
+    "sourceFile": "微信图片_20261119150239_154_2.jpg",
+    "textSha256": "2e54ad1dbe2ccce060b42865a3cbed589c5b1e4864e9a262268d0178a6fc4bcc"
+  },
+  {
+    "id": "R009",
+    "sourceFile": "微信图片_20261119150241_155_2.jpg",
+    "textSha256": "55702e1790f6c429c77d5fecb20717089b80925d48d4532863a05e28e4bac457"
+  },
+  {
+    "id": "R010",
+    "sourceFile": "微信图片_20261119150242_156_2.jpg",
+    "textSha256": "02ed73a9e5ba157d0b85dc492118748d47b3d05bfc681dc3dc3af067e33dc7e3"
+  },
+  {
+    "id": "R011",
+    "sourceFile": "微信图片_20261119150243_157_2.jpg",
+    "textSha256": "e0751cce37b4c627acdbd1ddab538e1480ace88d1043a65e8dee75d1adda7b1d"
+  },
+  {
+    "id": "R012",
+    "sourceFile": "微信图片_20261119150244_158_2.jpg",
+    "textSha256": "94a21bbdad55b92939859b48b2a01605f06b4b184355101916a9dd6fd23bb8db"
+  },
+  {
+    "id": "R013",
+    "sourceFile": "微信图片_20261119150245_159_2.jpg",
+    "textSha256": "45896a688cec8f135c9dcdc6b697c1384df31f27bf07aa4d8db60523d7b7adc9"
+  },
+  {
+    "id": "R014",
+    "sourceFile": "微信图片_20261119150246_160_2.jpg",
+    "textSha256": "bca0a459f6a774536658b13d7f55ee7df59d9ecfba4b0be5173028a5e1b9a4ee"
+  },
+  {
+    "id": "R015",
+    "sourceFile": "微信图片_20261119150247_161_2.jpg",
+    "textSha256": "e78e5bba7d49ad788f9e2440566f6209cb7107549a293460441f556a8ff42c72"
+  },
+  {
+    "id": "R016",
+    "sourceFile": "微信图片_20261119150249_162_2.jpg",
+    "textSha256": "c65cdcbe1bfaf33f781b877823800b1457ae1d8cbe81a125bca6383a5248777c"
+  },
+  {
+    "id": "R017",
+    "sourceFile": "微信图片_20261119150252_163_2.jpg",
+    "textSha256": "66f7542cade2086b702fc8d5e8410ec482cc7c2201b1794c62a92475042d22b3"
+  },
+  {
+    "id": "R018",
+    "sourceFile": "微信图片_20261119150253_164_2.jpg",
+    "textSha256": "61ef581f9eab3ed94748821f40cafe73bccf9590e6559025dd5ca8b8f93d7114"
+  },
+  {
+    "id": "R019",
+    "sourceFile": "微信图片_20261119150254_165_2.jpg",
+    "textSha256": "448ca3630494ade8f8b080e440e5ac627c3fffee183ccd303aef86b3c607f1c4"
+  },
+  {
+    "id": "R020",
+    "sourceFile": "微信图片_20261119150255_166_2.jpg",
+    "textSha256": "7eeae13a15b515c5725f68de3aa1154f678719a694e76c9880a31f13706d4d51"
+  },
+  {
+    "id": "R021",
+    "sourceFile": "微信图片_20261119150256_167_2.jpg",
+    "textSha256": "6381ee660d5336421c1a19e28af044303bdb8f29050415614afd370686a0fbdf"
+  },
+  {
+    "id": "R022",
+    "sourceFile": "微信图片_20261119150257_168_2.jpg",
+    "textSha256": "fbf41ab488868229373798c0fcadd65495292c0b336674f991e4e384ce028538"
+  },
+  {
+    "id": "R023",
+    "sourceFile": "微信图片_20261119150258_169_2.jpg",
+    "textSha256": "e5d25876de8bd9abd97bd056ec2a5bba213eef67f99dbe71b32156d5f7adee9f"
+  },
+  {
+    "id": "R024",
+    "sourceFile": "微信图片_20261119150300_170_2.jpg",
+    "textSha256": "92b2e166148e86f74f6ea3630700d03e2f9fc2118bbd67915fd9dd1f253060bd"
+  },
+  {
+    "id": "R025",
+    "sourceFile": "微信图片_20261119150301_171_2.jpg",
+    "textSha256": "f4548e401b44fab7226bbde91e45c1a17fbacd71330471bf0127f9c3034b3545"
+  },
+  {
+    "id": "R026",
+    "sourceFile": "微信图片_20261119150302_172_2.jpg",
+    "textSha256": "ce3a085bbdb96cd0b1183f597a8340ab8eab1764f99f53f2aae28d1746706a56"
+  },
+  {
+    "id": "R027",
+    "sourceFile": "微信图片_20261119150303_173_2.jpg",
+    "textSha256": "6df434de0e1c0dee3ca2f9b583173fa6554ff373731f4f9506a541596e378edd"
+  },
+  {
+    "id": "R028",
+    "sourceFile": "微信图片_20261119150304_174_2.jpg",
+    "textSha256": "3136f3fed555e7e3acb2b3afd32b63b6320dae39ad3088ff94b620b726332a9d"
+  },
+  {
+    "id": "R029",
+    "sourceFile": "微信图片_20261119150305_175_2.jpg",
+    "textSha256": "109c1006ffe0926798ff6cd2ce24825c2253850c8bc738dda43a9e38b74788dd"
+  },
+  {
+    "id": "R030",
+    "sourceFile": "微信图片_20261119150306_176_2.jpg",
+    "textSha256": "ebe547127e257bbd116e03e51ff464dba4c4013b8310a3d628daf0034ddb22b6"
+  },
+  {
+    "id": "R031",
+    "sourceFile": "微信图片_20261119150307_177_2.jpg",
+    "textSha256": "8aabb1594be092dfbdd043ff4bdbeecb9bce44105cda6a9d72de8a2516ac57a4"
+  },
+  {
+    "id": "R032",
+    "sourceFile": "微信图片_20261119150308_178_2.jpg",
+    "textSha256": "60b4c02b5adb0d9be04ac13e9945da41ab1b2c65da20905ade2e7731f42f71e6"
+  },
+  {
+    "id": "R033",
+    "sourceFile": "微信图片_20261119150309_179_2.jpg",
+    "textSha256": "9f74be164dc1012ba6e94ece94c43ecd16d5010500622be39eaef52ba4d59459"
+  },
+  {
+    "id": "R034",
+    "sourceFile": "微信图片_20261119150310_180_2.jpg",
+    "textSha256": "9b0797502dcd5cf88c9586a0d4523395cfac2cf7a8b49d87bb64acb72cb15fde"
+  },
+  {
+    "id": "R035",
+    "sourceFile": "微信图片_20261119150311_181_2.jpg",
+    "textSha256": "734e865931a76380437657267ea5395d820a50c84790a77d93f172f18e7c548f"
+  },
+  {
+    "id": "R036",
+    "sourceFile": "微信图片_20261119150312_182_2.jpg",
+    "textSha256": "dbd089fb16e8183c0e882ec11393c35c9b3ad91e580c72778a455e42eab2f1cc"
+  },
+  {
+    "id": "R037",
+    "sourceFile": "微信图片_20261119150314_183_2.jpg",
+    "textSha256": "2a4df1b6faccf537b2e39fec36bcffc7669da1fd4e4c8ac2767e16d538cf7a38"
+  },
+  {
+    "id": "R038",
+    "sourceFile": "微信图片_20261119150315_184_2.jpg",
+    "textSha256": "0c066fa025fb364860b8e7be723487232fd2eb47c2911be4743fcd0bcf968cfa"
+  },
+  {
+    "id": "R039",
+    "sourceFile": "微信图片_20261119150316_185_2.jpg",
+    "textSha256": "21ded24c97a5da40ca336bd3950ac3339a55a0009462e4b10890711a00dd7b84"
+  },
+  {
+    "id": "R040",
+    "sourceFile": "微信图片_20261119150317_186_2.jpg",
+    "textSha256": "045646ef59b725fb69b96af9973b394c4aad288b63b6e732f8b9f1acb35085f6"
+  },
+  {
+    "id": "R041",
+    "sourceFile": "微信图片_20261119150318_187_2.jpg",
+    "textSha256": "e2b951bfa25d76e3fed12b541e8057e7857066604e11755e7d9a1e827dc5490b"
+  },
+  {
+    "id": "R042",
+    "sourceFile": "微信图片_20261119150319_188_2.jpg",
+    "textSha256": "c8d456060ae17508452bcfc247d880bd4de3552f12572044346839febb4f4a17"
+  },
+  {
+    "id": "R043",
+    "sourceFile": "微信图片_20261119150320_189_2.jpg",
+    "textSha256": "a214ff0f21eb3e392915b49da1f29760a1a331bcd6ea7dc044c67adf07d04c79"
+  },
+  {
+    "id": "R044",
+    "sourceFile": "微信图片_20261119150321_190_2.jpg",
+    "textSha256": "5a125d75ba2f1f3d186f5d9e72d031e0b31d3e7dbfc352f4ef42964f4f73fd43"
+  },
+  {
+    "id": "R045",
+    "sourceFile": "微信图片_20261119150322_191_2.jpg",
+    "textSha256": "abc823ec5ae47b347f6e89491e5b5bc3413bd41651cd98c50a8d5bb5b9a1cfb2"
+  },
+  {
+    "id": "R046",
+    "sourceFile": "微信图片_20261119150323_192_2.jpg",
+    "textSha256": "9dbeb27012d9f63a8c1903181a6f256e0cb4c673a20ba354cac9008519550f9c"
+  },
+  {
+    "id": "R047",
+    "sourceFile": "微信图片_20261119150325_193_2.jpg",
+    "textSha256": "88b328501bbaeecb8383697b9c9581b806e2fe2f0043aea1e051315aa63577b9"
+  },
+  {
+    "id": "R048",
+    "sourceFile": "微信图片_20261119150326_194_2.jpg",
+    "textSha256": "e96a97dd810802ef481a6f84ee7ea71ce26b1b05ab01b6183a5703d8998d10eb"
+  },
+  {
+    "id": "R049",
+    "sourceFile": "微信图片_20261119150326_195_2.jpg",
+    "textSha256": "3f108ff7c2f0d264e0884035d410b0c2c1743cffaf6bc6c8c2e16f296342681d"
+  },
+  {
+    "id": "R050",
+    "sourceFile": "微信图片_20261119150328_196_2.jpg",
+    "textSha256": "1230bc1b47f4d21138467867ab284f1257d3c862a7a2e091e1e507f0be7b9a1e"
+  },
+  {
+    "id": "R051",
+    "sourceFile": "微信图片_20261119150329_197_2.jpg",
+    "textSha256": "91c602518701279d89b0f2b3e7f3752ef4ccab16991a83af180e9ad19ab07592"
+  },
+  {
+    "id": "R052",
+    "sourceFile": "微信图片_20261119150330_198_2.jpg",
+    "textSha256": "05d2762885c8b5cd0ff629d61bee55325363d7ddad8e6503c11c61af8d346ea4"
+  },
+  {
+    "id": "R053",
+    "sourceFile": "微信图片_20261119150331_199_2.jpg",
+    "textSha256": "ab118486870d5f9ea90d01f1328cc7364349e49fadfb4e87c8cafcf5a61c662f"
+  },
+  {
+    "id": "R054",
+    "sourceFile": "微信图片_20261119150332_200_2.jpg",
+    "textSha256": "46dd93e2880f012b3c61b62c2b857c69a8732f01fd268a73d056aeb213e50dd5"
+  },
+  {
+    "id": "R055",
+    "sourceFile": "微信图片_20261119150333_201_2.jpg",
+    "textSha256": "fe40afdff979737383ebaf2eb58f5ba90beeaac9df7bcb3af846f97da204ce0b"
+  },
+  {
+    "id": "R056",
+    "sourceFile": "微信图片_20261119150334_202_2.jpg",
+    "textSha256": "a7b3c2ccee3f6818d1be5b4b0772032bacd35c1265c607786de3b7e6cebceece"
+  },
+  {
+    "id": "R057",
+    "sourceFile": "微信图片_20261119150335_203_2.jpg",
+    "textSha256": "2b6b2f42acfb004f58be60b771fa0f0ad0252a0dd242abc8ecc00c36503be024"
+  },
+  {
+    "id": "R058",
+    "sourceFile": "微信图片_20261119150336_204_2.jpg",
+    "textSha256": "45e8a5b0adb467d02e6458d04d98778257cdd5520466331f14d0292c984a59ce"
+  },
+  {
+    "id": "R059",
+    "sourceFile": "微信图片_20261119150337_205_2.jpg",
+    "textSha256": "e5c93bfa9c69d49d133a2bd2453b07616b5335f9a18e51e5a5a7f04ff526d3d1"
+  },
+  {
+    "id": "R060",
+    "sourceFile": "微信图片_20261119150338_206_2.jpg",
+    "textSha256": "00de7ddaf0843ad2405ccad271e4aed2b5500f18f0a7f434eb5dd3924632e5cc"
+  },
+  {
+    "id": "R061",
+    "sourceFile": "微信图片_20261119150339_207_2.jpg",
+    "textSha256": "ebd257c1000dbecbe7d1abf9b4e2213c388c99aa7f7789d3cd4b6135895cc280"
+  },
+  {
+    "id": "R062",
+    "sourceFile": "微信图片_20261119150341_209_2.jpg",
+    "textSha256": "f37f314d643a2bfd0398f65e5813a72282d6d38aad9d2c9da08b8849d1fb1c94"
+  },
+  {
+    "id": "R063",
+    "sourceFile": "微信图片_20261119150343_210_2.jpg",
+    "textSha256": "2bdd14c1121a0541ad5162eb414a020ec080bd96649838005825f9ba7dc3747e"
+  },
+  {
+    "id": "R064",
+    "sourceFile": "微信图片_20261119150344_211_2.jpg",
+    "textSha256": "e050435c9369cbbfd9ffd8583cedfe7b11470a5c19db95dd49c0aeb7afc43b8a"
+  },
+  {
+    "id": "R065",
+    "sourceFile": "微信图片_20261119150345_212_2.jpg",
+    "textSha256": "52c5d331152f452ea52065083844e3e733c9257d281d947301407f78f8671bea"
+  },
+  {
+    "id": "R066",
+    "sourceFile": "微信图片_20261119150346_213_2.jpg",
+    "textSha256": "bd8532968c0a4510da0dbe51ae4da5b1fa749dcc25a9c911465e008d7f13de12"
+  },
+  {
+    "id": "R067",
+    "sourceFile": "微信图片_20261119150347_214_2.jpg",
+    "textSha256": "34bc1623e10b973aa30ef54eed9135af25caade3ebeb455ddfceeb296414b7ca"
+  },
+  {
+    "id": "R068",
+    "sourceFile": "微信图片_20261119150348_215_2.jpg",
+    "textSha256": "5d9843523ce1edc47e689b825a3b8d239d07973a440a8d7f29f93f6ad08780e0"
+  },
+  {
+    "id": "R069",
+    "sourceFile": "微信图片_20261119150349_216_2.jpg",
+    "textSha256": "2ebdfb2af2e722faf746039b810d7ec06ed48d78b7cf4b834e58ef08a91b90b3"
+  },
+  {
+    "id": "R070",
+    "sourceFile": "微信图片_20261119150350_217_2.jpg",
+    "textSha256": "1d6c3df2a9aeffef696f08347ee8b2e91b535e3339969eef5d78a3f77c2f4ee2"
+  },
+  {
+    "id": "R071",
+    "sourceFile": "微信图片_20261119150352_218_2.jpg",
+    "textSha256": "58425e57031f45e0719543b67b546942ef99fd5b00b4bd2ddd9c3413a04e4e65"
+  },
+  {
+    "id": "R072",
+    "sourceFile": "微信图片_20261119150353_219_2.jpg",
+    "textSha256": "b17e6ad545e67c813a42b12db11c43752b47fbe69c67445f6d9cbbb22d7358ad"
+  },
+  {
+    "id": "R073",
+    "sourceFile": "微信图片_20261119150354_220_2.jpg",
+    "textSha256": "43ba4ebfed2b4e6e10923604c82e63c74b69a309012106764f171a242f8ce3ad"
+  },
+  {
+    "id": "R074",
+    "sourceFile": "微信图片_20261119150355_221_2.jpg",
+    "textSha256": "9936a1a5e91e4ce6b614d21b608bc3be350a205212c207e050242822766d7616"
+  },
+  {
+    "id": "R075",
+    "sourceFile": "微信图片_20261119150356_222_2.jpg",
+    "textSha256": "c09f9b702864fd20cd7914f33e1e5332b0055138f4e97632c89e95a3e50217f1"
+  },
+  {
+    "id": "R076",
+    "sourceFile": "微信图片_20261119150357_223_2.jpg",
+    "textSha256": "08d7c822d5f1497fb6ccc2b60dcb6b4c18360e7a6cdc74a3c7dcc5d1b3198388"
+  },
+  {
+    "id": "R077",
+    "sourceFile": "微信图片_20261119150358_224_2.jpg",
+    "textSha256": "2eadbd05abda1254f74956cfc00a9c6e2286824edb4a21c1d8efa3331c339578"
+  },
+  {
+    "id": "R078",
+    "sourceFile": "微信图片_20261119150359_225_2.jpg",
+    "textSha256": "49965993b461b039ca79883defdbbe1154e6402fda0fd5f8d6371bba751ba0d0"
+  },
+  {
+    "id": "R079",
+    "sourceFile": "微信图片_20261119150400_226_2.jpg",
+    "textSha256": "29516017a2ff154b246f79ff259c3262ba867324cdd0aa9a7f45a9184716f4bb"
+  },
+  {
+    "id": "R080",
+    "sourceFile": "微信图片_20261119150401_227_2.jpg",
+    "textSha256": "034dad6857638d35d289b177e9abd98391c3922da4cbf717b3a62b90f2ddf744"
+  },
+  {
+    "id": "R081",
+    "sourceFile": "微信图片_20261119150402_228_2.jpg",
+    "textSha256": "44f81eb767ea0c14ae67175aed203983bd7e8dcbfd583baa32e549f85ee5fa6a"
+  },
+  {
+    "id": "R082",
+    "sourceFile": "微信图片_20261119150403_229_2.jpg",
+    "textSha256": "a3ebe99da4dae496502e02023fe9ca103b20a3b2b4f358b2a3d33da32944705f"
+  },
+  {
+    "id": "R083",
+    "sourceFile": "微信图片_20261119150405_230_2.jpg",
+    "textSha256": "0a3bb0fdc04372f393b51d39e057d22aeea2cfdc16f4c9b5fb99f171b98c53be"
+  },
+  {
+    "id": "R084",
+    "sourceFile": "微信图片_20261119150406_231_2.jpg",
+    "textSha256": "c80e1807b0f32b57ed73b55842e2ab01792760f12e2f0507953be163cf802517"
+  },
+  {
+    "id": "R085",
+    "sourceFile": "微信图片_20261119150407_232_2.jpg",
+    "textSha256": "2a12117f494a16be3c207fd7f7edfd410e463e8a9cb31e0eaf8adcf4c490421f"
+  },
+  {
+    "id": "R086",
+    "sourceFile": "微信图片_20261119150408_233_2.jpg",
+    "textSha256": "472b442626115ccce2785d84f80fc51f51814bb1491be25b0c3cd459de5d2368"
+  },
+  {
+    "id": "R087",
+    "sourceFile": "微信图片_20261119150409_234_2.jpg",
+    "textSha256": "8bf5c942a6344197f2ca7c5a40d532475addadfcf8e0a1bd20ed83f6894a39b3"
+  },
+  {
+    "id": "R088",
+    "sourceFile": "微信图片_20261119150410_235_2.jpg",
+    "textSha256": "7e542957a7968af1ef586e22213880a4a062ea9d051ee4c1b8dc1854d48b7578"
+  },
+  {
+    "id": "R089",
+    "sourceFile": "微信图片_20261119150412_236_2.jpg",
+    "textSha256": "07238ed2dd319a76b3b71d92224e7005c2c6df09c64c036944832c287ed1463b"
+  },
+  {
+    "id": "R090",
+    "sourceFile": "微信图片_20261119150413_237_2.jpg",
+    "textSha256": "4598c770eadbca8f7121feb102799b50ba6e6388061ebf353494c69cee1c2f4d"
+  },
+  {
+    "id": "R091",
+    "sourceFile": "微信图片_20261119150414_238_2.jpg",
+    "textSha256": "81632180cf264008390116b94069c84e8a69b4eb317e716a63c252c7e96490cb"
+  },
+  {
+    "id": "R092",
+    "sourceFile": "微信图片_20261119150415_239_2.jpg",
+    "textSha256": "e3500276d694bcdf8fc27fe40589b3954cdb72468a753a7066a6bf2598d19274"
+  },
+  {
+    "id": "R093",
+    "sourceFile": "微信图片_20261119150416_240_2.jpg",
+    "textSha256": "ca615a8b87d15652bc94fdaf0c4c452ab3f93b00364e0e269964c04c76b5918c"
+  },
+  {
+    "id": "R094",
+    "sourceFile": "微信图片_20261119150417_241_2.jpg",
+    "textSha256": "3cb8af491ead6bf9795b2d0972e35f35e00c24a93e419b2d922af2778474658e"
+  },
+  {
+    "id": "R095",
+    "sourceFile": "微信图片_20261119150418_242_2.jpg",
+    "textSha256": "bee8e9e790826f241a4e59f1c601af687ae3b04eb25ad58aa1549ce64e7c40fa"
+  },
+  {
+    "id": "R096",
+    "sourceFile": "微信图片_20261119150419_243_2.jpg",
+    "textSha256": "03470bc850614caafda20553e0645a8eaf66f33782c29403619a873a0befa850"
+  },
+  {
+    "id": "R097",
+    "sourceFile": "微信图片_20261119150420_244_2.jpg",
+    "textSha256": "19ce4c827a927197e108f6f00c8b90bd027bd40d163f61edb61dd61ece5fefc2"
+  },
+  {
+    "id": "R098",
+    "sourceFile": "微信图片_20261119150421_245_2.jpg",
+    "textSha256": "f6653ba186ffda5ed6cf19630ffcf5856cf707c3a8c0eefc082cfeccf4470fd8"
+  },
+  {
+    "id": "R099",
+    "sourceFile": "微信图片_20261119150422_246_2.jpg",
+    "textSha256": "3161227ee96a1513bea8005848adfa09d303cdbd6580c24643431b484e8ccda7"
+  },
+  {
+    "id": "R100",
+    "sourceFile": "微信图片_20261119150435_258_2.jpg",
+    "textSha256": "1a2f92d3552eb6d473908216cfb430771b1a45a6a3943459ee4b1e9716b68613"
+  },
+  {
+    "id": "R101",
+    "sourceFile": "微信图片_20261119150436_259_2.jpg",
+    "textSha256": "0fc11babfed67ab9ea029b902c38c59d15d0f17996daceb6a01ee000eaf48484"
+  },
+  {
+    "id": "R102",
+    "sourceFile": "微信图片_20261119150437_260_2.jpg",
+    "textSha256": "5f727d415da9dfefe8f20741fc29f4a8c8f057cbfede0919d5d9bf862789aa69"
+  },
+  {
+    "id": "R103",
+    "sourceFile": "微信图片_20261119150438_261_2.jpg",
+    "textSha256": "08cfc65d2ec4e0abccc4c4f6076b61a78533987818ec885ee5b67f6ac291eb12"
+  },
+  {
+    "id": "R104",
+    "sourceFile": "微信图片_20261119150439_262_2.jpg",
+    "textSha256": "0b88dc031a813c84efdf593c0deadc32d14decf2d148a45ae4d1da3d16af0ce0"
+  },
+  {
+    "id": "R105",
+    "sourceFile": "微信图片_20261119150441_264_2.jpg",
+    "textSha256": "a94390c598ed2b54dd660785b79af02f489aab0dc86de7c02d0bc02c18a1909f"
+  },
+  {
+    "id": "R106",
+    "sourceFile": "微信图片_20261119150442_265_2.jpg",
+    "textSha256": "a47828ae9d8fc9c35bdbd5003a67a3c5bce55c62d2c7444b6397d1050a79de59"
+  },
+  {
+    "id": "R107",
+    "sourceFile": "微信图片_20261119150443_266_2.jpg",
+    "textSha256": "bedd9802f913859bbafac07a39c575f5bb1ff541fa2f6145074ed8e0b8a8d0fe"
+  }
+]

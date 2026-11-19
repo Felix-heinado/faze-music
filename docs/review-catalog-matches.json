@@ -1010,5 +1010,674 @@
     },
     "verifiedAt": "2026-11-19",
     "basis": "Active screenshot tab/title or visible lyric plus album/cover matched against NetEase search and song/detail. Original fragment unchanged."
+  },
+  {
+    "sample": "R003",
+    "sourceFile": "cc9c625ba7b4d8a5e3ba6a611ee338c2.jpg",
+    "songId": 22689105,
+    "title": "世界が終わる夜に",
+    "artists": [
+      {
+        "id": 21832,
+        "name": "チャットモンチー"
+      }
+    ],
+    "album": {
+      "id": 2081634,
+      "name": "チャットモンチー BEST～2005-2011～"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图歌词“わたしが神様だったら”与 22689105 歌词一致；BEST 封面及专辑一致。",
+    "scopeNote": "本人原评 · 含 2008 年日比谷现场回顾；现场判断不等同本页录音室版"
+  },
+  {
+    "sample": "R005",
+    "sourceFile": "12fe95f44a57edf9d044d87792c83c03.jpg",
+    "songId": 2164338293,
+    "title": "WHO KNOWS ?",
+    "artists": [
+      {
+        "id": 21826,
+        "name": "toe"
+      }
+    ],
+    "album": {
+      "id": 198697889,
+      "name": "NOW I SEE THE LIGHT"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。",
+    "scopeNote": "本人原评 · 同时谈及整专、专辑同名曲与 WHO KNOWS ?，曲目范围按原文保留"
+  },
+  {
+    "sample": "R006",
+    "sourceFile": "88466063a72cdb46ada990a26105d207.jpg",
+    "songId": 1993532275,
+    "title": "香箱座り",
+    "artists": [
+      {
+        "id": 54517982,
+        "name": "水中スピカ"
+      }
+    ],
+    "album": {
+      "id": 154030842,
+      "name": "Osm"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。",
+    "scopeNote": "本人原评 · 乐队推荐；所引歌词来自另一首 Triage"
+  },
+  {
+    "sample": "R007",
+    "sourceFile": "微信图片_20261119150238_153_2.jpg",
+    "songId": 2711846533,
+    "title": "ホワイト・リバー・ジャンクション",
+    "artists": [
+      {
+        "id": 54479562,
+        "name": "iVy"
+      }
+    ],
+    "album": {
+      "id": 274105343,
+      "name": "混乱するアパタイト"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。",
+    "scopeNote": "本人原评 · 主要讨论整张专辑，遮挡处按图保留"
+  },
+  {
+    "sample": "R008",
+    "sourceFile": "微信图片_20261119150239_154_2.jpg",
+    "songId": 2020611175,
+    "title": "ハクジツ",
+    "artists": [
+      {
+        "id": 32963197,
+        "name": "nakanoise"
+      }
+    ],
+    "album": {
+      "id": 159632403,
+      "name": "オトメノ祈リ"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。",
+    "scopeNote": "本人原评 · 主要讨论整张专辑，遮挡处按图保留"
+  },
+  {
+    "sample": "R010",
+    "sourceFile": "微信图片_20261119150242_156_2.jpg",
+    "songId": 26324017,
+    "title": "憂、燦々",
+    "artists": [
+      {
+        "id": 20193,
+        "name": "クリープハイプ"
+      }
+    ],
+    "album": {
+      "id": 2452006,
+      "name": "憂、燦々"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。",
+    "scopeNote": "本人原评 · 原版与ヨルシカ翻唱比较，遮挡处按图保留"
+  },
+  {
+    "sample": "R012",
+    "sourceFile": "微信图片_20261119150244_158_2.jpg",
+    "songId": 22715701,
+    "title": "6グラムの星",
+    "artists": [
+      {
+        "id": 17731,
+        "name": "静香"
+      }
+    ],
+    "album": {
+      "id": 2085039,
+      "name": "Heavenly Persona"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。",
+    "scopeNote": null
+  },
+  {
+    "sample": "R014",
+    "sourceFile": "微信图片_20261119150246_160_2.jpg",
+    "songId": 22736274,
+    "title": "100 Years of Choke 百年の窒息",
+    "artists": [
+      {
+        "id": 22298,
+        "name": "world's end girlfriend"
+      }
+    ],
+    "album": {
+      "id": 2087650,
+      "name": "Hurtbreak Wonderland"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。",
+    "scopeNote": "本人原评 · 主要讨论 Hurtbreak Wonderland 整专"
+  },
+  {
+    "sample": "R016",
+    "sourceFile": "微信图片_20261119150249_162_2.jpg",
+    "songId": 1406043550,
+    "title": "Mariana",
+    "artists": [
+      {
+        "id": 727014,
+        "name": "Childs"
+      }
+    ],
+    "album": {
+      "id": 83678262,
+      "name": "Yui"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。",
+    "scopeNote": null
+  },
+  {
+    "sample": "R017",
+    "sourceFile": "微信图片_20261119150252_163_2.jpg",
+    "songId": 1965308423,
+    "title": "your trip",
+    "artists": [
+      {
+        "id": 37097385,
+        "name": "chilldspot"
+      }
+    ],
+    "album": {
+      "id": 148341760,
+      "name": "around dusk"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。",
+    "scopeNote": "本人原评 · 含 EP、乐队及当前曲目 MV 的讨论"
+  },
+  {
+    "sample": "R018",
+    "sourceFile": "微信图片_20261119150253_164_2.jpg",
+    "songId": 36587142,
+    "title": "名前を呼んで",
+    "artists": [
+      {
+        "id": 20262,
+        "name": "きのこ帝国"
+      }
+    ],
+    "album": {
+      "id": 3394516,
+      "name": "猫とアレルギー"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。",
+    "scopeNote": "本人原评 · 含专辑转型与乐队经历的讨论"
+  },
+  {
+    "sample": "R019",
+    "sourceFile": "微信图片_20261119150254_165_2.jpg",
+    "songId": 3412681996,
+    "title": "ooops, too late",
+    "artists": [
+      {
+        "id": 127039991,
+        "name": "mrg32k3a"
+      }
+    ],
+    "album": {
+      "id": 389451786,
+      "name": "window of vulnerability"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图歌词“i would buy you rose”与 3412681996 歌词一致；专辑及封面一致。",
+    "scopeNote": "本人原评 · 整专介绍与当前单曲混合，按原文保留"
+  },
+  {
+    "sample": "R020",
+    "sourceFile": "微信图片_20261119150255_166_2.jpg",
+    "songId": 2688167512,
+    "title": "Ghost in Me",
+    "artists": [
+      {
+        "id": 97422611,
+        "name": "Phantom Heartache"
+      }
+    ],
+    "album": {
+      "id": 266968775,
+      "name": "Ghost in Me"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。",
+    "scopeNote": null
+  },
+  {
+    "sample": "R021",
+    "sourceFile": "微信图片_20261119150256_167_2.jpg",
+    "songId": 3365317221,
+    "title": "You’ll Never Get The Shame I Hide",
+    "artists": [
+      {
+        "id": 53160599,
+        "name": "herobrine"
+      },
+      {
+        "id": 123284007,
+        "name": "Kaede"
+      }
+    ],
+    "album": {
+      "id": 368723176,
+      "name": "My Midwest Emo"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "专辑封面一致，截图作词 Kaede、作曲 herobrine 对应本专辑 You’ll Never Get The Shame I Hide；另一首为 herobrine 独作。",
+    "scopeNote": "本人原评 · 专辑及采访引言；截图未包含后续访谈正文"
+  },
+  {
+    "sample": "R023",
+    "sourceFile": "微信图片_20261119150258_169_2.jpg",
+    "songId": 3317176509,
+    "title": "Tidal Force",
+    "artists": [
+      {
+        "id": 121474045,
+        "name": "REVEDEN反叛伊甸"
+      }
+    ],
+    "album": {
+      "id": 350069077,
+      "name": "Tidal Force"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。",
+    "scopeNote": "本人原评 · 乐队推荐片段"
+  },
+  {
+    "sample": "R026",
+    "sourceFile": "微信图片_20261119150302_172_2.jpg",
+    "songId": 2130378247,
+    "title": "Futility",
+    "artists": [
+      {
+        "id": 13977294,
+        "name": "Yakui The Maid"
+      }
+    ],
+    "album": {
+      "id": 187237536,
+      "name": "Futility"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。",
+    "scopeNote": "本人原评 · 专辑及音乐人介绍"
+  },
+  {
+    "sample": "R027",
+    "sourceFile": "微信图片_20261119150303_173_2.jpg",
+    "songId": 28387322,
+    "title": "終わりなき炎症",
+    "artists": [
+      {
+        "id": 16918,
+        "name": "小南泰葉"
+      }
+    ],
+    "album": {
+      "id": 2767715,
+      "name": "怒怒哀楽"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。",
+    "scopeNote": "本人原评 · 本页为終わりなき炎症，文中另荐都市伝説倶楽部"
+  },
+  {
+    "sample": "R028",
+    "sourceFile": "微信图片_20261119150304_174_2.jpg",
+    "songId": 28983126,
+    "title": "James Franco",
+    "artists": [
+      {
+        "id": 742170,
+        "name": "Polyphia"
+      }
+    ],
+    "album": {
+      "id": 2972097,
+      "name": "Muse"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。",
+    "scopeNote": "本人原评 · 截图可见片段，遮挡处保留"
+  },
+  {
+    "sample": "R031",
+    "sourceFile": "微信图片_20261119150307_177_2.jpg",
+    "songId": 838459,
+    "title": "修羅場　adult ver.",
+    "artists": [
+      {
+        "id": 21821,
+        "name": "東京事変"
+      }
+    ],
+    "album": {
+      "id": 83367,
+      "name": "大人"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图为大人香水封面，故选择修羅場 adult ver.，排除单曲版。",
+    "scopeNote": null
+  },
+  {
+    "sample": "R032",
+    "sourceFile": "微信图片_20261119150308_178_2.jpg",
+    "songId": 40915401,
+    "title": "Intro",
+    "artists": [
+      {
+        "id": 1120193,
+        "name": "ラブリーサマーちゃん"
+      }
+    ],
+    "album": {
+      "id": 3439746,
+      "name": "#ラブリーミュージック"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。",
+    "scopeNote": null
+  },
+  {
+    "sample": "R038",
+    "sourceFile": "微信图片_20261119150315_184_2.jpg",
+    "songId": 571330,
+    "title": "LET IT OUT",
+    "artists": [
+      {
+        "id": 16348,
+        "name": "福原美穂"
+      }
+    ],
+    "album": {
+      "id": 53684,
+      "name": "LET IT OUT"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。",
+    "scopeNote": null
+  },
+  {
+    "sample": "R051",
+    "sourceFile": "微信图片_20261119150329_197_2.jpg",
+    "songId": 487527981,
+    "title": "あの夏に咲け",
+    "artists": [
+      {
+        "id": 12390232,
+        "name": "ヨルシカ"
+      }
+    ],
+    "album": {
+      "id": 35670522,
+      "name": "夏草が邪魔をする"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。",
+    "scopeNote": "本人原评 · 短句按截图转录，未补改文字"
+  },
+  {
+    "sample": "R062",
+    "sourceFile": "微信图片_20261119150341_209_2.jpg",
+    "songId": 419596181,
+    "title": "波兰首都是上海",
+    "artists": [
+      {
+        "id": 13549,
+        "name": "yourboyfriendsucks!"
+      }
+    ],
+    "album": {
+      "id": 34767049,
+      "name": "第一集"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图标题与歌词“I,decide on Sunday night”均与 419596181 一致。",
+    "scopeNote": null
+  },
+  {
+    "sample": "R064",
+    "sourceFile": "微信图片_20261119150344_211_2.jpg",
+    "songId": 2682638231,
+    "title": "金刚经",
+    "artists": [
+      {
+        "id": 14837206,
+        "name": "一遍过"
+      }
+    ],
+    "album": {
+      "id": 265066434,
+      "name": "藥到病除"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图当前顶栏金刚经，专辑藥到病除；一遍过与封面一致。",
+    "scopeNote": "本人原评 · 回顾湖边直播；本页链接为同名录音室版"
+  },
+  {
+    "sample": "R071",
+    "sourceFile": "微信图片_20261119150352_218_2.jpg",
+    "songId": 440411019,
+    "title": "あなたは煙草　私はシャボン",
+    "artists": [
+      {
+        "id": 1120193,
+        "name": "ラブリーサマーちゃん"
+      }
+    ],
+    "album": {
+      "id": 34985279,
+      "name": "LSC"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图标题、LSC 蓝色封面、2016 年发行均对应该录音；目录另有同录音再发行 ID1406460504，本次仅绑定主 ID。",
+    "scopeNote": null
+  },
+  {
+    "sample": "R079",
+    "sourceFile": "微信图片_20261119150400_226_2.jpg",
+    "songId": 2095818109,
+    "title": "つくる",
+    "artists": [
+      {
+        "id": 58517962,
+        "name": "ひとひら"
+      }
+    ],
+    "album": {
+      "id": 178143367,
+      "name": "つくる"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图标题つくる、灰色人形封面与歌词“命がある”对应ひとひら。",
+    "scopeNote": null
+  },
+  {
+    "sample": "R083",
+    "sourceFile": "微信图片_20261119150405_230_2.jpg",
+    "songId": 3322690169,
+    "title": "うるせー",
+    "artists": [
+      {
+        "id": 60259724,
+        "name": "sidenerds"
+      }
+    ],
+    "album": {
+      "id": 352288461,
+      "name": "wasurerarenai, sorega anata"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图当前曲目标签、专辑与封面交叉核对网易云 song/detail；原文范围另行标明。",
+    "scopeNote": "本人原评 · 截图遮挡处保留"
+  },
+  {
+    "sample": "R086",
+    "sourceFile": "微信图片_20261119150408_233_2.jpg",
+    "songId": 22769455,
+    "title": "青い、濃い、橙色の日",
+    "artists": [
+      {
+        "id": 20532,
+        "name": "MASS OF THE FERMENTING DREGS"
+      }
+    ],
+    "album": {
+      "id": 2091688,
+      "name": "ワールドイズユアーズ"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图歌词“あの声はどこから来て”与 22769455 一致；封面与专辑一致。",
+    "scopeNote": null
+  },
+  {
+    "sample": "R087",
+    "sourceFile": "微信图片_20261119150409_234_2.jpg",
+    "songId": 2665902147,
+    "title": "彼方高さから躰放ったあなた",
+    "artists": [
+      {
+        "id": 50299460,
+        "name": "Blume popo"
+      }
+    ],
+    "album": {
+      "id": 259647097,
+      "name": "Test for Texture of Text"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "原文全文字音游戏与彼方高さから躰放ったあなた一致，制作栏 Blume popo 与 Test for Texture of Text 封面一致。",
+    "scopeNote": null
+  },
+  {
+    "sample": "R088",
+    "sourceFile": "微信图片_20261119150410_235_2.jpg",
+    "songId": 1963704575,
+    "title": "サニーボーイ・ラプソディ",
+    "artists": [
+      {
+        "id": 21826,
+        "name": "toe"
+      }
+    ],
+    "album": {
+      "id": 148053669,
+      "name": "TV ANIMATION「Sonny Boy」soundtrack"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图三人白底封面对应完整 soundtrack 148053669；排除单人橙底 2nd half、2024 年专辑版本。",
+    "scopeNote": null
+  },
+  {
+    "sample": "R098",
+    "sourceFile": "微信图片_20261119150421_245_2.jpg",
+    "songId": 1444664931,
+    "title": "4",
+    "artists": [
+      {
+        "id": 35031973,
+        "name": "aesthetics across the color line"
+      }
+    ],
+    "album": {
+      "id": 88775534,
+      "name": "Self-Titled"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "当前顶栏4，鞋子封面 Self-Titled，艺人为 aesthetics across the color line；排除相邻 Better Half。",
+    "scopeNote": null
+  },
+  {
+    "sample": "R099",
+    "sourceFile": "微信图片_20261119150422_246_2.jpg",
+    "songId": 21869763,
+    "title": "Better Half",
+    "artists": [
+      {
+        "id": 78361,
+        "name": "The Get Up Kids"
+      }
+    ],
+    "album": {
+      "id": 2010540,
+      "name": "Four Minute Mile"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "当前顶栏Better Half，绿色跑步封面与 Four Minute Mile 一致；两套目录为同录音，本次绑定21869763。",
+    "scopeNote": null
+  },
+  {
+    "sample": "R101",
+    "sourceFile": "微信图片_20261119150436_259_2.jpg",
+    "songId": 1877897788,
+    "title": "rainy rainy rainy blues",
+    "artists": [
+      {
+        "id": 12931819,
+        "name": "佐藤千亜妃"
+      }
+    ],
+    "album": {
+      "id": 133185288,
+      "name": "KOE"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图歌词“傘を無くして 雨に濡れても”与 rainy rainy rainy blues 一致，KOE 蓝色封面一致。",
+    "scopeNote": null
+  },
+  {
+    "sample": "R102",
+    "sourceFile": "微信图片_20261119150437_260_2.jpg",
+    "songId": 382108,
+    "title": "You'll See",
+    "artists": [
+      {
+        "id": 12973,
+        "name": "Tizzy Bac"
+      }
+    ],
+    "album": {
+      "id": 37818,
+      "name": "我想你会变成这样都是我害的"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图歌词“I’d make you see”与 You’ll See 一致；专辑及封面一致。",
+    "scopeNote": "本人原评 · “就如别人评价所说”之后为原文注明的他人引文"
+  },
+  {
+    "sample": "R107",
+    "sourceFile": "微信图片_20261119150443_266_2.jpg",
+    "songId": 3915678,
+    "title": "Broken Flowers",
+    "artists": [
+      {
+        "id": 86150,
+        "name": "Arktika"
+      }
+    ],
+    "album": {
+      "id": 395985,
+      "name": "Symmetry"
+    },
+    "verifiedAt": "2026-11-19",
+    "basis": "截图歌词“The stories our mothers told and the few things that we cannot hold”与 Broken Flowers 一致，Symmetry 封面一致。",
+    "scopeNote": "本人原评 · 叠字缺口保留；原文背景陈述不作为已核实资料"
   }
 ]

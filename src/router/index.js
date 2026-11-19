@@ -5,6 +5,7 @@ import { isLooseLoggedIn, isAccountLoggedIn } from '@/utils/auth';
 Vue.use(VueRouter);
 const routes = [
   { path: '/notes', name: 'notes', component: () => import('@/views/notes.vue') },
+  { path: '/notes/:id', name: 'originalNote', component: () => import('@/views/originalNote.vue') },
   { path: '/song/:id', name: 'songDetail', component: () => import('@/views/songDetail.vue') },
   { path: '/workbench', name: 'workbench', component: () => import('@/views/workbench.vue') },
   {
