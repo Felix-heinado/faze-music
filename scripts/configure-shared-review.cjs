@@ -3,10 +3,11 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
+const { sharedDetails } = require('../server/reviews.cjs');
 const root = path.resolve(__dirname, '..');
 const privateDirectory = path.join(root, '.secrets');
 const settings = JSON.parse(fs.readFileSync(path.join(privateDirectory, 'review-service.json'), 'utf8'));
-if (!/^[^\s]{6,512}$/.test(settings.token || '') || typeof settings.model !== 'string' || !settings.model.trim() || settings.model.length > 160 || /[\r\n]/.test(settings.model) || settings.provider !== 'sufe' || !['chat', 'responses'].includes(settings.protocol)) throw new Error('Complete local shared review setup first.');
+if (!sharedDetails(settings).available) throw new Error('Complete local shared review setup first.');
 const config = JSON.parse(fs.readFileSync(path.join(root, 'cloudbaserc.json'), 'utf8'));
 const target = config.functions.find(f => f.name === 'faze-music-web');
 const executable = path.join(process.env.APPDATA ? path.join(process.env.APPDATA, 'npm/node_modules') : '/usr/local/lib/node_modules', '@cloudbase/cli/dist/standalone/cli.js');

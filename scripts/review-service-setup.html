@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Faze 默认写评设置</title>
+  <style>
+    :root { --paper:#f8f7f5; --ink:#252328; --muted:#777; --accent:#a52d40; --line:#ddd; }
+    * { box-sizing:border-box; } body { margin:0;background:var(--paper);color:var(--ink);font:15px/1.8 system-ui,sans-serif; }
+    main { max-width:640px;margin:6vh auto;padding:30px; } small { color:var(--accent);letter-spacing:2px; }
+    h1 { font-size:30px;line-height:1.4; } p { color:var(--muted);font-size:13px; } label { display:block;margin-top:22px;font-size:13px; }
+    input,select,button { width:100%;font:inherit;padding:12px 15px;border:1px solid var(--line);border-radius:8px;background:white;color:inherit; }
+    button { margin-top:20px;cursor:pointer;background:var(--accent);color:white;border:0; } button:hover { filter:brightness(.93); }
+    button:disabled { opacity:.5;cursor:default; } input:focus,select:focus,button:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
+    #result { white-space:pre-line;color:var(--accent); } a { color:var(--accent); } @media(max-width:480px) { main { padding:24px;margin:20px auto; } h1 { font-size:26px; } }
+  </style>
+</head>
+<body>
+<main>
+  <small>FAZE / AI SETTINGS</small>
+  <h1>给每位听众，<br>一份默认写评额度。</h1>
+  <p>填写服务的 API 密钥，读取并选择默认模型。访问音乐软件的人会共用这份额度，也能在设置里换成自己的。</p>
+  <p>此页仅在你的电脑开放。共享密钥保存到服务端，不会显示给其他访问者。</p>
+  <form id="setup">
+    <label for="provider">默认服务</label>
+    <select id="provider"><option value="deepseek">DeepSeek 官方</option><option value="sufe">上财 TokenHub</option></select>
+    <label for="token" id="token-label">API 密钥</label>
+    <input id="token" type="password" maxlength="512" autocomplete="off" spellcheck="false" required>
+    <p id="hint"></p>
+    <button id="read" type="button">读取可用模型</button>
+    <label for="model">默认模型</label>
+    <select id="model" required><option value="">先读取模型</option></select>
+    <button id="save" disabled>保存默认额度</button>
+  </form>
+  <p id="result" role="status"></p>
+  <p><a id="keys" target="_blank" rel="noreferrer">创建 API 密钥 ↗</a></p>
+</main>
+<script>
+  const provider=document.querySelector('#provider'),token=document.querySelector('#token'),model=document.querySelector('#model'),result=document.querySelector('#result'),read=document.querySelector('#read'),save=document.querySelector('#save');
+  provider.value='__INITIAL_PROVIDER__';
+  function updateProvider() {
+    const official=provider.value==='deepseek';
+    token.value=''; save.disabled=true; model.replaceChildren(new Option('先读取模型',''));
+    document.querySelector('#token-label').textContent=official?'DeepSeek 官方 API 密钥':'学校 API 令牌';
+    token.placeholder=official?'粘贴 DeepSeek 开放平台创建的 API 密钥':'粘贴 TokenHub 中创建的令牌';
+    document.querySelector('#hint').textContent=official?'使用 DeepSeek 开放平台的 API 额度。学校 Token 和 DeepSeek 聊天账号不能直接作为官方 API 密钥。':'';
+    const link=document.querySelector('#keys');
+    link.href=official?'https://platform.deepseek.com/api_keys':'https://newapi.sufe.edu.cn/keys';
+    link.textContent=official?'打开 DeepSeek 开放平台创建密钥 ↗':'打开学校 TokenHub 创建令牌 ↗';
+    result.textContent='';
+  }
+  provider.onchange=updateProvider; updateProvider();
+  async function request(route,body) {
+    const response=await fetch(route,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,provider:provider.value})});
+    const data=await response.json(); if(!response.ok)throw Error(data.message); return data;
+  }
+  function busy(value) { read.disabled=value; provider.disabled=value; token.disabled=value; model.disabled=value; }
+  read.onclick=async()=>{
+    busy(true);save.disabled=true;result.textContent='正在读取可用模型…';
+    try {
+      const data=await request('/models',{token:token.value.trim()});
+      model.replaceChildren(...data.models.map(value=>new Option(value,value)));
+      const preferred=provider.value==='deepseek'?['deepseek-flash','deepseek-v4-flash','deepseek-chat']:['deepseek-v4-flash'];
+      model.value=preferred.find(value=>data.models.includes(value))||data.models[0]||'';
+      save.disabled=!data.models.length;result.textContent='已读取 '+data.models.length+' 个模型，选择后保存。';
+    } catch(error) { result.textContent=error.message; } finally { busy(false); }
+  };
+  token.oninput=()=>{save.disabled=true;};
+  document.querySelector('#setup').onsubmit=async event=>{
+    event.preventDefault();busy(true);save.disabled=true;result.textContent='正在保存…';
+    try { await request('/save',{token:token.value.trim(),model:model.value});token.value='';result.textContent='已保存。回到 Codex 后将继续完成线上配置。'; }
+    catch(error) { result.textContent=error.message;save.disabled=false; }
+    finally { busy(false); }
+  };
+</script>
+</body>
+</html>

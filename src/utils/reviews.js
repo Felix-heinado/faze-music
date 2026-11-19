@@ -53,6 +53,7 @@ export function modelKey(value, provider = 'sufe', storage = globalThis.localSto
 }
 export const reviewProviders = Object.freeze([
   { id: 'sufe', name: '上财 TokenHub', url: 'https://newapi.sufe.edu.cn/v1', keys: 'https://newapi.sufe.edu.cn/keys' },
+  { id: 'deepseek', name: 'DeepSeek 官方', url: 'https://api.deepseek.com', keys: 'https://platform.deepseek.com/api_keys' },
   { id: 'openai', name: 'OpenAI', url: 'https://api.openai.com/v1', keys: 'https://platform.openai.com/api-keys' },
   { id: 'nebula', name: 'API Nebula', url: 'https://apinebula.ai/v1', keys: 'https://apinebula.ai' },
 ]);

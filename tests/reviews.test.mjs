@@ -203,3 +203,37 @@ test('shared service hides its credential, pins operator provider/model and pres
   response = await post('generate', { credentialMode: 'shared', songId: '10' }); assert.equal(response.status, 503);
   assert.equal((await (await fetch(base + '/config')).json()).shared.available, false);
 });
+
+test('DeepSeek official generation uses its own endpoint, credential and non-thinking chat mode', async t => {
+  const calls = [];
+  const api = {
+    song_detail: async () => ({ body: { songs: [{ id: 10, name: '当前歌', ar: [], al: {} }] } }),
+    lyric: async () => ({ body: { lrc: { lyric: '这是当前歌的一段歌词，提供足够的文字材料用于写下这首歌的歌词解读。' } } }),
+  };
+  const getSharedConfig = () => ({ provider: 'deepseek', model: 'deepseek-flash', protocol: 'chat', token: 'official-owner-secret' });
+  const fetcher = async (url, options) => {
+    calls.push({ url, options });
+    return Response.json({ choices: [{ message: { content: '{"title":"","paragraphs":["从歌词出发的短评。"]}' }, finish_reason: 'stop' }] });
+  };
+  const app = express(); app.use(express.json()); registerReviewRoutes(app, { api, fetcher, getSharedConfig });
+  const server = app.listen(0, '127.0.0.1'); await new Promise(resolve => server.once('listening', resolve));
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  const base = `http://127.0.0.1:${server.address().port}/api/faze/reviews`;
+  const config = await (await fetch(base + '/config')).json();
+  assert.equal(config.shared.provider, 'deepseek'); assert.equal(config.shared.available, true);
+  assert.doesNotMatch(JSON.stringify(config), /official-owner-secret/);
+  const post = (body, key) => fetch(base + '/generate', { method: 'POST', headers: { 'Content-Type': 'application/json', ...(key ? { Authorization: 'Bearer ' + key } : {}) }, body: JSON.stringify(body) });
+  let response = await post({ credentialMode: 'shared', provider: 'sufe', model: 'school-model', songId: '10' });
+  assert.equal(response.status, 200); assert.equal((await response.json()).review.provider, 'deepseek');
+  assert.equal(calls[0].url, 'https://api.deepseek.com/chat/completions');
+  assert.equal(calls[0].options.headers.Authorization, 'Bearer official-owner-secret');
+  assert.deepEqual(JSON.parse(calls[0].options.body).thinking, { type: 'disabled' });
+  response = await post({ credentialMode: 'personal', provider: 'deepseek', model: 'deepseek-flash', protocol: 'chat', songId: '10' }, 'official-personal-secret');
+  assert.equal(response.status, 200);
+  assert.equal(calls[1].options.headers.Authorization, 'Bearer official-personal-secret');
+  assert.throws(() => validateInput({ provider: 'deepseek', protocol: 'responses' }), /Chat Completions/);
+  const storage = store(); modelKey('official-personal-secret', 'deepseek', storage);
+  modelKey('school-secret', 'sufe', storage);
+  assert.equal(modelKey(undefined, 'deepseek', storage), 'official-personal-secret');
+  assert.equal(modelKey(undefined, 'sufe', storage), 'school-secret');
+});

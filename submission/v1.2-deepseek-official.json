@@ -1,0 +1,178 @@
+{
+  "at": "2026-11-19T10:26:43.023Z",
+  "nodeTests": 23,
+  "productionBuild": "passed",
+  "localSettings": {
+    "checks": [
+      {
+        "name": "new visitors use shared defaults without entering a token",
+        "ok": true
+      },
+      {
+        "name": "shared generation uses same-origin service without browser credential",
+        "ok": true
+      },
+      {
+        "name": "personal choice, model and token survive reload",
+        "ok": true
+      },
+      {
+        "name": "personal settings apply on every song",
+        "ok": true
+      },
+      {
+        "name": "personal override sends only that visitor token",
+        "ok": true
+      },
+      {
+        "name": "provider changes restore only their own saved token",
+        "ok": true
+      },
+      {
+        "name": "clear deletes only selected provider credential",
+        "ok": true
+      },
+      {
+        "name": "DeepSeek official uses only Chat Completions",
+        "ok": true
+      },
+      {
+        "name": "DeepSeek official token and model survive reload independently",
+        "ok": true
+      },
+      {
+        "name": "restore defaults persists for next visit",
+        "ok": true
+      },
+      {
+        "name": "global AI settings fit 360x667",
+        "ok": true
+      },
+      {
+        "name": "global AI settings fit 390x844",
+        "ok": true
+      },
+      {
+        "name": "global AI settings fit 844x390",
+        "ok": true
+      },
+      {
+        "name": "another visitor stays on shared default with no personal token",
+        "ok": true
+      },
+      {
+        "name": "no browser script errors",
+        "ok": true
+      }
+    ],
+    "errors": [],
+    "modelCalls": "fixtures only"
+  },
+  "publicSettings": {
+    "checks": [
+      {
+        "name": "new visitors use shared defaults without entering a token",
+        "ok": true
+      },
+      {
+        "name": "shared generation uses same-origin service without browser credential",
+        "ok": true
+      },
+      {
+        "name": "personal choice, model and token survive reload",
+        "ok": true
+      },
+      {
+        "name": "personal settings apply on every song",
+        "ok": true
+      },
+      {
+        "name": "personal override sends only that visitor token",
+        "ok": true
+      },
+      {
+        "name": "provider changes restore only their own saved token",
+        "ok": true
+      },
+      {
+        "name": "clear deletes only selected provider credential",
+        "ok": true
+      },
+      {
+        "name": "DeepSeek official uses only Chat Completions",
+        "ok": true
+      },
+      {
+        "name": "DeepSeek official token and model survive reload independently",
+        "ok": true
+      },
+      {
+        "name": "restore defaults persists for next visit",
+        "ok": true
+      },
+      {
+        "name": "global AI settings fit 360x667",
+        "ok": true
+      },
+      {
+        "name": "global AI settings fit 390x844",
+        "ok": true
+      },
+      {
+        "name": "global AI settings fit 844x390",
+        "ok": true
+      },
+      {
+        "name": "another visitor stays on shared default with no personal token",
+        "ok": true
+      },
+      {
+        "name": "no browser script errors",
+        "ok": true
+      }
+    ],
+    "errors": [],
+    "modelCalls": "fixtures only"
+  },
+  "realPublic": {
+    "shared": {
+      "available": true,
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "protocol": "chat"
+    },
+    "models": {
+      "status": 200,
+      "elapsedMs": 244,
+      "count": 2,
+      "chosenAvailable": true
+    },
+    "generation": {
+      "status": 200,
+      "elapsedMs": 2483,
+      "songId": "1325905146",
+      "provider": "deepseek",
+      "model": "deepseek-flash",
+      "basis": "歌词解读",
+      "paragraphCount": 2
+    }
+  },
+  "setup": {
+    "provider": "deepseek",
+    "passwordField": true,
+    "mobile390": true,
+    "fixtureModelChoice": "deepseek-flash",
+    "savedByUser": true
+  },
+  "credentialAudit": {
+    "sharedStoredServerOnly": true,
+    "noBrowserAuthorizationForShared": true,
+    "sourceCredentialHits": 0,
+    "bundleCredentialHits": 0
+  },
+  "realPublicSettings": {
+    "provider": "DeepSeek 官方",
+    "model": "deepseek-flash",
+    "ownerKeyFieldAbsent": true
+  }
+}

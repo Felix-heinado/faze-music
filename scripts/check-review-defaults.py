@@ -52,6 +52,12 @@ with sync_playwright() as p:
         check('provider changes restore only their own saved token',page.get_by_label('API 令牌',exact=True).input_value()=='fixture-openai-token')
         page.get_by_role('button',name='清除令牌',exact=True).click()
         check('clear deletes only selected provider credential','openai' not in json.loads(page.evaluate('localStorage.getItem("faze.review-keys.v1")')) and json.loads(page.evaluate('localStorage.getItem("faze.review-keys.v1")'))['sufe']=='fixture-sufe-token')
+        page.get_by_label('接口类型',exact=True).select_option('responses')
+        page.get_by_label('模型服务',exact=True).select_option('deepseek')
+        check('DeepSeek official uses only Chat Completions',page.get_by_label('接口类型',exact=True).input_value()=='chat' and page.get_by_label('接口类型',exact=True).is_disabled())
+        page.get_by_label('API 令牌',exact=True).fill('fixture-deepseek-token');page.get_by_label('模型名称',exact=True).fill('deepseek-flash');page.get_by_role('button',name='保存设置',exact=True).click()
+        page.reload(wait_until='domcontentloaded');page.locator('.global-review-settings').wait_for()
+        check('DeepSeek official token and model survive reload independently',page.get_by_label('模型服务',exact=True).input_value()=='deepseek' and page.get_by_label('API 令牌',exact=True).input_value()=='fixture-deepseek-token' and page.get_by_label('模型名称',exact=True).input_value()=='deepseek-flash' and json.loads(page.evaluate('localStorage.getItem("faze.review-keys.v1")'))['sufe']=='fixture-sufe-token')
         page.get_by_role('button',name='恢复默认额度',exact=True).click();page.reload(wait_until='domcontentloaded');page.locator('.global-review-settings').wait_for()
         check('restore defaults persists for next visit',page.get_by_label('额度来源',exact=True).input_value()=='shared')
         for width,height in [(360,667),(390,844),(844,390)]:
