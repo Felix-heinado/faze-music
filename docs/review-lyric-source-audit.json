@@ -1,0 +1,23 @@
+{
+  "songId": "3371656926",
+  "title": "スピリチュアルペイン",
+  "source": {
+    "label": "作者发布的歌词",
+    "url": "https://www.youtube.com/watch?v=V0bp6iKoFXI"
+  },
+  "retrievedAt": "2026-11-19",
+  "sourceTitle": "記憶003｜ スピリチュアルペイン feat.初音ミク",
+  "channel": "白桜ユキ / 茉莉花",
+  "channelId": "UCbCVu5pHjx7QROx5DE4Tjxg",
+  "verifiedArtistBadge": true,
+  "matchEvidence": [
+    "网易云歌名与作者发布的视频标题一致",
+    "网易云音乐人茉莉花与作者官方音乐人频道名称一致",
+    "网易云作词白桜ユキ/桜花、作曲Yuki Hakuou(ouka)与作者视频署名一致",
+    "演唱均为初音ミク",
+    "作者视频说明中的【歌詞】完整正文，未人工补写或转录视频字幕"
+  ],
+  "lyricsSha256": "1d01bc491fe8fd4032be60acf08b3d17f24967788b34e9ebb221b3e1619271ac",
+  "nonemptyLines": 39,
+  "scope": "仅在所核对的歌曲ID、标题、艺人ID和专辑ID全部匹配且网易云缺歌词时使用；歌词无时间轴，不提供试听结论。"
+}

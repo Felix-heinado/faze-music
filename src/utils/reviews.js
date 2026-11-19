@@ -15,7 +15,7 @@ export function validNote(note, id) {
   if (!Array.isArray(note.paragraphs) || !note.paragraphs.length || note.paragraphs.length > 16 || note.paragraphs.some(p => typeof p !== 'string' || !p.trim() || p.length > 8000)) return null;
   return { songId: String(id), title: clean(note.title, 100), paragraphs: note.paragraphs.map(p => p.trim()), kind: note.kind,
     author: 'FAZE', generated: note.generated === true || note.kind === 'draft', provider: clean(note.provider, 40), model: clean(note.model, 160),
-    basis: clean(note.basis, 60), updatedAt: Number(note.updatedAt) || 0, sourceIds: Array.isArray(note.sourceIds) ? note.sourceIds.filter(s => /^R\d{3}$/.test(s)).slice(0, 8) : [] };
+    basis: clean(note.basis, 60), ...(/^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/.test(note.lyricSource?.url || '') ? { lyricSource: { label: clean(note.lyricSource.label, 60), url: note.lyricSource.url } } : {}), updatedAt: Number(note.updatedAt) || 0, sourceIds: Array.isArray(note.sourceIds) ? note.sourceIds.filter(s => /^R\d{3}$/.test(s)).slice(0, 8) : [] };
 }
 
 export function readNote(storage, id) {
@@ -115,11 +115,11 @@ export async function reviewRequest(action, payload, key, signal) {
     const response = await fetch(`/api/faze/reviews/${school ? 'prepare' : action}`, { method: 'POST', credentials: 'omit', signal: controller.signal,
       headers: { 'Content-Type': 'application/json', ...(!school && payload.credentialMode !== 'shared' ? { Authorization: `Bearer ${key}` } : {}) }, body: JSON.stringify(payload) });
     const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(data.message || '写评服务暂时不可用，请稍后重试。');
+    if (!response.ok) throw Object.assign(new Error(data.message || '写评服务暂时不可用，请稍后重试。'), { code: data.code });
     if (school) {
       if (String(data.songId) !== String(payload.songId) || data.body?.model !== payload.model) throw new Error('生成材料与当前歌曲或模型不匹配，请重试。');
       const result = await schoolRequest(payload.protocol === 'responses' ? 'responses' : 'chat/completions', data.body, key, controller.signal);
-      return { review: { ...parseGeneratedReview(result, payload.protocol), songId: String(payload.songId), kind: 'draft', generated: true, author: 'FAZE', provider: 'sufe', model: payload.model, basis: data.basis, updatedAt: Date.now(), sourceIds: [] } };
+      return { review: { ...parseGeneratedReview(result, payload.protocol), songId: String(payload.songId), kind: 'draft', generated: true, author: 'FAZE', provider: 'sufe', model: payload.model, basis: data.basis, ...(data.lyricSource ? { lyricSource: data.lyricSource } : {}), updatedAt: Date.now(), sourceIds: [] } };
     }
     return data;
   } catch (error) {

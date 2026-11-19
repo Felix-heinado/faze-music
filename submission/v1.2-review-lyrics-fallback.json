@@ -1,0 +1,274 @@
+{
+  "songId": "3371656926",
+  "title": "スピリチュアルペイン",
+  "nodeTests": 25,
+  "productionBuild": "passed",
+  "localRegression": {
+    "checks": [
+      {
+        "name": "original collection exposes all 107 source fragments",
+        "ok": true
+      },
+      {
+        "name": "all 17 contextual originals stay readable without guessed song links",
+        "ok": true
+      },
+      {
+        "name": "secret base keeps full original and states four-version ambiguity",
+        "ok": true
+      },
+      {
+        "name": "context original supports reload and links only to confirmed album",
+        "ok": true
+      },
+      {
+        "name": "recording filter counts fragments independently from 89 recordings",
+        "ok": true
+      },
+      {
+        "name": "two LET IT OUT originals remain separately attributed",
+        "ok": true
+      },
+      {
+        "name": "collection search narrows to the actual song",
+        "ok": true
+      },
+      {
+        "name": "original retains exact passage and attribution",
+        "ok": true
+      },
+      {
+        "name": "editing persists under current song and retains original provenance",
+        "ok": true
+      },
+      {
+        "name": "restore recovers complete original",
+        "ok": true
+      },
+      {
+        "name": "sped-up version does not inherit original",
+        "ok": true
+      },
+      {
+        "name": "missing model credentials open helpful settings without a request",
+        "ok": true
+      },
+      {
+        "name": "draft is marked as AI and saved for current song",
+        "ok": true
+      },
+      {
+        "name": "school key goes only to school and prompt uses current server evidence",
+        "ok": true
+      },
+      {
+        "name": "export contains note and song without key",
+        "ok": true
+      },
+      {
+        "name": "changing songs never shows previous draft",
+        "ok": true
+      },
+      {
+        "name": "returning restores cached draft without model call",
+        "ok": true
+      },
+      {
+        "name": "reload preserves draft, model and saved personal token",
+        "ok": true
+      },
+      {
+        "name": "personal token persists only in dedicated browser credential storage",
+        "ok": true
+      },
+      {
+        "name": "provider failure preserves previous draft and supports retry",
+        "ok": true
+      },
+      {
+        "name": "cancel keeps previous draft intact",
+        "ok": true
+      },
+      {
+        "name": "switching songs during generation cancels old response",
+        "ok": true
+      },
+      {
+        "name": "review settings fit 390x844",
+        "ok": true
+      },
+      {
+        "name": "review settings fit 360x667",
+        "ok": true
+      },
+      {
+        "name": "review settings fit 844x390",
+        "ok": true
+      },
+      {
+        "name": "clear token removes persisted credential",
+        "ok": true
+      },
+      {
+        "name": "draft removal returns to per-song empty state",
+        "ok": true
+      },
+      {
+        "name": "mobile collection fits viewport",
+        "ok": true
+      },
+      {
+        "name": "context original fits 360x667",
+        "ok": true
+      },
+      {
+        "name": "context original fits 390x844",
+        "ok": true
+      },
+      {
+        "name": "context original fits 844x390",
+        "ok": true
+      },
+      {
+        "name": "unresolved song context is discoverable without becoming current-song original",
+        "ok": true
+      },
+      {
+        "name": "no uncaught browser errors",
+        "ok": true
+      }
+    ],
+    "errors": [],
+    "model_calls": "browser fixtures; no real model token used"
+  },
+  "localMissingLyrics": {
+    "checks": [
+      {
+        "name": "missing-lyrics response explains the cause without claiming a model call",
+        "ok": true
+      },
+      {
+        "name": "missing lyrics reveal supplemental text and listening notes together",
+        "ok": true
+      },
+      {
+        "name": "supplemental text stays associated with the current recording",
+        "ok": true
+      },
+      {
+        "name": "generated draft identifies supplemental text as its basis",
+        "ok": true
+      },
+      {
+        "name": "saved draft retains supplemental attribution after reload",
+        "ok": true
+      },
+      {
+        "name": "supplemental inputs fit 360x667",
+        "ok": true
+      },
+      {
+        "name": "supplemental inputs fit 390x844",
+        "ok": true
+      },
+      {
+        "name": "supplemental inputs fit 844x390",
+        "ok": true
+      },
+      {
+        "name": "switching recordings clears supplemental text",
+        "ok": true
+      },
+      {
+        "name": "no uncaught browser errors",
+        "ok": true
+      }
+    ],
+    "errors": [],
+    "modelCalls": "fixture only"
+  },
+  "publicMissingLyrics": {
+    "checks": [
+      {
+        "name": "missing-lyrics response explains the cause without claiming a model call",
+        "ok": true
+      },
+      {
+        "name": "missing lyrics reveal supplemental text and listening notes together",
+        "ok": true
+      },
+      {
+        "name": "supplemental text stays associated with the current recording",
+        "ok": true
+      },
+      {
+        "name": "generated draft identifies supplemental text as its basis",
+        "ok": true
+      },
+      {
+        "name": "saved draft retains supplemental attribution after reload",
+        "ok": true
+      },
+      {
+        "name": "supplemental inputs fit 360x667",
+        "ok": true
+      },
+      {
+        "name": "supplemental inputs fit 390x844",
+        "ok": true
+      },
+      {
+        "name": "supplemental inputs fit 844x390",
+        "ok": true
+      },
+      {
+        "name": "switching recordings clears supplemental text",
+        "ok": true
+      },
+      {
+        "name": "no uncaught browser errors",
+        "ok": true
+      }
+    ],
+    "errors": [],
+    "modelCalls": "fixture only"
+  },
+  "sourceAudit": {
+    "songId": "3371656926",
+    "title": "スピリチュアルペイン",
+    "source": {
+      "label": "作者发布的歌词",
+      "url": "https://www.youtube.com/watch?v=V0bp6iKoFXI"
+    },
+    "retrievedAt": "2026-11-19",
+    "sourceTitle": "記憶003｜ スピリチュアルペイン feat.初音ミク",
+    "channel": "白桜ユキ / 茉莉花",
+    "channelId": "UCbCVu5pHjx7QROx5DE4Tjxg",
+    "verifiedArtistBadge": true,
+    "matchEvidence": [
+      "网易云歌名与作者发布的视频标题一致",
+      "网易云音乐人茉莉花与作者官方音乐人频道名称一致",
+      "网易云作词白桜ユキ/桜花、作曲Yuki Hakuou(ouka)与作者视频署名一致",
+      "演唱均为初音ミク",
+      "作者视频说明中的【歌詞】完整正文，未人工补写或转录视频字幕"
+    ],
+    "lyricsSha256": "1d01bc491fe8fd4032be60acf08b3d17f24967788b34e9ebb221b3e1619271ac",
+    "nonemptyLines": 39,
+    "scope": "仅在所核对的歌曲ID、标题、艺人ID和专辑ID全部匹配且网易云缺歌词时使用；歌词无时间轴，不提供试听结论。"
+  },
+  "realPublic": {
+    "status": 200,
+    "elapsedMs": 2865,
+    "songId": "3371656926",
+    "model": "deepseek-flash",
+    "basis": "歌词解读",
+    "paragraphCount": 2,
+    "lyricSource": {
+      "label": "作者发布的歌词",
+      "url": "https://www.youtube.com/watch?v=V0bp6iKoFXI"
+    },
+    "savedAndReloaded": true,
+    "errors": []
+  },
+  "limits": "Verified author lyrics are a recording-specific text fallback for review generation; no audio analysis or playback timeline added."
+}

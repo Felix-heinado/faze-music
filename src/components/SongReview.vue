@@ -4,7 +4,7 @@
     <template v-if="review && !editing">
       <h3 v-if="review.title">{{ review.title }}</h3>
       <div class="review-body"><template v-if="review === original && original.passages"><div v-for="passage in original.passages" :key="passage.sourceIds.join('-')" class="review-passage"><p v-for="(paragraph,index) in passage.paragraphs" :key="index">{{ paragraph }}</p><p class="review-source">{{ passage.sourceNote }} · {{ passage.sourceIds.join(' / ') }}</p></div></template><template v-else><p v-for="(paragraph,index) in review.paragraphs" :key="index">{{ paragraph }}</p></template></div>
-      <p v-if="!(review === original && original.passages)" class="review-source">{{ sourceLabel }}</p>
+      <p v-if="!(review === original && original.passages)" class="review-source">{{ sourceLabel }}<template v-if="review.lyricSource"> · <a :href="review.lyricSource.url" target="_blank" rel="noopener noreferrer">{{ review.lyricSource.label }} ↗</a></template></p>
     </template>
     <div v-else-if="!editing" class="review-pending"><span class="review-mark" aria-hidden="true">“</span><div><p>「{{ track.name }}」的听后记，留在这里。</p><small>从一句听感开始，也可以按我的文风起草。</small></div></div>
 
@@ -24,9 +24,11 @@
     <p v-if="notice" class="review-notice" role="status">{{ notice }}</p>
 
     <div v-show="settingsOpen" class="review-settings">
-      <review-model-settings ref="modelSettings" :disabled="generating" @change="updateModel" />
       <label class="listening-label">这首歌的听感笔记 <span>可选 · {{ notes.length }}/1600</span><textarea v-model="notes" rows="3" maxlength="1600" :disabled="generating" placeholder="比如：前半段清音吉他贴着低声人声，第二遍副歌鼓进来，我更喜欢前面的克制。"></textarea></label>
-      <p class="settings-footnote">没有笔记时，会从当前歌词写短评；想写编曲、人声或纯音乐，补充一两句实际听感。发送内容为当前歌的资料、歌词、文风例句及笔记。</p>
+      <button v-if="!lyricsOpen" class="supplement-toggle" style="margin-top:18px;font-size:12px;min-height:36px" @click="lyricsOpen = true">补充这首歌的歌词 +</button>
+      <label v-if="lyricsOpen" class="listening-label">补充这首歌的歌词 <span>可选 · {{ supplementalLyrics.length }}/4000</span><textarea v-model="supplementalLyrics" rows="5" maxlength="4000" :disabled="generating" placeholder="粘贴这首歌的歌词正文，原文或译文都可以；只用于当前歌曲的草稿。"></textarea></label>
+      <p class="settings-footnote">有歌词时可以直接写歌词解读；缺少歌词时，可补充正文或实际听感。补充的歌词会注明来源，AI 不会据此推断演唱或编曲。</p>
+      <review-model-settings ref="modelSettings" :disabled="generating" @change="updateModel" />
     </div>
 
     <div class="review-bottom">
@@ -47,7 +49,7 @@ export default {
   components: { ReviewModelSettings },
   props: { track: { type: Object, required: true } },
   data: () => ({ saved: null, unsaved: null, editing: false, editTitle: '', editText: '', error: '', notice: '', generating: false, loadingModels: false,
-    settingsOpen: false, settings: { credentialMode: 'shared', provider: 'sufe', model: '', protocol: 'chat' }, key: '', shared: { available: false }, notes: '' }),
+    settingsOpen: false, settings: { credentialMode: 'shared', provider: 'sufe', model: '', protocol: 'chat' }, key: '', shared: { available: false }, notes: '', lyricsOpen: false, supplementalLyrics: '' }),
   computed: {
     id() { return String(this.track.id); },
     original() { return originalForTrack(this.track, songReviews); },
@@ -72,14 +74,14 @@ export default {
       this.generating = true;
       const controller = this.requestController = new AbortController();
       try {
-        const data = await reviewRequest('generate', { ...(this.settings.credentialMode === 'shared' ? { credentialMode: 'shared' } : this.settings), songId: this.id, notes: this.notes }, this.key, controller.signal);
+        const data = await reviewRequest('generate', { ...(this.settings.credentialMode === 'shared' ? { credentialMode: 'shared' } : this.settings), songId: this.id, notes: this.notes, supplementalLyrics: this.supplementalLyrics }, this.key, controller.signal);
         if (controller.signal.aborted) return;
         const note = validNote(data.review, this.id);
         if (!note) throw new Error('返回的评价与当前歌曲不匹配，请重新生成。');
         this.unsaved = note;
         try { this.saved = writeNote(localStorage, this.id, note); this.unsaved = null; this.notice = '草稿已保存，听一遍再改成你想说的话。'; }
         catch { this.error = '草稿已生成，但浏览器保存失败。请导出这篇，避免刷新后丢失。'; }
-      } catch (error) { if (controller === this.requestController && !controller.signal.aborted && error.name !== 'AbortError') { this.error = error.message; if (/笔记|歌词材料/.test(error.message)) this.settingsOpen = true; } }
+      } catch (error) { if (controller === this.requestController && !controller.signal.aborted && error.name !== 'AbortError') { this.error = error.message; if (/^LYRICS_/.test(error.code || '')) { this.settingsOpen = true; this.lyricsOpen = true; } else if (/笔记|歌词材料/.test(error.message)) this.settingsOpen = true; } }
       finally { if (controller === this.requestController) this.generating = false; }
     },
     cancel() { this.requestController?.abort(); this.generating = false; this.loadingModels = false; },

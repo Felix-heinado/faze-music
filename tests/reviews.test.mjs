@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { originalForTrack, writeNote, readNote, readModelSettings, saveModelSettings, modelKey, parseGeneratedReview, MODEL_KEYS_STORAGE_KEY, reviewRequest } from '../src/utils/reviews.js';
 const require = createRequire(import.meta.url);
-const { registerReviewRoutes, validateInput, lyricText, buildMessages, parseReview, outputText, upstream } = require('../server/reviews.cjs');
+const { registerReviewRoutes, validateInput, lyricText, reviewLyrics, buildMessages, parseReview, outputText, upstream } = require('../server/reviews.cjs');
 const express = require('express');
 const catalog = JSON.parse(await readFile(new URL('../src/data/originalReviews.json', import.meta.url), 'utf8'));
 const journal = JSON.parse(await readFile(new URL('../src/data/reviewJournal.json', import.meta.url), 'utf8'));
@@ -159,7 +159,7 @@ test('generation route uses server-fetched song evidence, rejects missing materi
   lyrics = '纯音乐，请欣赏'; const before = calls.length;
   response = await post('generate', { provider: 'sufe', model: 'school-model', songId: '11' }, 'fake-key-instrumental'); assert.equal(response.status, 422); assert.equal(calls.length, before);
   response = await post('generate', { provider: 'sufe', model: 'school-model', songId: '11', notes: '前半段吉他分解，后半段贝斯更突出。' }, 'fake-key-notes');
-  assert.equal(response.status, 200); assert.equal((await response.json()).review.basis, '歌词与听感笔记');
+  assert.equal(response.status, 200); assert.equal((await response.json()).review.basis, '听感笔记');
   response = await post('generate', { provider: 'sufe', model: 'school-model', songId: '11' }, 'fake-key-notes'); assert.equal(response.status, 429);
   const callCount = calls.length;
   response = await post('prepare', { provider: 'sufe', model: 'school-model', songId: '11', notes: '这首纯音乐的吉他分解很克制。' });
@@ -236,4 +236,64 @@ test('DeepSeek official generation uses its own endpoint, credential and non-thi
   modelKey('school-secret', 'sufe', storage);
   assert.equal(modelKey(undefined, 'deepseek', storage), 'official-personal-secret');
   assert.equal(modelKey(undefined, 'sufe', storage), 'school-secret');
+});
+
+test('review lyrics use the alternate endpoint and YRC, distinguish failed fetches, and accept attributed supplemental text', async t => {
+  const actualCredits = '[00:00.00-1] 作词 : 白桜ユキ/桜花\n[00:00.00-1] 作曲 : Yuki Hakuou(ouka)\n';
+  assert.equal(lyricText(actualCredits), '');
+  const text = 'それでも今日を生きていくんだ\n言えない言葉を抱きしめていた\n遠くの光をまだ探している';
+  const yrc = text.split('\n').map((line,i) => `[${i*2000},2000](${i*2000},2000,0)${line}`).join('\n');
+  assert.equal(reviewLyrics({ lrc: { lyric: actualCredits }, yrc: { lyric: yrc } }), text);
+  let source = 'alternate'; const calls = []; const lyricCalls = [];
+  const api = {
+    song_detail: async () => ({ body: { songs: [{ id: 3371656926, name: 'スピリチュアルペイン', ar: [], al: {} }] } }),
+    lyric: async input => { lyricCalls.push(input); if (source === 'failed') throw Error('offline'); return { body: { code: 200, lrc: { lyric: actualCredits } } }; },
+    lyric_new: async input => { lyricCalls.push(input); if (source === 'failed') throw Error('offline'); return { body: { code: 200, yrc: { lyric: source === 'alternate' ? yrc : '' } } }; },
+  };
+  const fetcher = async (url, options) => { calls.push({ url, options }); return Response.json({ choices: [{ message: { content: '{"title":"","paragraphs":["依据当前歌词的草稿。"]}' }, finish_reason: 'stop' }] }); };
+  const app = express(); app.use(express.json()); registerReviewRoutes(app, { api, fetcher });
+  const server = app.listen(0, '127.0.0.1'); await new Promise(resolve => server.once('listening', resolve));
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  const base = `http://127.0.0.1:${server.address().port}/api/faze/reviews`;
+  const post = (action, body = {}) => fetch(base + '/' + action, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer fixture-' + action }, body: JSON.stringify({ provider: 'sufe', model: 'school-model', songId: '3371656926', ...body }) });
+  let response = await post('prepare'); assert.equal(response.status, 200);
+  let prepared = await response.json(); let evidence = JSON.parse(prepared.body.messages[1].content).evidence;
+  assert.equal(evidence.lyrics, text); assert.equal(evidence.lyricsSource, '网易云歌词');
+  assert.ok(lyricCalls.every(input => input.id === '3371656926' && input.cookie === undefined));
+  source = 'empty'; response = await post('generate'); assert.equal(response.status, 422);
+  const missing = await response.json(); assert.equal(missing.code, 'LYRICS_MISSING'); assert.match(missing.message, /未调用 AI/); assert.equal(calls.length, 0);
+  source = 'failed'; response = await post('prepare'); assert.equal(response.status, 502); assert.equal((await response.json()).code, 'LYRICS_UNAVAILABLE');
+  response = await post('prepare', { supplementalLyrics: text, title: 'forged-title' }); assert.equal(response.status, 200);
+  prepared = await response.json(); evidence = JSON.parse(prepared.body.messages[1].content).evidence;
+  assert.equal(prepared.basis, '补充歌词解读'); assert.equal(evidence.lyrics, text); assert.equal(evidence.lyricsSource, '用户补充，未独立核对'); assert.equal(evidence.title, 'スピリチュアルペイン');
+  response = await post('prepare', { notes: '鼓的节奏很密，人声贴在前面。' }); assert.equal(response.status, 200); assert.equal((await response.json()).basis, '听感笔记');
+  response = await post('prepare', { supplementalLyrics: 'x'.repeat(4001) }); assert.equal(response.status, 400);
+  assert.equal(calls.length, 0, 'missing evidence and prepared requests never consume model quota');
+});
+
+test('verified artist lyrics apply only to the exact recording and preserve their source in saved drafts', async t => {
+  const { verifiedReviewLyrics } = require('../server/review-lyric-sources.cjs');
+  const track = { id: 3371656926, name: 'スピリチュアルペイン', ar: [{ id: 56565636 }, { id: 159692 }], al: { id: 371722662 } };
+  const entry = verifiedReviewLyrics(track); assert.ok(entry);
+  assert.equal(createHash('sha256').update(entry.lyrics).digest('hex'), entry.lyricsSha256);
+  assert.equal(verifiedReviewLyrics({ ...track, id: 1 }), null);
+  assert.equal(verifiedReviewLyrics({ ...track, name: track.name + ' (Live)' }), null);
+  assert.equal(verifiedReviewLyrics({ ...track, ar: [{ id: 1 }] }), null);
+  assert.equal(verifiedReviewLyrics({ ...track, al: { id: 1 } }), null);
+  let official = '';
+  const api = { song_detail: async () => ({ body: { songs: [track] } }), lyric: async () => ({ body: { lrc: { lyric: official } } }), lyric_new: async () => ({ body: { lrc: { lyric: '' } } }) };
+  const app = express(); app.use(express.json()); registerReviewRoutes(app, { api });
+  const server = app.listen(0, '127.0.0.1'); await new Promise(resolve => server.once('listening', resolve));
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  const post = body => fetch(`http://127.0.0.1:${server.address().port}/api/faze/reviews/prepare`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ provider: 'sufe', model: 'school-model', songId: '3371656926', ...body }) });
+  let response = await post({}); assert.equal(response.status, 200);
+  let prepared = await response.json();
+  assert.deepEqual(prepared.lyricSource, entry.source); assert.equal(JSON.parse(prepared.body.messages[1].content).evidence.lyrics, entry.lyrics);
+  assert.equal(prepared.basis, '歌词解读');
+  const storage = store();writeNote(storage, track.id, { songId: track.id, kind: 'draft', paragraphs: ['草稿。'], lyricSource: prepared.lyricSource });
+  assert.deepEqual(readNote(storage, track.id).lyricSource, entry.source);
+  writeNote(storage, track.id, { songId: track.id, kind: 'draft', paragraphs: ['草稿。'], lyricSource: { label: '不安全', url: 'javascript:alert(1)' } });
+  assert.equal(readNote(storage, track.id).lyricSource, undefined);
+  official = '后来网易云补上的歌词正文，已经能够提供完整的当前歌曲材料用于歌词解读。';
+  response = await post({}); prepared = await response.json();assert.equal(prepared.lyricSource, undefined);assert.equal(JSON.parse(prepared.body.messages[1].content).evidence.lyrics, official);
 });
