@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { originalForTrack, writeNote, readNote, readModelSettings, saveModelSettings, modelKey, parseGeneratedReview, MODEL_KEYS_STORAGE_KEY, reviewRequest } from '../src/utils/reviews.js';
+import { originalForTrack, writeNote, readNotes, readModelSettings, saveModelSettings, modelKey, parseGeneratedReview, MODEL_KEYS_STORAGE_KEY, reviewRequest } from '../src/utils/reviews.js';
 const require = createRequire(import.meta.url);
 const { registerReviewRoutes, validateInput, lyricText, reviewLyrics, buildMessages, parseReview, outputText, upstream } = require('../server/reviews.cjs');
 const express = require('express');
@@ -38,9 +38,8 @@ test('all 107 source fragments remain readable and byte-identical, including con
     assert.equal(createHash('sha256').update(entry.paragraphs.join('\n\n')).digest('hex'), source.textSha256, source.id);
     if (entry.songId) {
       assert.ok(catalog[entry.songId].sourceIds.includes(entry.id));
-      assert.equal(catalog[entry.songId].author, 'heinado');
-    }
-    else assert.equal(entry.matchStatus, 'context');
+      assert.equal(catalog[entry.songId].author, undefined);
+    } else assert.equal(entry.matchStatus, 'context');
   }
   assert.equal(journal.filter(e => e.songId).length, 106);
   assert.equal(journal.filter(e => !e.songId).length, 1);
@@ -76,23 +75,38 @@ test('chapter labels, cover, release and BPM distinguish verified editions', () 
   assert.match(catalog['1993532275'].sourceNote, /另一首 Triage/);
 });
 
-test('per-song notes survive reload, edits preserve AI provenance and originals are immutable', () => {
-  const storage = store(); const note = { songId: '10', kind: 'draft', title: '一处转折', paragraphs: ['具体的听感。'], model: 'school-model', generated: true, apiKey: 'must-not-save', cookie: 'private' };
-  writeNote(storage, '10', note); writeNote(storage, '11', { ...note, songId: '11', paragraphs: ['另一首歌。'] });
-  assert.equal(readNote(storage, '10').paragraphs[0], '具体的听感。');
-  assert.equal(readNote(storage, '11').paragraphs[0], '另一首歌。');
-  assert.equal(readNote(storage, '12'), null);
-  assert.ok(readNote(storage, '10').generated);
-  const legacy = { songId: '13', kind: 'edited-original', paragraphs: ['早期浏览器里的修改稿。'], sourceIds: ['R003'], author: 'FAZE' };
-  storage.setItem('faze.song-notes.v1', JSON.stringify({ ...JSON.parse(storage.getItem('faze.song-notes.v1')), 13: legacy }));
-  assert.deepEqual(readNote(storage, '13').sourceIds, ['R003']);
-  assert.equal(readNote(storage, '13').author, undefined);
-  assert.deepEqual(readNote(storage, '13').paragraphs, legacy.paragraphs);
+test('saved reviews preserve multiple versions, metadata and older per-song records', () => {
+  const storage = store();
+  const track = { id: 10, name: '歌曲名称', ar: [{ name: '音乐人' }], al: { name: '专辑' } };
+  const legacy = { songId: '10', kind: 'edited-original', paragraphs: ['旧版文字。'], sourceIds: ['R003'], author: 'FAZE' };
+  storage.setItem('faze.song-notes.v1', JSON.stringify({ 10: legacy }));
+  const note = { songId: '10', kind: 'draft', title: '一处转折', paragraphs: ['具体的听感。'], model: 'school-model', generated: true, apiKey: 'must-not-save', cookie: 'private', updatedAt: 2, track };
+  const ai = writeNote(storage, '10', note);
+  const handwritten = writeNote(storage, '10', { ...note, kind: 'personal', generated: false, paragraphs: ['手写乐评。'], updatedAt: 1 });
+  writeNote(storage, '11', { ...note, songId: '11' });
+  assert.notEqual(ai.id, handwritten.id);
+  assert.deepEqual(readNotes(storage, 10).map(item => item.paragraphs[0]), ['具体的听感。', '手写乐评。', '旧版文字。']);
+  const other = readNotes(storage, 11)[0];
+  assert.equal(other.track, undefined);
+  assert.equal(readNotes(storage, 12).length, 0);
+  const [draft, , previous] = readNotes(storage, 10);
+  assert.equal(draft.track.name, track.name);
+  assert.ok(draft.generated);
+  assert.equal(previous.id, 'legacy');
+  assert.deepEqual(previous.sourceIds, ['R003']);
+  assert.equal(previous.author, undefined);
   assert.doesNotMatch([...storage.data.values()].join(''), /must-not-save|private|apiKey/);
   assert.throws(() => writeNote(storage, '10', { ...note, songId: '11' }));
   assert.throws(() => writeNote(storage, '10', { ...note, paragraphs: [12] }));
-  writeNote(storage, '10', null); assert.equal(readNote(storage, '10'), null); assert.ok(readNote(storage, '11'));
-  storage.setItem('faze.song-notes.v1', '{broken'); assert.equal(readNote(storage, '10'), null);
+  const edited = writeNote(storage, '10', { ...handwritten, paragraphs: ['修改后的手写乐评。'], updatedAt: 3 });
+  assert.equal(edited.id, handwritten.id);
+  assert.equal(readNotes(storage, 10).length, 3);
+  assert.equal(readNotes(storage, 10)[0].paragraphs[0], '修改后的手写乐评。');
+  writeNote(storage, '10', null, ai.id);
+  assert.deepEqual(readNotes(storage, 10).map(item => item.id), [handwritten.id, 'legacy']);
+  assert.equal(readNotes(storage).length, 3);
+  storage.setItem('faze.song-notes.v1', '{broken');
+  assert.deepEqual(readNotes(storage, 10), []);
   assert.equal(catalog['3956911'].kind, 'original');
 });
 
@@ -317,9 +331,9 @@ test('verified artist lyrics apply only to the exact recording and preserve thei
   assert.deepEqual(prepared.lyricSource, entry.source); assert.equal(JSON.parse(prepared.body.messages[1].content).evidence.lyrics, entry.lyrics);
   assert.equal(prepared.basis, '歌词解读');
   const storage = store();writeNote(storage, track.id, { songId: track.id, kind: 'draft', paragraphs: ['草稿。'], lyricSource: prepared.lyricSource });
-  assert.deepEqual(readNote(storage, track.id).lyricSource, entry.source);
-  writeNote(storage, track.id, { songId: track.id, kind: 'draft', paragraphs: ['草稿。'], lyricSource: { label: '不安全', url: 'javascript:alert(1)' } });
-  assert.equal(readNote(storage, track.id).lyricSource, undefined);
+  assert.deepEqual(readNotes(storage, track.id)[0].lyricSource, entry.source);
+  writeNote(storage, track.id, { ...readNotes(storage, track.id)[0], lyricSource: { label: '不安全', url: 'javascript:alert(1)' } });
+  assert.equal(readNotes(storage, track.id)[0].lyricSource, undefined);
   official = '后来网易云补上的歌词正文，已经能够提供完整的当前歌曲材料用于歌词解读。';
   response = await post({}); prepared = await response.json();assert.equal(prepared.lyricSource, undefined);assert.equal(JSON.parse(prepared.body.messages[1].content).evidence.lyrics, official);
 });

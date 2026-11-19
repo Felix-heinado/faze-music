@@ -1,7 +1,7 @@
 <template>
   <div class="workbench">
     <header class="workbench-header"><div><small>YOUR MUSIC, YOUR WAY</small><h1>音乐工作台<span>.</span></h1><p>把正在听的、想再听的，都放在手边。</p></div><div class="backup-actions"><button @click="exportBackup">导出备份 ↓</button><button @click="$refs.importFile.click()">导入备份 ↑</button><input ref="importFile" type="file" accept="application/json,.json" hidden @change="importBackup" /></div></header>
-    <router-link class="notes-entry" to="/notes">heinado 的乐评 ↗</router-link>
+    <router-link class="notes-entry" to="/notes">乐评 ↗</router-link>
     <div class="workbench-layout">
       <aside><button :class="{ active: tab === 'queue' }" @click="tab = 'queue'">播放队列 <span>{{ player.list.length + player.playNextList.length }}</span></button><button :class="{ active: tab === 'history' }" @click="tab = 'history'">最近播放 <span>{{ library.history.length }}</span></button><div class="local-heading">本地歌单 <button aria-label="新建本地歌单" @click="creating = !creating">＋</button></div><form v-if="creating" @submit.prevent="createPlaylist"><input v-model.trim="newName" aria-label="新歌单名称" placeholder="歌单名称" maxlength="80" /><button type="submit">创建</button></form><button v-for="playlist in library.playlists" :key="playlist.id" :class="{ active: tab === playlist.id }" @click="tab = playlist.id">{{ playlist.name }} <span>{{ playlist.tracks.length }}</span></button><p class="local-note">本地歌单与播放记录保存在此浏览器。导出备份可迁移到其他设备。</p></aside>
       <section class="workbench-content">

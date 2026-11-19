@@ -38,9 +38,10 @@ with sync_playwright() as p:
         check('missing lyrics reveal supplemental text and listening notes together',page.get_by_label('这首歌的歌词',exact=False).is_visible() and page.get_by_label('这首歌的听感笔记',exact=False).is_visible())
         sample='テスト用の歌詞であり、この曲の本当の歌詞ではありません。\n明日の光を探して歩く。'
         page.get_by_label('这首歌的歌词',exact=False).fill(sample)
-        page.get_by_role('button',name='AI 起草',exact=False).click();page.locator('.review-body').wait_for()
+        page.get_by_role('button',name='AI 起草',exact=False).click();page.locator('.ai-preview').wait_for()
+        page.get_by_role('button', name='保存到我的乐评', exact=True).click()
         check('supplemental text stays associated with the current recording',calls[-1]['songId']=='3371656926' and calls[-1]['supplementalLyrics']==sample)
-        check('generated draft identifies supplemental text as its basis','补充歌词解读' in page.locator('.review-source').inner_text() and 'AI 草稿' in page.locator('.review-heading').inner_text())
+        check('generated draft identifies supplemental text as its basis','补充歌词解读' in page.locator('.review-source').inner_text() and 'AI 乐评' in page.locator('.saved-review').inner_text())
         page.reload(wait_until='domcontentloaded');page.locator('.review-body').wait_for()
         check('saved draft retains supplemental attribution after reload','补充歌词解读' in page.locator('.review-source').inner_text())
         page.get_by_role('button',name='写评设置',exact=False).click();page.get_by_role('button',name='补充这首歌的歌词 +').click()

@@ -1,3 +1,5 @@
+import { cleanTrack } from './localLibrary.js';
+
 export const REVIEW_STORAGE_KEY = 'faze.song-notes.v1';
 const clean = (value, max) => typeof value === 'string' ? value.trim().slice(0, max) : '';
 const normalize = value => String(value || '').normalize('NFKC').toLocaleLowerCase().trim();
@@ -11,26 +13,72 @@ export function originalForTrack(track, catalog) {
 }
 
 export function validNote(note, id) {
-  if (!note || String(note.songId) !== String(id) || !['draft', 'personal', 'edited-original'].includes(note.kind)) return null;
+  if (!/^\d{1,12}$/.test(String(id)) || !note || String(note.songId) !== String(id) || !['draft', 'personal', 'edited-original'].includes(note.kind)) return null;
   if (!Array.isArray(note.paragraphs) || !note.paragraphs.length || note.paragraphs.length > 16 || note.paragraphs.some(p => typeof p !== 'string' || !p.trim() || p.length > 8000)) return null;
-  return { songId: String(id), title: clean(note.title, 100), paragraphs: note.paragraphs.map(p => p.trim()), kind: note.kind,
+  const track = note.track && String(note.track.id) === String(id)
+    ? cleanTrack({ ...note.track, ar: Array.isArray(note.track.ar) ? note.track.ar.filter(Boolean) : [] })
+    : null;
+  return { songId: String(id), ...(typeof note.id === 'string' && /^[\w-]{1,64}$/.test(note.id) ? { id: note.id } : {}), ...(track ? { track } : {}),
+    title: clean(note.title, 100), paragraphs: note.paragraphs.map(p => p.trim()), kind: note.kind,
     generated: note.generated === true || note.kind === 'draft', provider: clean(note.provider, 40), model: clean(note.model, 160),
     basis: clean(note.basis, 60), ...(/^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/.test(note.lyricSource?.url || '') ? { lyricSource: { label: clean(note.lyricSource.label, 60), url: note.lyricSource.url } } : {}), updatedAt: Number(note.updatedAt) || 0, sourceIds: Array.isArray(note.sourceIds) ? note.sourceIds.filter(s => /^R\d{3}$/.test(s)).slice(0, 8) : [] };
 }
 
-export function readNote(storage, id) {
-  try { return validNote(JSON.parse(storage.getItem(REVIEW_STORAGE_KEY) || '{}')[String(id)], id); } catch { return null; }
+function readNoteIndex(storage) {
+  try {
+    const value = JSON.parse(storage.getItem(REVIEW_STORAGE_KEY) || '{}');
+    return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+  } catch { return {}; }
 }
 
-export function writeNote(storage, id, note) {
-  let all;
-  try { all = JSON.parse(storage.getItem(REVIEW_STORAGE_KEY) || '{}'); } catch { all = {}; }
-  if (!all || Array.isArray(all) || typeof all !== 'object') all = {};
-  const value = validNote(note, id);
-  if (note && !value) throw new Error('评价内容无效，请检查后再保存。');
-  if (value) all[String(id)] = value; else delete all[String(id)];
-  storage.setItem(REVIEW_STORAGE_KEY, JSON.stringify(all));
+function notesForSong(index, songId) {
+  const bucket = index[songId];
+  if (!bucket) return [];
+  const notes = Array.isArray(bucket) ? bucket : [{ ...bucket, id: 'legacy' }];
+  return notes.map(note => validNote(note, songId)).filter(note => note?.id);
+}
+
+export function readNotes(storage, songId) {
+  const index = readNoteIndex(storage);
+  const ids = songId === undefined ? Object.keys(index) : [String(songId)];
+  return ids.flatMap(id => notesForSong(index, id)).sort((a, b) => b.updatedAt - a.updatedAt);
+}
+
+export function writeNote(storage, songId, note, noteId = note?.id) {
+  const index = readNoteIndex(storage);
+  const notes = notesForSong(index, songId);
+  const id = noteId || globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  const value = note ? validNote({ ...note, id }, songId) : null;
+  if ((note && !value?.id) || (!note && !noteId)) throw new Error('乐评内容无效，请检查后再保存。');
+  const next = notes.filter(item => item.id !== id);
+  if (value) next.push(value);
+  if (next.length) index[songId] = next;
+  else delete index[songId];
+  storage.setItem(REVIEW_STORAGE_KEY, JSON.stringify(index));
   return value;
+}
+
+export function noteType(note) {
+  if (note.generated) return 'AI 乐评';
+  return note.kind === 'edited-original' ? '旧版乐评副本' : '手写乐评';
+}
+
+export async function copyReview(vm, review, passages = [review]) {
+  const text = [
+    review.title,
+    ...passages.flatMap(passage => [...passage.paragraphs, passage.sourceNote]),
+  ].filter(Boolean).join('\n\n');
+  try {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable');
+      await navigator.clipboard.writeText(text);
+    } catch {
+      await vm.$copyText(text);
+    }
+    vm.$store.dispatch('showToast', '已复制乐评');
+  } catch {
+    vm.$store.dispatch('showToast', '复制失败，可以手动选中正文复制。');
+  }
 }
 
 // Personal keys persist only in this browser, separately for each provider.

@@ -9,6 +9,6 @@ Heina Radio（原 Faze Music）由 heinado 在 [YesPlayMusic](https://github.com
 - [Discflow v2.0.7](https://github.com/JiAng10es/Discflow/releases/tag/v2.0.7)，作者 JiAng10es，采用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)。Heina Radio 参考其唱片与唱臂、双色玻璃控件、歌词对照和时间轴交互，使用 Vue、CSS 与现有播放器重新实现。发布版 EXE、截图、图标和源码未随 Heina Radio 分发。
 - 本版本未集成 applemusic-like-lyrics 的 AGPL 源码。歌词视觉可作为设计参考，新增实现遵循本项目许可。
 - 《ティミッドカレッジ》与《スピリチュアルペイン》的补充逐句时间戳由本机 stable-ts（MIT）和 OpenAI Whisper（MIT）离线对齐生成，标明音频对齐。模型与音频不打包、不提交仓库；歌词、封面及歌曲元数据权利归各自权利人。运行时不依赖对齐模型。
-- 歌曲详情使用网易云实际歌曲、专辑与百科信息；不根据封面或歌曲名称猜测 BPM、曲风和乐器。公开乐评署名 heinado 并保留原文。
+- 歌曲详情使用网易云实际歌曲、专辑与百科信息；不根据封面或歌曲名称猜测 BPM、曲风和乐器。公开收录乐评保留原文及已有的来源说明。
 
 团队新增工作：迁移 Vite 与现代 Node、统一 Web/API 部署、Heina Radio 品牌与响应式界面、封面中央淡入并移至左侧的沉浸播放页、代码绘制的耳机轮廓与实际 PCM 低通音频律动、波形与定位、YRC 逐字歌词与无时间轴的文本歌词、歌词 PNG 卡片、本地歌单工作台、队列排序、播放历史和元数据备份、接口兼容修复、运行验证与 CloudBase 部署材料。耳机由 Canvas/SVG 路径绘制，未打包参考视频及其中的图片、音频。以实际提交的代码和验证记录为准。

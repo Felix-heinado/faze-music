@@ -1696,7 +1696,7 @@
       "name": "FLCL Progressive / Alternative (Music from the Series)"
     },
     "verifiedAt": "2026-11-19",
-    "basis": "根据原作者辨认的进度条章节名“Thank You…”及 FLCL 原声专辑封面，匹配到该专辑唯一以此开头的曲目 Thank you, my twilight (Fool on cool version)。"
+    "basis": "根据用户辨认的进度条章节名“Thank You…”及 FLCL 原声专辑封面，匹配到该专辑唯一以此开头的曲目 Thank you, my twilight (Fool on cool version)。"
   },
   {
     "sample": "R002",
@@ -1714,7 +1714,7 @@
       "name": "勇気"
     },
     "verifiedAt": "2026-11-19",
-    "basis": "根据原作者辨认的进度条片假名“ゴーゴー”及《勇気》封面，匹配到 betcover!! 该专辑唯一以此开头的曲目 ゴーゴースチーム。"
+    "basis": "根据用户辨认的进度条片假名“ゴーゴー”及《勇気》封面，匹配到 betcover!! 该专辑唯一以此开头的曲目 ゴーゴースチーム。"
   },
   {
     "sample": "R022",
@@ -1974,6 +1974,6 @@
       "name": "鬣"
     },
     "verifiedAt": "2026-11-19",
-    "basis": "原作者确认《鬣》截图的当前章节为“大人のくすり”。网易云曲名、GO!GO!7188 与《鬣》封面一致，原文同时讨论整张专辑。"
+    "basis": "用户确认《鬣》截图的当前章节为“大人のくすり”。网易云曲名、GO!GO!7188 与《鬣》封面一致，原文同时讨论整张专辑。"
   }
 ]

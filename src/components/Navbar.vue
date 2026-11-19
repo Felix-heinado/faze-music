@@ -17,6 +17,7 @@
       </div>
       <div class="navigation-links">
         <router-link to="/workbench" :class="{ active: $route.name === 'workbench' }">工作台</router-link>
+        <router-link to="/notes" :class="{ active: ['notes', 'originalNote'].includes($route.name) }">乐评</router-link>
         <router-link to="/" :class="{ active: $route.name === 'home' }">{{
           $t('nav.home')
         }}</router-link>
@@ -237,6 +238,7 @@ nav.has-custom-titlebar {
   display: flex;
   justify-content: center;
   text-transform: uppercase;
+  white-space: nowrap;
   user-select: none;
   a {
     -webkit-app-region: no-drag;
@@ -249,8 +251,8 @@ nav.has-custom-titlebar {
     transition: 0.2s;
     -webkit-user-drag: none;
     margin: {
-      right: 12px;
-      left: 12px;
+      right: clamp(2px, 0.55vw, 9px);
+      left: clamp(2px, 0.55vw, 9px);
     }
     &:hover {
       background: var(--color-secondary-bg-for-transparent);
