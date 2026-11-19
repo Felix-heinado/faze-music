@@ -33,22 +33,19 @@
         >
       </div>
       <div class="right-part">
-        <div class="search-box">
-          <div class="container" :class="{ active: inputFocus }">
-            <svg-icon icon-class="search" />
-            <div class="input">
-              <input
-                ref="searchInput"
-                v-model="keywords"
-                type="search"
-                :placeholder="inputFocus ? '' : $t('nav.search')"
-                @keydown.enter="doSearch"
-                @focus="inputFocus = true"
-                @blur="inputFocus = false"
-              />
-            </div>
-          </div>
-        </div>
+        <form class="search-box" role="search" @submit.prevent="doSearch">
+          <button type="submit" :aria-label="$t('nav.search')">
+            <svg-icon icon-class="search" aria-hidden="true" />
+          </button>
+          <input
+            ref="searchInput"
+            v-model="keywords"
+            type="search"
+            :aria-label="$t('nav.search')"
+            :placeholder="$t('nav.search')"
+            enterkeyhint="search"
+          />
+        </form>
         <img
           class="avatar"
           :src="avatarUrl"
@@ -103,7 +100,6 @@ export default {
   },
   data() {
     return {
-      inputFocus: false,
       langs: ['zh-CN', 'zh-TW', 'en', 'tr'],
       keywords: '',
       enableWin32Titlebar: false,
@@ -136,21 +132,18 @@ export default {
   },
   methods: {
     go(where) {
-      if (where === 'back') this.$router.go(-1);
-      else this.$router.go(1);
+      if (where === 'back') this.$router.backWithinApp();
+      else this.$router.forward();
     },
     doSearch() {
-      if (!this.keywords) return;
-      if (
-        this.$route.name === 'search' &&
-        this.$route.params.keywords === this.keywords
-      ) {
+      const keywords = this.keywords.trim();
+      if (!keywords) {
+        this.$refs.searchInput.focus();
         return;
       }
-      this.$router.push({
-        name: 'search',
-        params: { keywords: this.keywords },
-      });
+      if (this.$route.name !== 'search' || this.$route.params.keywords !== keywords) {
+        this.$router.push({ name: 'search', params: { keywords } });
+      }
     },
     showUserProfileMenu(e) {
       this.$refs.userProfileMenu.openMenu(e);
@@ -200,7 +193,7 @@ nav {
 
 @media (max-width: 1336px) {
   nav {
-    padding: 0 max(5vw, 90px);
+    padding: 0 clamp(24px, 5vw, 90px);
   }
 }
 
@@ -267,66 +260,73 @@ nav.has-custom-titlebar {
   }
 }
 
-.search {
-  .svg-icon {
-    height: 18px;
-    width: 18px;
+@media (min-width: 768px) and (max-width: 970px) {
+  .navigation-links a {
+    font-size: 16px;
+    padding-inline: 6px;
+    margin-inline: 3px;
   }
 }
 
 .search-box {
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  width: clamp(152px, 15vw, 190px);
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background: var(--color-secondary-bg-for-transparent);
+  transition: border-color .18s ease, box-shadow .18s ease;
   -webkit-app-region: no-drag;
 
-  .container {
-    display: flex;
-    align-items: center;
-    height: 32px;
-    background: var(--color-secondary-bg-for-transparent);
-    border-radius: 8px;
-    width: 200px;
+  &:focus-within {
+    border-color: color-mix(in srgb, var(--color-text) 42%, transparent);
+    box-shadow: 0 0 0 2px var(--color-secondary-bg-for-transparent);
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    flex: 0 0 30px;
+    height: 100%;
+    padding: 0;
+    border-radius: 50%;
+    color: var(--color-text);
+    cursor: pointer;
+
+    &:focus-visible { outline-offset: -2px; }
   }
 
   .svg-icon {
-    height: 15px;
-    width: 15px;
-    color: var(--color-text);
-    opacity: 0.28;
-    margin: {
-      left: 8px;
-      right: 4px;
-    }
+    width: 14px;
+    height: 14px;
+    opacity: .6;
   }
 
   input {
-    font-size: 16px;
-    border: none;
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0 9px 0 0;
+    border: 0;
     background: transparent;
-    width: 96%;
-    font-weight: 600;
-    margin-top: -1px;
+    font: inherit;
+    font-size: 14px;
     color: var(--color-text);
-  }
 
-  .active {
-    background: var(--color-primary-bg-for-transparent);
-    input,
-    .svg-icon {
-      opacity: 1;
-      color: var(--color-primary);
-    }
+    &:focus-visible { outline: none; }
+    &::placeholder { color: var(--color-text); opacity: .56; }
   }
 }
 
-[data-theme='dark'] {
+@media (max-width: 767px) {
   .search-box {
-    .active {
-      input,
-      .svg-icon {
-        color: var(--color-text);
-      }
-    }
+    width: 132px;
+    height: 34px;
+    border-radius: 17px;
+
+    input { font-size: 16px; }
   }
 }
 
@@ -347,10 +347,6 @@ nav.has-custom-titlebar {
     &:hover {
       filter: brightness(80%);
     }
-  }
-  .search-button {
-    display: none;
-    -webkit-app-region: no-drag;
   }
 }
 </style>

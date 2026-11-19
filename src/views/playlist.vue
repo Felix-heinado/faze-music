@@ -524,7 +524,7 @@ export default {
         deletePlaylist(this.playlist.id).then(data => {
           if (data.code === 200) {
             nativeAlert(`已删除歌单 ${this.playlist.name}`);
-            this.$router.go(-1);
+            this.$router.backWithinApp();
           } else {
             nativeAlert('发生错误');
           }

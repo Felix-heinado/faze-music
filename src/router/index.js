@@ -143,9 +143,35 @@ const router = new VueRouter({
   routes,
 });
 
-const originalPush = VueRouter.prototype.push;
-VueRouter.prototype.push = function push(location) {
-  return originalPush.call(this, location).catch(err => err);
+const inAppBackKey = 'heinaCanGoBack';
+const push = router.push.bind(router);
+
+router.push = (location, onComplete, onAbort) => {
+  const hasAppPage = router.currentRoute.matched.length > 0;
+  const markEntry = route => {
+    if (hasAppPage && typeof window !== 'undefined') {
+      const history = window.history;
+      // Mark successful in-app pushes. Vue Router preserves this state on replace.
+      try { history.replaceState({ ...history.state, [inAppBackKey]: true }, ''); }
+      catch { /* Fall back to Home when history state is unavailable. */ }
+    }
+    return route;
+  };
+
+  if (onComplete || onAbort) {
+    return push(location, route => {
+      markEntry(route);
+      onComplete?.(route);
+    }, onAbort);
+  }
+  return push(location).then(markEntry).catch(error => error);
+};
+
+router.backWithinApp = () => {
+  if (typeof window !== 'undefined' && window.history.state?.[inAppBackKey] === true) {
+    return router.back();
+  }
+  if (router.currentRoute.name !== 'home') return router.replace({ name: 'home' });
 };
 
 router.beforeEach((to, from, next) => {

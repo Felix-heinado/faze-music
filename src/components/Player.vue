@@ -258,7 +258,7 @@ export default {
     goToNextTracksPage() {
       if (this.player.isPersonalFM) return;
       this.$route.name === 'next'
-        ? this.$router.go(-1)
+        ? this.$router.backWithinApp()
         : this.$router.push({ name: 'next' });
     },
     formatTrackTime(value) {

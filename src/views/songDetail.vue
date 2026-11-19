@@ -3,7 +3,7 @@
     <div class="detail-backdrop" :style="backgroundStyle" aria-hidden="true"></div>
     <div class="detail-shade" aria-hidden="true"></div>
     <div ref="scroll" class="detail-scroll">
-      <header class="detail-topbar"><button aria-label="返回上一页" @click="back">← <span>返回</span></button><router-link to="/">Heina<span> / </span>SONG NOTES</router-link><button :disabled="!track" @click="openImmersive">沉浸播放 ↗</button></header>
+      <header class="detail-topbar"><button aria-label="返回上一页" @click="back">← <span>返回</span></button><router-link to="/" aria-label="返回首页">Heina<span> / </span>SONG NOTES</router-link><button :disabled="!track" @click="openImmersive">沉浸播放 ↗</button></header>
       <div v-if="loading && !track" class="detail-state" role="status">正在打开这首歌的故事…</div>
       <div v-else-if="error" class="detail-state" role="alert"><p>{{ error }}</p><button @click="load">重新加载 ↻</button></div>
       <template v-else-if="track">
@@ -72,7 +72,7 @@ export default {
   mounted() { this.load(); this.clock = setInterval(() => { this.seconds = this.isCurrent ? this.player.seek(null, false) || 0 : 0; }, 80); },
   beforeDestroy() { this.generation++; this.metadataGeneration++; this.lyricGeneration++; clearInterval(this.clock); },
   methods: {
-    back() { if (window.history.length > 1) this.$router.back(); else this.$router.push('/'); },
+    back() { this.$router.backWithinApp(); },
     async load() {
       const generation = this.generation = (this.generation || 0) + 1;
       this.metadataGeneration = (this.metadataGeneration || 0) + 1;

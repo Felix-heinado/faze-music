@@ -61,7 +61,6 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   nav .navigation-links { order: 2; width: 100%; justify-content: center; gap: 8px; }
   nav .navigation-links a { margin: 0 3px !important; font-size: 15px !important; }
   nav .right-part { order: 1; }
-  nav .search-box { width: 150px !important; }
   nav .avatar { margin-left: 12px !important; width: 28px !important; height: 28px !important; }
   .faze-hero { padding-top: 12px; align-items: start; }
   .faze-hero h1 { font-size: 35px; letter-spacing: -1px; }
@@ -84,7 +83,6 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 @media (max-width: 767px) {
-  nav .search-box .container { width: 150px !important; }
   .player .controls { padding: 0 12px !important; }
   .player .playing { min-width: 0; flex: 1; }
   .player .playing .track-info { max-width: 110px; }
