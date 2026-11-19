@@ -27,7 +27,7 @@ let localStorage = {
     listeningRoomTheme: 'auto',
     listeningRoomGlassOpacity: 32,
     listeningRoomGlassBlur: 12,
-    listeningRoomLyricLayers: 'all',
+    listeningRoomLyricLayers: 'translation',
     listeningRoomLyricOffsets: {},
     listeningRoomLyricSources: {},
     lyricsBackground: 'dynamic',

@@ -69,16 +69,12 @@
         <button type="button" class="glass-control" aria-label="歌词选项" :aria-expanded="panel === 'lyrics'" @click="togglePanel('lyrics')">歌词 <span aria-hidden="true">⋯</span></button>
         <div v-if="panel === 'lyrics'" class="room-popover lyric-popover glass-control" @keydown.esc.stop="panel = ''">
           <label class="layer-option">显示内容
-            <select :value="settings.listeningRoomLyricLayers" @change="setPreference('listeningRoomLyricLayers', $event.target.value)">
-              <option value="all">原文与全部对照</option>
+            <select :value="lyricDisplayMode" @change="changeLyricDisplay($event.target.value)">
               <option value="translation">原文与译文</option>
               <option value="romanization">原文与罗马音</option>
               <option value="original">仅原文</option>
             </select>
           </label>
-          <button v-if="!noLyric" :disabled="subtitlesBusy || !!subtitleCache" @click="generateSubtitles">{{ subtitlesBusy ? '正在逐句翻译…' : subtitleCache ? '中英译文已保存' : '生成中英译文 · AI' }}</button>
-          <small v-if="!noLyric && !subtitleCache">使用当前保存的 AI 额度</small>
-          <p v-if="subtitlesError" class="lyric-notice" role="alert">{{ subtitlesError }}</p>
           <div v-if="lyricsTimed && !noLyric" class="lyric-offset">
             <label for="room-lyric-offset">歌词延后 (ms)</label>
             <div class="offset-controls">
@@ -110,7 +106,7 @@
           @click="lyricsTimed && clickLyricLine(line.time)" @dblclick="lyricsTimed && clickLyricLine(line.time, true)" @contextmenu.prevent="openLyricMenu($event, line, 0)">
           <div class="content">
             <WordLyric :text="line.content" :words="line.words" :seconds="highlightLyricIndex === index ? lyricSeconds : highlightLyricIndex > index ? Infinity : -Infinity" />
-            <span v-for="layer in line.layers" :key="layer.kind" :class="['translation', layer.kind]" :lang="layer.lang"><small>{{ layer.label }}</small>{{ layer.text }}</span>
+            <span v-if="line.secondary" class="translation" :class="{ romanization: lyricDisplayMode === 'romanization' }">{{ line.secondary }}</span>
           </div>
         </div>
       </div>
@@ -129,7 +125,6 @@ import { formatTrackTime } from '@/utils/common';
 import { getLyric, getCloudLyric, fetchLyricVersion, getFallbackLyrics } from '@/api/track';
 import { parseLyricResponse, copyLyric, isLyricCredit } from '@/utils/lyrics';
 import { activeLyricIndex, bestLyricVersion, clampLyricOffset, prepareLyricLines } from '@/utils/listeningLyrics';
-import { translateLyrics } from '@/utils/reviews';
 import AudioWaveform from '@/components/AudioWaveform.vue';
 import HeadphoneVisualizer from '@/components/HeadphoneVisualizer.vue';
 import LyricShare from '@/components/LyricShare.vue';
@@ -143,15 +138,8 @@ import Color from 'color';
 
 const electron = process.env.IS_ELECTRON === true ? window.require('electron') : null;
 const ipcRenderer = electron?.ipcRenderer || null;
-const subtitleKey = 'faze.lyric-subtitles.v1';
 const importedLyricsKey = 'faze.imported-lyrics.v1';
 const colorScheme = '(prefers-color-scheme: dark)';
-const readSubtitles = () => {
-  try {
-    const entries = JSON.parse(localStorage.getItem(subtitleKey) || '[]');
-    return Array.isArray(entries) ? entries : [];
-  } catch { return []; }
-};
 const readImports = () => {
   try {
     const value = JSON.parse(localStorage.getItem(importedLyricsKey) || '{}');
@@ -168,9 +156,8 @@ export default {
       showShare: false, showWaveform: false, coverColor: '#333033', coverAccent: '#655b60',
       wordLines: [], lyricSeconds: 0, lyric: [], tlyric: [], romalyric: [],
       highlightLyricIndex: -1, isFullscreen: !!document.fullscreenElement, rightClickLyric: null,
-      panel: '', showLyricSearch: false, lyricSourceLabel: '', publishedLyricSource: null, activeLyricSourceId: null, manualScrolling: false,
+      panel: '', showLyricSearch: false, lyricSourceLabel: '', publishedLyricSource: null, manualScrolling: false,
       systemDark: window.matchMedia(colorScheme).matches,
-      subtitles: readSubtitles(), subtitlesBusy: false, subtitlesError: '',
       importedLyrics: readImports(), lyricImportError: '',
     };
   },
@@ -209,23 +196,17 @@ export default {
       if (this.lyricOffset && this.lyricsTimed) parts.push((this.lyricOffset > 0 ? '+' : '') + this.lyricOffset + ' ms');
       return parts.join(' · ');
     },
-    sourceSignature() { return JSON.stringify(this.preparedLines.map(line => line.content)); },
-    subtitleCache() { return this.subtitles.find(entry => String(entry?.trackId) === String(this.trackId) && entry.source === this.sourceSignature && Array.isArray(entry.translations)); },
-    lyricToShow() {
+    lyricDisplayMode() {
       const mode = this.settings.listeningRoomLyricLayers;
-      const translations = new Map((this.subtitleCache?.translations || []).map(line => [line.id, line]));
+      if (mode === 'romanization') return mode;
+      return this.settings.showLyricsTranslation ? 'translation' : 'original';
+    },
+    lyricToShow() {
       return this.preparedLines.map(line => {
-        const layers = [];
-        const ai = translations.get(line.id);
-        if (this.settings.showLyricsTranslation && (mode === 'all' || mode === 'translation')) {
-          if (line.translation) layers.push({ kind: 'source-translation', label: '译文', text: line.translation });
-          if (ai?.zh && ai.zh !== line.content && ai.zh !== line.translation) layers.push({ kind: 'zh-translation', lang: 'zh', label: '中译 · AI', text: ai.zh });
-          if (ai?.en && ai.en !== line.content && ai.en !== line.translation) layers.push({ kind: 'en-translation', lang: 'en', label: '英译 · AI', text: ai.en });
-        }
-        if (line.romanization && (mode === 'all' || mode === 'romanization')) {
-          layers.push({ kind: 'romanization', label: '罗马音', text: line.romanization });
-        }
-        return { ...line, layers, contents: [line.content, ...layers.map(layer => layer.text)] };
+        let secondary = '';
+        if (this.lyricDisplayMode === 'translation') secondary = line.translation;
+        if (this.lyricDisplayMode === 'romanization') secondary = line.romanization;
+        return { ...line, secondary, contents: secondary ? [line.content, secondary] : [line.content] };
       });
     },
   },
@@ -257,7 +238,7 @@ export default {
       this.entranceAnimations?.forEach(animation => animation.cancel());
       this.$nextTick(() => this.syncLyrics(true));
     },
-    'settings.listeningRoomLyricLayers'() { this.$nextTick(() => this.syncLyrics(true)); },
+    lyricDisplayMode() { this.$nextTick(() => this.syncLyrics(true)); },
   },
   mounted() {
     this.mediaQuery = window.matchMedia(colorScheme);
@@ -279,7 +260,6 @@ export default {
   },
   beforeDestroy() {
     this.lyricRequestGeneration++;
-    this.subtitlesController?.abort();
     this.lyricResizeObserver?.disconnect();
     this.mediaQuery?.removeEventListener('change', this.onColorScheme);
     document.removeEventListener('click', this.onOutside);
@@ -298,6 +278,10 @@ export default {
       return url + (url.includes('?') ? '&' : '?') + 'param=' + size + 'y' + size;
     },
     setPreference(key, value) { this.$store.commit('updateSettings', { key, value }); },
+    changeLyricDisplay(mode) {
+      this.setPreference('listeningRoomLyricLayers', mode);
+      this.setPreference('showLyricsTranslation', mode === 'translation');
+    },
     togglePanel(value) { this.panel = this.panel === value ? '' : value; },
     shareLyrics() { this.panel = ''; this.showShare = !this.noLyric; },
     openLyricSearch() { this.panel = ''; this.showLyricSearch = true; },
@@ -345,7 +329,6 @@ export default {
         if (text.includes('\uFFFD') || parsed.timingSource !== 'official') throw new Error('请选择带时间轴的 UTF-8 编码 LRC 文件。');
         this.saveImportedLyrics(id, text);
         this.lyricRequestGeneration++;
-        this.cancelSubtitles();
         this.setTrackPreference('listeningRoomLyricSources', null);
         this.setOffset(0);
         this.applyLyricVersion({ ...parsed, timingSource: 'imported-lrc' }, '已导入 LRC');
@@ -392,39 +375,11 @@ export default {
         lyrics.animate([{ opacity: 0, offset: 0 }, { opacity: 0, offset: .7 }, { opacity: 1, offset: 1 }], timing),
       ];
     },
-    cancelSubtitles() {
-      this.subtitlesController?.abort();
-      this.subtitlesController = null;
-      this.subtitlesBusy = false;
-      this.subtitlesError = '';
-    },
-    async generateSubtitles() {
-      if (this.subtitlesBusy || this.noLyric || this.subtitleCache) return;
-      const trackId = this.trackId, source = this.sourceSignature;
-      const lines = this.preparedLines.map(line => ({ id: line.id, text: line.content }));
-      const controller = this.subtitlesController = new AbortController();
-      this.subtitlesBusy = true;
-      this.subtitlesError = '';
-      try {
-        const { translations } = await translateLyrics(lines, this.activeLyricSourceId ?? trackId, controller.signal);
-        if (controller.signal.aborted || trackId !== this.trackId || source !== this.sourceSignature) return;
-        this.subtitles = [{ trackId, source, translations }, ...this.subtitles.filter(entry => String(entry?.trackId) !== String(trackId))].slice(0, 20);
-        try { localStorage.setItem(subtitleKey, JSON.stringify(this.subtitles)); } catch { /* Still available in this session. */ }
-        this.setPreference('listeningRoomLyricLayers', 'all');
-        if (!this.settings.showLyricsTranslation) this.setPreference('showLyricsTranslation', true);
-        this.$nextTick(() => this.syncLyrics(true));
-      } catch (error) {
-        if (!controller.signal.aborted) this.subtitlesError = error.message || '歌词翻译暂时不可用。';
-      } finally {
-        if (this.subtitlesController === controller) this.subtitlesBusy = false;
-      }
-    },
     async getLyric() {
       const requestedId = this.trackId;
       if (!requestedId) return;
       const generation = this.lyricRequestGeneration = (this.lyricRequestGeneration || 0) + 1;
       const current = () => generation === this.lyricRequestGeneration && requestedId === this.trackId;
-      this.cancelSubtitles();
       this.lyric = this.tlyric = this.romalyric = this.wordLines = [];
       this.highlightLyricIndex = -1;
       this.manualScrolling = false;
@@ -449,7 +404,7 @@ export default {
         const version = await fetchLyricVersion(source.id).catch(() => null);
         if (!current()) return;
         if (version?.lyric.length) {
-          this.applyLyricVersion(version, source.label, source.id);
+          this.applyLyricVersion(version, source.label);
           return;
         }
       }
@@ -472,12 +427,11 @@ export default {
     },
     selectLyricSource(selection) {
       this.lyricRequestGeneration++;
-      this.cancelSubtitles();
       const { id, label, parsed } = selection;
       if (this.importedLyrics[this.trackId]) this.saveImportedLyrics(this.trackId, null);
       this.setTrackPreference('listeningRoomLyricSources', { id, label });
       this.setOffset(0);
-      this.applyLyricVersion(parsed, label, id);
+      this.applyLyricVersion(parsed, label);
       this.closeLyricSearch();
     },
     resetLyricSource() {
@@ -486,7 +440,7 @@ export default {
       this.setOffset(0);
       this.getLyric();
     },
-    applyLyricVersion(version, label = '', sourceId = this.trackId) {
+    applyLyricVersion(version, label = '') {
       this.lyric = version.lyric;
       this.tlyric = version.tlyric;
       this.romalyric = version.romalyric;
@@ -497,7 +451,6 @@ export default {
       this.lyricStatus = 'ready';
       this.lyricSourceLabel = label;
       this.publishedLyricSource = version.publishedSource || null;
-      this.activeLyricSourceId = sourceId;
       this.$nextTick(() => {
         if (this.lyricsTimed) this.syncLyrics(true);
         else this.$refs.lyricsContainer?.scrollTo({ top: 0, behavior: 'instant' });
@@ -761,7 +714,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .lyrics-container.untimed-lyrics { padding: 10px 16px 20px; mask-image: linear-gradient(#000 84%, transparent); }
 .lyrics-container.untimed-lyrics .line { opacity: 1; transform: none; filter: none; cursor: text; font-weight: 550; }
 .translation { display: block; font-size: .52em; font-weight: 450; line-height: 1.45; margin-top: 4px; color: var(--room-muted); }
-.translation small { font-size: .72em; font-weight: 650; margin-inline-end: .55em; white-space: nowrap; }
 .romanization { font-style: italic; }
 .room-no-lyrics { display: grid; flex: 1; place-content: center; gap: 8px; font-size: clamp(15px, 1.6vw, 22px); line-height: 1.5; }
 .lyric-retry { justify-self: center; padding: 5px 12px; border-radius: 16px; border: 1px solid var(--glass-border); font-size: 12px; }

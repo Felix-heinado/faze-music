@@ -20,7 +20,7 @@ let ready = false;
 app.get('/api/health', (_req, res) => res.json({ code: 200, app: 'Faze Music', ready, apiVersion: require(path.join(apiRoot, 'package.json')).version }));
 const { createLrclibLookup, registerLrclibRoute } = require('./lrclib.cjs');
 const getLrclibLyrics = createLrclibLookup(api);
-require('./reviews.cjs').registerReviewRoutes(app, { api, getLrclibLyrics });
+require('./reviews.cjs').registerReviewRoutes(app, { api });
 require('./review-lyric-sources.cjs').registerPublishedLyricRoutes(app);
 registerLrclibRoute(app, getLrclibLyrics);
 app.use('/api', async (req, res) => {

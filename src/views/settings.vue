@@ -1081,6 +1081,9 @@ export default {
         return this.settings.showLyricsTranslation;
       },
       set(value) {
+        if (value && this.settings.listeningRoomLyricLayers === 'romanization') {
+          this.$store.commit('updateSettings', { key: 'listeningRoomLyricLayers', value: 'translation' });
+        }
         this.$store.commit('updateSettings', {
           key: 'showLyricsTranslation',
           value,

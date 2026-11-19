@@ -29,6 +29,24 @@ test('LRC fallback sorts repeated timestamps and keeps translations on a shared 
   assert.equal(lines[0].content, lines[2].content);
 });
 
+test('NetEase YTLRC matches the word clock and ordinary translations fill missing lines', () => {
+  const classic = parseLyricResponse({
+    lrc: { lyric: '[00:12.500]ひとつ\n[00:16.000]ふたつ\n[00:20.000]みっつ\n[00:23.000]よっつ' },
+    tlyric: { lyric: '[00:12.500]一个（旧译）\n[00:16.000]两个\n[00:20.000]作词：署名' },
+  });
+  const newer = parseLyricResponse({
+    lrc: { lyric: '[00:12.500]ひとつ\n[00:16.000]ふたつ\n[00:20.000]みっつ' },
+    yrc: { lyric: '[12000,1000](12000,1000,0)ひとつ' },
+    ytlrc: { lyric: '[00:12.000]一个' },
+    yromalrc: { lyric: '[12000,1000](12000,1000,0)hitotsu' },
+  });
+  const version = bestLyricVersion([classic, newer]);
+  const lines = prepareLyricLines(version.lyric, version.wordLines, version.tlyric, version.romalyric);
+  assert.deepEqual(lines.map(line => [line.time, line.translation, line.romanization]), [
+    [12, '一个', 'hitotsu'], [16, '两个', ''], [20, '', ''], [23, '', ''],
+  ]);
+});
+
 test('word timing stays exact when the LRC has only credits, including literal parentheses', () => {
   const parsed = parseLyricResponse({
     lrc: { lyric: '[00:00.000]作词：测试' },

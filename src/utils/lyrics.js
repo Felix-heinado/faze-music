@@ -5,11 +5,24 @@ export const isLyricCredit = text => /^(?:作词|作曲|词|曲|编曲|制作人
 const isLyricPlaceholder = text => /^(?:暂无(?:滚动)?歌词|没有歌词|无歌词|无滚动歌词|No lyrics(?: available)?)[。.!！]?$/i.test(text.trim());
 const isLyricBody = text => text.trim() && !isLyricCredit(text) && !isLyricPlaceholder(text);
 
+function readSupplementalLyric(source = '') {
+  const lrc = parseLyric(source);
+  if (lrc.length) return lrc.filter(line => isLyricBody(line.content));
+  return parseYrc(source).filter(line => isLyricBody(line.text))
+    .map(line => ({ time: line.start, content: line.text.trim() }));
+}
+
 export function lyricParser(lrc) {
   return {
     lyric: parseLyric(lrc?.lrc?.lyric || ''),
-    tlyric: parseLyric(lrc?.tlyric?.lyric || ''),
-    romalyric: parseLyric(lrc?.romalrc?.lyric || ''),
+    tlyric: [
+      ...readSupplementalLyric(lrc?.ytlrc?.lyric).map(line => ({ ...line, wordClock: true })),
+      ...readSupplementalLyric(lrc?.tlyric?.lyric),
+    ],
+    romalyric: [
+      ...readSupplementalLyric(lrc?.yromalrc?.lyric).map(line => ({ ...line, wordClock: true })),
+      ...readSupplementalLyric(lrc?.romalrc?.lyric),
+    ],
     lyricuser: lrc.lyricUser,
     transuser: lrc.transUser,
   };

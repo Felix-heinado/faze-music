@@ -1,5 +1,3 @@
-import { LYRIC_BATCH_LINES, LYRIC_BATCH_CHARS, parseLyricTranslations, readLyricTranslationOutput } from '../../server/lyric-translation.mjs';
-
 export const REVIEW_STORAGE_KEY = 'faze.song-notes.v1';
 const clean = (value, max) => typeof value === 'string' ? value.trim().slice(0, max) : '';
 const normalize = value => String(value || '').normalize('NFKC').toLocaleLowerCase().trim();
@@ -119,57 +117,13 @@ export async function reviewRequest(action, payload, key, signal) {
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw Object.assign(new Error(data.message || '写评服务暂时不可用，请稍后重试。'), { code: data.code });
     if (school) {
-      if (action === 'translate') {
-        if (data.task !== 'translate' || data.body?.model !== payload.model) throw new Error('歌词翻译设置不匹配，请重试。');
-        const result = await schoolRequest(payload.protocol === 'responses' ? 'responses' : 'chat/completions', data.body, key, controller.signal);
-        if (result.incomplete_details || result.choices?.[0]?.finish_reason === 'length') throw new Error('译文输出未完成，请重试或更换模型。');
-        const text = payload.protocol === 'responses'
-          ? result.output_text || (result.output || []).filter(item => item.type === 'message').flatMap(item => item.content || []).filter(item => item.type === 'output_text').map(item => item.text).join('')
-          : result.choices?.[0]?.message?.content;
-        return { translations: readLyricTranslationOutput(text, payload.lines), generated: true };
-      }
       if (String(data.songId) !== String(payload.songId) || data.body?.model !== payload.model) throw new Error('生成材料与当前歌曲或模型不匹配，请重试。');
       const result = await schoolRequest(payload.protocol === 'responses' ? 'responses' : 'chat/completions', data.body, key, controller.signal);
       return { review: { ...parseGeneratedReview(result, payload.protocol), songId: String(payload.songId), kind: 'draft', generated: true, author: 'FAZE', provider: 'sufe', model: payload.model, basis: data.basis, ...(data.lyricSource ? { lyricSource: data.lyricSource } : {}), updatedAt: Date.now(), sourceIds: [] } };
     }
     return data;
   } catch (error) {
-    if (timedOut) throw new Error(action === 'translate' ? '歌词翻译超时，请稍后重试。' : '模型响应超时，已有评价仍保留，可以稍后重试。');
+    if (timedOut) throw new Error('模型响应超时，已有评价仍保留，可以稍后重试。');
     throw error;
   } finally { clearTimeout(timeout); signal?.removeEventListener('abort', cancel); }
-}
-
-export async function translateLyrics(lines, songId, signal) {
-  const settings = readModelSettings(localStorage);
-  const personal = settings.credentialMode === 'personal';
-  const key = personal ? modelKey(undefined, settings.provider) : '';
-  if (personal && (!key || !settings.model)) throw new Error('请在设置中保存模型和个人令牌。');
-
-  // Repeated choruses share a translation and retain their own line IDs.
-  const unique = [...new Map(lines.map(line => [line.text, line])).values()];
-  const batches = [];
-  let batch = [], characters = 0;
-  for (const line of unique) {
-    if (line.text.length > 400) throw new Error('单句歌词超过 400 字，无法生成对照。');
-    if (batch.length === LYRIC_BATCH_LINES || characters + line.text.length > LYRIC_BATCH_CHARS) {
-      batches.push(batch);
-      batch = [];
-      characters = 0;
-    }
-    batch.push(line);
-    characters += line.text.length;
-  }
-  if (batch.length) batches.push(batch);
-  if (batches.length > 6) throw new Error('这首歌的歌词超过翻译长度上限。');
-
-  const translations = new Map();
-  for (const rows of batches) {
-    const started = Date.now();
-    signal?.throwIfAborted();
-    const result = await reviewRequest('translate', { ...settings, task: 'translate', songId, lines: rows }, key, signal);
-    parseLyricTranslations(result.translations, rows).forEach((row, index) => translations.set(rows[index].text, row));
-    const remaining = 1250 - (Date.now() - started);
-    if (rows !== batches.at(-1) && remaining > 0) await new Promise(resolve => setTimeout(resolve, remaining));
-  }
-  return { translations: lines.map(line => ({ ...translations.get(line.text), id: line.id })), generated: true };
 }

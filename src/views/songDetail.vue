@@ -46,6 +46,7 @@ import { mapState } from 'vuex';
 import request from '@/utils/request';
 import { parseLyricResponse } from '@/utils/lyrics';
 import { getFallbackLyrics } from '@/api/track';
+import { bestLyricVersion, prepareLyricLines } from '@/utils/listeningLyrics';
 import { songDetailRows } from '@/utils/songDetails';
 import SongReview from '@/components/SongReview.vue';
 const emptyLyrics = () => ({ lyric: [], tlyric: [], timed: false, instrumental: false });
@@ -60,10 +61,11 @@ export default {
     cover() { return this.track?.al?.picUrl ? this.track.al.picUrl.replace(/^http:/, 'https:') + '?param=1000y1000' : ''; },
     backgroundStyle() { return this.cover ? { backgroundImage: `url("${this.cover}")` } : {}; },
     rows() { return songDetailRows(this.track, this.album, this.wiki, this.rawLyric); },
-    activeIndex() { if (!this.isCurrent || !this.lyrics.timed) return -1; return this.lyrics.lyric.findIndex((line,index,all) => this.seconds >= line.time && (!all[index+1] || this.seconds < all[index+1].time)); },
-    activeLine() { return this.lyrics.lyric[this.activeIndex]; },
-    nextLine() { return this.lyrics.lyric[this.activeIndex+1]; },
-    translation() { return this.activeLine ? this.lyrics.tlyric.find(line => Math.abs(line.time - this.activeLine.time) < .08)?.content : ''; },
+    preparedLines() { return prepareLyricLines(this.lyrics.lyric, this.lyrics.wordLines || [], this.lyrics.tlyric, []); },
+    activeIndex() { if (!this.isCurrent || !this.lyrics.timed) return -1; return this.preparedLines.findIndex((line,index,all) => this.seconds >= line.time && (!all[index+1] || this.seconds < all[index+1].time)); },
+    activeLine() { return this.preparedLines[this.activeIndex]; },
+    nextLine() { return this.preparedLines[this.activeIndex+1]; },
+    translation() { return this.$store.state.settings.showLyricsTranslation ? this.activeLine?.translation : ''; },
     lyricLabel() { return !this.lyrics.lyric.length ? 'LYRICS' : !this.lyrics.timed ? '文本歌词 · 暂无时间轴' : !this.isCurrent ? '播放后歌词随进度显示' : this.lyrics.timingSource === 'audio-aligned' ? '此刻歌词 · 音频对齐' : '此刻歌词'; },
   },
   watch: { songId() { this.$refs.scroll.scrollTop = 0; this.load(); } },
@@ -103,9 +105,7 @@ export default {
       const results = await Promise.allSettled(['/lyric', '/lyric/new'].map(url => request({ url, params: { id } })));
       if (id !== this.songId || generation !== this.lyricGeneration) return;
       const successful = results.filter(result => result.status === 'fulfilled').map(result => result.value);
-      const priority = source => source === 'official' ? 2 : source === 'audio-aligned' ? 1 : 0;
-      const candidates = successful.map(data => ({ data, parsed: parseLyricResponse(data, id) })).sort((a,b) => priority(b.parsed.timingSource)-priority(a.parsed.timingSource) || b.parsed.lyric.length-a.parsed.lyric.length);
-      const original = candidates[0]?.parsed;
+      const original = bestLyricVersion(successful.map(data => parseLyricResponse(data, id)));
       const lyrics = await getFallbackLyrics(id, original);
       if (id !== this.songId || generation !== this.lyricGeneration) return;
       this.lyrics = lyrics || original || emptyLyrics();

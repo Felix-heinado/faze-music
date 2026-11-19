@@ -7,14 +7,25 @@ const normalizeLyricText = text => String(text || '').normalize('NFKC').replace(
 function alignSupplement(original, supplemental) {
   const matches = new Map();
   const used = new Set();
+  const pairs = new Set();
+  const candidates = [...supplemental].sort((a, b) => Number(!!b.wordClock) - Number(!!a.wordClock)).filter(candidate => {
+    const time = candidate.time;
+    const text = normalizeLyricText(candidate.content);
+    const key = `${time}:${text}`;
+    if (!Number.isFinite(time) || !text || isLyricCredit(candidate.content) || pairs.has(key)) return false;
+    pairs.add(key);
+    return true;
+  });
   // Reserve exact matches before attempting any nearby timestamps.
   for (const tolerance of [.001, TOLERANCE]) {
     original.forEach((line, index) => {
       if (!Number.isFinite(line.time) || matches.has(index)) return;
       let best = -1, distance = tolerance + 1e-6;
-      supplemental.forEach((candidate, candidateIndex) => {
-        if (used.has(candidateIndex) || !Number.isFinite(candidate.time) || !candidate.content.trim()) return;
-        const delta = Math.min(Math.abs(line.sourceTime - candidate.time), Math.abs(line.time - candidate.time));
+      candidates.forEach((candidate, candidateIndex) => {
+        if (used.has(candidateIndex) || normalizeLyricText(candidate.content) === normalizeLyricText(line.content)) return;
+        const delta = candidate.wordClock
+          ? Math.abs(line.time - candidate.time)
+          : Math.min(Math.abs(line.sourceTime - candidate.time), Math.abs(line.time - candidate.time));
         if (delta < distance) {
           best = candidateIndex;
           distance = delta;
@@ -22,7 +33,7 @@ function alignSupplement(original, supplemental) {
       });
       if (best < 0) return;
       used.add(best);
-      matches.set(index, supplemental[best].content);
+      matches.set(index, candidates[best].content);
     });
   }
   return matches;
@@ -75,11 +86,12 @@ export function bestLyricVersion(versions) {
   const rank = version => version.timingSource === 'official' ? 2 : version.timingSource === 'audio-aligned' ? 1 : 0;
   const valid = versions.filter(version => version.lyric.length);
   if (!valid.length) return versions.find(version => version.instrumental) || versions[0];
-  const [preferred, ...other] = [...valid].reverse().sort((a, b) => rank(b) - rank(a) || b.lyric.length - a.lyric.length);
+  const [preferred] = [...valid].reverse().sort((a, b) => rank(b) - rank(a) || b.lyric.length - a.lyric.length);
+  const sources = [preferred, ...versions.filter(version => version !== preferred)];
   return {
     ...preferred,
     wordLines: [preferred, ...versions].find(version => version.wordLines.length)?.wordLines || [],
-    tlyric: [preferred, ...other, ...versions].find(version => version.tlyric.length)?.tlyric || [],
-    romalyric: [preferred, ...other, ...versions].find(version => version.romalyric.length)?.romalyric || [],
+    tlyric: sources.flatMap(version => version.tlyric),
+    romalyric: sources.flatMap(version => version.romalyric),
   };
 }
