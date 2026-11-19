@@ -2,7 +2,7 @@ const crypto = require('node:crypto');
 const examples = require('./review-examples.json');
 const { sharedReviewConfig } = require('./review-defaults.cjs');
 const { modelFetch } = require('./model-fetch.cjs');
-const { verifiedReviewLyrics } = require('./review-lyric-sources.cjs');
+const { publishedLyric, verifiedReviewLyrics } = require('./review-lyric-sources.cjs');
 const { LYRIC_BATCH_LINES, LYRIC_BATCH_CHARS, readLyricTranslationOutput } = require('./lyric-translation.mjs');
 const PROVIDERS = Object.freeze({ sufe: 'https://newapi.sufe.edu.cn/v1', deepseek: 'https://api.deepseek.com', openai: 'https://api.openai.com/v1', nebula: 'https://apinebula.ai/v1' });
 const SYSTEM = `你为 Faze 起草中文音乐听后记，学习作者的写法：像与朋友聊音乐，信息与个人判断交织，可以直接点评，也可以沿具体声音或歌词展开光线、天气、空间、触感的比喻。允许自然的逗号长句、括号侧话、简短口语和保留意见，不机械套用固定开头、夏天青春旧梦或一律好评。
@@ -186,9 +186,9 @@ function registerReviewRoutes(app, { api, fetcher = modelFetch, getSharedConfig 
             try { return (await api[method]({ id: input.songId, timeout: 12000 })).body; } catch { return null; }
           }));
           const normalize = text => text.normalize('NFKC').replace(/\s+/g, '');
-          const known = new Set(results.filter(Boolean).flatMap(data =>
-            [data.lrc?.lyric, data.yrc?.lyric].flatMap(raw => lyricText(raw).split('\n').map(normalize))
-          ));
+          const catalogTexts = results.filter(Boolean).flatMap(data => [data.lrc?.lyric, data.yrc?.lyric]);
+          const authorLyrics = publishedLyric(input.songId)?.lyrics;
+          const known = new Set([...catalogTexts, authorLyrics].flatMap(raw => lyricText(raw).split('\n').map(normalize)));
           if (!translationLines.every(line => known.has(normalize(line.text)))) {
             throw problem(422, '默认额度暂时无法核验这版歌词。可以重新加载或使用个人令牌。');
           }

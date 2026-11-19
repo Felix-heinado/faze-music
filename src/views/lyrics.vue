@@ -65,6 +65,7 @@
     <section ref="lyricSection" class="room-lyric-section" aria-label="动态歌词">
       <div class="lyric-toolbar" @click.stop>
         <span class="lyric-status" :title="lyricCaption">{{ lyricCaption }}</span>
+        <a v-if="publishedLyricSource" class="published-lyric-source" :href="publishedLyricSource.url" target="_blank" rel="noopener noreferrer">{{ publishedLyricSource.label }} ↗</a>
         <button type="button" class="glass-control" aria-label="歌词选项" :aria-expanded="panel === 'lyrics'" @click="togglePanel('lyrics')">歌词 <span aria-hidden="true">⋯</span></button>
         <div v-if="panel === 'lyrics'" class="room-popover lyric-popover glass-control" @keydown.esc.stop="panel = ''">
           <label class="layer-option">显示内容
@@ -122,7 +123,7 @@ import { mapState, mapMutations } from 'vuex';
 import VueSlider from 'vue-slider-component';
 import ContextMenu from '@/components/ContextMenu.vue';
 import { formatTrackTime } from '@/utils/common';
-import { getLyric, getCloudLyric, fetchLyricVersion } from '@/api/track';
+import { getLyric, getCloudLyric, fetchLyricVersion, getPublishedLyrics } from '@/api/track';
 import { parseLyricResponse, copyLyric, isLyricCredit } from '@/utils/lyrics';
 import { activeLyricIndex, bestLyricVersion, clampLyricOffset, prepareLyricLines } from '@/utils/listeningLyrics';
 import { translateLyrics } from '@/utils/reviews';
@@ -157,7 +158,7 @@ export default {
       showShare: false, showWaveform: false, coverColor: '#333033', coverAccent: '#655b60',
       wordLines: [], lyricSeconds: 0, lyric: [], tlyric: [], romalyric: [],
       highlightLyricIndex: -1, isFullscreen: !!document.fullscreenElement, rightClickLyric: null,
-      panel: '', showLyricSearch: false, lyricSourceLabel: '', activeLyricSourceId: null, manualScrolling: false,
+      panel: '', showLyricSearch: false, lyricSourceLabel: '', publishedLyricSource: null, activeLyricSourceId: null, manualScrolling: false,
       systemDark: window.matchMedia(colorScheme).matches,
       subtitles: readSubtitles(), subtitlesBusy: false, subtitlesError: '',
     };
@@ -191,7 +192,7 @@ export default {
     noLyric() { return !this.preparedLines.length; },
     lyricCaption() {
       if (this.noLyric) return '';
-      const parts = [this.lyricsTimed ? this.preparedLines.some(line => line.words.length) ? '逐字歌词' : '逐行歌词' : '文本歌词'];
+      const parts = [this.lyricsTimed ? this.preparedLines.some(line => line.words.length) ? '逐字歌词' : '逐行歌词' : '文本歌词 · 暂无时间轴'];
       if (this.timingSource === 'audio-aligned') parts.push('音频对齐');
       if (this.lyricSourceLabel) parts.push(this.lyricSourceLabel);
       if (this.lyricOffset && this.lyricsTimed) parts.push((this.lyricOffset > 0 ? '+' : '') + this.lyricOffset + ' ms');
@@ -390,6 +391,7 @@ export default {
       this.lyricsTimed = true;
       this.timingSource = null;
       this.lyricSourceLabel = '';
+      this.publishedLyricSource = null;
       if (this.lyricSource?.id) {
         const source = this.lyricSource;
         const version = await fetchLyricVersion(source.id).catch(() => null);
@@ -410,10 +412,16 @@ export default {
       const version = bestLyricVersion(versions);
       if (version?.lyric.some(line => !isLyricCredit(line.content))) {
         this.applyLyricVersion(version);
-      } else {
-        this.instrumental = !!version?.instrumental;
-        this.lyricStatus = versions.length ? 'empty' : 'error';
+        return;
       }
+      const published = await getPublishedLyrics(requestedId).catch(() => null);
+      if (!current()) return;
+      if (published) {
+        this.applyLyricVersion(published);
+        return;
+      }
+      this.instrumental = !!version?.instrumental;
+      this.lyricStatus = versions.length ? 'empty' : 'error';
     },
     selectLyricSource(selection) {
       this.lyricRequestGeneration++;
@@ -439,6 +447,7 @@ export default {
       this.instrumental = version.instrumental;
       this.lyricStatus = 'ready';
       this.lyricSourceLabel = label;
+      this.publishedLyricSource = version.publishedSource || null;
       this.activeLyricSourceId = sourceId;
       this.$nextTick(() => {
         if (this.lyricsTimed) this.syncLyrics(true);
@@ -670,6 +679,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .lyric-toolbar { position: relative; z-index: 4; display: flex; justify-content: space-between; align-items: center; gap: 7px; padding-inline: 3vw; }
 .lyric-toolbar > button { height: 32px; }
 .lyric-status { color: var(--room-muted); text-align: left; font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.published-lyric-source { margin-inline-start: auto; font-size: 11px; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
 .lyric-popover { right: 3vw; top: auto; bottom: calc(100% + 7px); }
 .layer-option { display: grid; align-items: center; grid-template-columns: 1fr auto; gap: 6px; }
 .lyric-offset { display: grid; gap: 7px; border-block: 1px solid var(--glass-border); padding: 11px 0; }

@@ -101,8 +101,23 @@ export async function fetchLyricVersion(id) {
     request({ url: '/lyric/new', params: { id } }),
   ]);
   const versions = results.filter(result => result.status === 'fulfilled').map(result => parseLyricResponse(result.value, id));
+  const version = bestLyricVersion(versions);
+  if (version?.lyric.length) return version;
+  const published = await getPublishedLyrics(id).catch(() => null);
+  if (published) return published;
   if (!versions.length) throw new Error('歌词请求失败');
-  return bestLyricVersion(versions);
+  return version;
+}
+
+export async function getPublishedLyrics(id) {
+  const response = await fetch('/api/faze/lyrics/' + encodeURIComponent(id), {
+    credentials: 'omit', signal: AbortSignal.timeout(5000),
+  });
+  if (!response.ok) return null;
+  const { lyric } = await response.json();
+  if (!lyric?.lyrics) return null;
+  const parsed = parseLyricResponse({ lrc: { lyric: lyric.lyrics } }, id);
+  return parsed.lyric.length ? { ...parsed, publishedSource: lyric.source } : null;
 }
 
 /**

@@ -12,6 +12,7 @@
             <img class="detail-cover" :src="cover" :alt="track.name + ' 原始专辑封面'" />
             <div class="detail-lyric" :class="{ 'text-lyric': !lyrics.timed }" aria-live="off">
               <small>{{ lyricLabel }}</small>
+              <a v-if="lyrics.publishedSource" class="published-lyric-source" :href="lyrics.publishedSource.url" target="_blank" rel="noopener noreferrer">{{ lyrics.publishedSource.label }} ↗</a>
               <template v-if="lyrics.lyric.length">
                 <template v-if="lyrics.timed">
                   <p v-if="activeLine" :key="activeLine.rawTime" class="current-lyric">{{ activeLine.content }}</p>
@@ -44,6 +45,7 @@
 import { mapState } from 'vuex';
 import request from '@/utils/request';
 import { parseLyricResponse } from '@/utils/lyrics';
+import { getPublishedLyrics } from '@/api/track';
 import { songDetailRows } from '@/utils/songDetails';
 import SongReview from '@/components/SongReview.vue';
 const emptyLyrics = () => ({ lyric: [], tlyric: [], timed: false, instrumental: false });
@@ -103,9 +105,12 @@ export default {
       const successful = results.filter(result => result.status === 'fulfilled').map(result => result.value);
       const priority = source => source === 'official' ? 2 : source === 'audio-aligned' ? 1 : 0;
       const candidates = successful.map(data => ({ data, parsed: parseLyricResponse(data, id) })).sort((a,b) => priority(b.parsed.timingSource)-priority(a.parsed.timingSource) || b.parsed.lyric.length-a.parsed.lyric.length);
-      this.lyrics = candidates[0]?.parsed || emptyLyrics();
+      const original = candidates[0]?.parsed;
+      const lyrics = original?.lyric.length ? original : await getPublishedLyrics(id).catch(() => null);
+      if (id !== this.songId || generation !== this.lyricGeneration) return;
+      this.lyrics = lyrics || original || emptyLyrics();
       this.rawLyric = successful.map(data => data.lrc?.lyric || '').join('\n');
-      this.lyricError = !successful.length; this.lyricLoading = false;
+      this.lyricError = !lyrics && !successful.length; this.lyricLoading = false;
     },
     play() { if (this.isCurrent) this.player.playOrPause(); else this.player.replacePlaylist([Number(this.songId)], 0, 'song', Number(this.songId)); },
     openImmersive() { if (!this.isCurrent) this.play(); this.$store.commit('toggleLyrics'); },
@@ -113,6 +118,7 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
+.published-lyric-source { margin-inline-start: 12px; font-size: 11px; text-decoration: underline; text-underline-offset: 3px; }
 .song-detail { position:fixed;inset:0 0 64px;z-index:110;background:#252627;color:#f7f5f0;isolation:isolate; }.song-detail.without-player { bottom:0; }
 .detail-backdrop,.detail-shade { position:absolute;inset:0;z-index:-1;pointer-events:none; }.detail-backdrop { background-size:cover;background-position:center 42%;opacity:.43;filter:saturate(.65); }.detail-shade { background:linear-gradient(115deg,#1b1c20b0,#26272b91 60%,#1b1c20c2),linear-gradient(0deg,#191a1fea,transparent 65%); }
 .detail-scroll { height:100%;overflow:auto;overscroll-behavior:contain;padding:0 max(6vw,24px) 26px;scrollbar-width:thin;scrollbar-color:#ffffff35 transparent; } button,a { color:inherit; } button { cursor:pointer; } button:disabled { opacity:.35;cursor:default; } button:focus-visible,a:focus-visible,.detail-text-lyrics:focus-visible { outline:2px solid #f3e2cf;outline-offset:6px; }
